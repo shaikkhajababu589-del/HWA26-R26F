@@ -1,0 +1,17 @@
+{
+  "name": "workconnect",
+  "version": "4.0.0",
+  "description": "WorkConnect platform with Node.js HTTP/API server, Python SQLite local database engine, XML config/export, HTML frontend, and Python Flet (Flutter) UI (zero Dart)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "flutter": "python flet_app.py",
+    "flutter:web": "python flet_app.py --web",
+    "db:init": "python backend/db_service.py --init",
+    "db:serve": "python backend/db_service.py --serve",
+    "db:xml": "python backend/db_service.py --export-xml"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

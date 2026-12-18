@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workconnectExport version="4.0.0" exportedAt="1797610605920">
+  <users>
+    <user>
+      <id>1</id>
+      <name>shaik khajababu</name>
+      <mobile>08179972550</mobile>
+      <email>shaikkhajababu589@gmail.com</email>
+      <profession>worker</profession>
+      <work_type>Full Time</work_type>
+      <experience>Fresher</experience>
+      <state>Andhra Pradesh</state>
+      <district>Guntur</district>
+      <city />
+      <timing>Day Shift (9 AM - 6 PM)</timing>
+      <education />
+      <workers_required>0</workers_required>
+      <job_roles_json>["Cleaner"]</job_roles_json>
+      <verified>0</verified>
+      <skill_test_passed_json>[]</skill_test_passed_json>
+      <referral_code>SHACE8R</referral_code>
+      <referred_by />
+      <referral_points>0</referral_points>
+      <created_at>1797609860850</created_at>
+    </user>
+    <user>
+      <id>2</id>
+      <name>j.ashish</name>
+      <mobile>7997445989</mobile>
+      <email>varmajnp47gmail.com</email>
+      <profession>manager</profession>
+      <work_type />
+      <experience />
+      <state>Andhra Pradesh</state>
+      <district>Krishna</district>
+      <city>Gudivada</city>
+      <timing />
+      <education />
+      <workers_required>0</workers_required>
+      <job_roles_json>[]</job_roles_json>
+      <verified>0</verified>
+      <skill_test_passed_json>[]</skill_test_passed_json>
+      <referral_code>JASU4PV</referral_code>
+      <referred_by />
+      <referral_points>0</referral_points>
+      <created_at>1797609964989</created_at>
+    </user>
+    <user>
+      <id>3</id>
+      <name>Web Worker</name>
+      <mobile>9111122222</mobile>
+      <email>webworker@sync.test</email>
+      <profession>worker</profession>
+      <work_type>Full Time</work_type>
+      <experience>3-5 Years</experience>
+      <state>Telangana</state>
+      <district>Hyderabad</district>
+      <city />
+      <timing>Day Shift (9 AM - 6 PM)</timing>
+      <education />
+      <workers_required>0</workers_required>
+      <job_roles_json>["Electrician"]</job_roles_json>
+      <verified>0</verified>
+      <skill_test_passed_json>[]</skill_test_passed_json>
+      <referral_code>WEB8SJ8</referral_code>
+      <referred_by />
+      <referral_points>0</referral_points>
+      <created_at>1797610578519</created_at>
+    </user>
+    <user>
+      <id>4</id>
+      <name>App Manager</name>
+      <mobile>9333344444</mobile>
+      <email>appmgr@sync.test</email>
+      <profession>manager</profession>
+      <work_type />
+      <experience />
+      <state>Telangana</state>
+      <district>Hyderabad</district>
+      <city>Hyderabad</city>
+      <timing />
+      <education />
+      <workers_required>0</workers_required>
+      <job_roles_json>[]</job_roles_json>
+      <verified>0</verified>
+      <skill_test_passed_json>[]</skill_test_passed_json>
+      <referral_code>APPEKG7</referral_code>
+      <referred_by />
+      <referral_points>0</referral_points>
+      <created_at>1797610584738</created_at>
+    </user>
+  </users>
+  <jobs>
+    <job>
+      <id>1797610095400</id>
+      <title>cleaner</title>
+      <role>Cleaner</role>
+      <workers>2</workers>
+      <city>guntur</city>
+      <district>guntur</district>
+      <state>Andhra Pradesh</state>
+      <location>guntur</location>
+      <timing>Day Shift (9 AM - 6 PM)</timing>
+      <experience>Fresher</experience>
+      <education>Any</education>
+      <work_type>Full Time</work_type>
+      <manager>j.ashish</manager>
+      <manager_email>varmajnp47gmail.com</manager_email>
+      <posted>1797610095400</posted>
+      <status>active</status>
+    </job>
+    <job>
+      <id>1797610590623</id>
+      <title>Sync Test Electrician</title>
+      <role>Electrician</role>
+      <workers>2</workers>
+      <city>Hyderabad</city>
+      <district>Hyderabad</district>
+      <state>Telangana</state>
+      <location>Hyderabad</location>
+      <timing>Day Shift (9 AM - 6 PM)</timing>
+      <experience>1-2 Years</experience>
+      <education>Any</education>
+      <work_type>Full Time</work_type>
+      <manager>App Manager</manager>
+      <manager_email>appmgr@sync.test</manager_email>
+      <posted>1797610590623</posted>
+      <status>active</status>
+    </job>
+  </jobs>
+  <applications>
+    <application>
+      <id>1797610104328</id>
+      <job_id>1797610095400</job_id>
+      <job_title>cleaner</job_title>
+      <manager_email>varmajnp47gmail.com</manager_email>
+      <manager_name>j.ashish</manager_name>
+      <worker_email>shaikkhajababu589@gmail.com</worker_email>
+      <worker_name>shaik khajababu</worker_name>
+      <worker_mobile>08179972550</worker_mobile>
+      <status>accepted</status>
+      <date>1797610104328</date>
+      <quick>0</quick>
+    </application>
+    <application>
+      <id>1797610596390</id>
+      <job_id>1797610590623</job_id>
+      <job_title>Sync Test Electrician</job_title>
+      <manager_email>appmgr@sync.test</manager_email>
+      <manager_name>App Manager</manager_name>
+      <worker_email>webworker@sync.test</worker_email>
+      <worker_name>Web Worker</worker_name>
+      <worker_mobile>9111122222</worker_mobile>
+      <status>accepted</status>
+      <date>1797610596390</date>
+      <quick>0</quick>
+    </application>
+  </applications>
+  <savedJobs />
+  <offers />
+  <messages />
+  <notifications>
+    <notification>
+      <id>1797610095401</id>
+      <to_email>shaikkhajababu589@gmail.com</to_email>
+      <type>job_posted</type>
+      <text>New job posted by j.ashish: "cleaner" (Cleaner · guntur)</text>
+      <app_id />
+      <worker_email />
+      <worker_name />
+      <job_title />
+      <date>1797610095400</date>
+      <read>0</read>
+      <actioned>0</actioned>
+    </notification>
+    <notification>
+      <id>1797610104328</id>
+      <to_email>varmajnp47gmail.com</to_email>
+      <type>application</type>
+      <text>shaik khajababu applied for "cleaner"</text>
+      <app_id>1797610104328</app_id>
+      <worker_email>shaikkhajababu589@gmail.com</worker_email>
+      <worker_name>shaik khajababu</worker_name>
+      <job_title>cleaner</job_title>
+      <date>1797610104328</date>
+      <read>0</read>
+      <actioned>1</actioned>
+    </notification>
+    <notification>
+      <id>1797610166907</id>
+      <to_email>shaikkhajababu589@gmail.com</to_email>
+      <type>application_status</type>
+      <text>Your application for "cleaner" was accepted</text>
+      <app_id>1797610104328</app_id>
+      <worker_email />
+      <worker_name />
+      <job_title />
+      <date>1797610166907</date>
+      <read>0</read>
+      <actioned>1</actioned>
+    </notification>
+    <notification>
+      <id>1797610590623</id>
+      <to_email>shaikkhajababu589@gmail.com</to_email>
+      <type>job_posted</type>
+      <text>New job posted by App Manager: "Sync Test Electrician" (Electrician · Hyderabad)</text>
+      <app_id />
+      <worker_email />
+      <worker_name />
+      <job_title />
+      <date>1797610590623</date>
+      <read>0</read>
+      <actioned>0</actioned>
+    </notification>
+    <notification>
+      <id>1797610590624</id>
+      <to_email>webworker@sync.test</to_email>
+      <type>job_posted</type>
+      <text>New job posted by App Manager: "Sync Test Electrician" (Electrician · Hyderabad)</text>
+      <app_id />
+      <worker_email />
+      <worker_name />
+      <job_title />
+      <date>1797610590623</date>
+      <read>0</read>
+      <actioned>0</actioned>
+    </notification>
+    <notification>
+      <id>1797610596390</id>
+      <to_email>appmgr@sync.test</to_email>
+      <type>application</type>
+      <text>Web Worker applied for "Sync Test Electrician"</text>
+      <app_id>1797610596390</app_id>
+      <worker_email>webworker@sync.test</worker_email>
+      <worker_name>Web Worker</worker_name>
+      <job_title>Sync Test Electrician</job_title>
+      <date>1797610596390</date>
+      <read>0</read>
+      <actioned>1</actioned>
+    </notification>
+    <notification>
+      <id>1797610602114</id>
+      <to_email>webworker@sync.test</to_email>
+      <type>application_status</type>
+      <text>Your application for "Sync Test Electrician" was accepted</text>
+      <app_id>1797610596390</app_id>
+      <worker_email />
+      <worker_name />
+      <job_title />
+      <date>1797610602114</date>
+      <read>0</read>
+      <actioned>1</actioned>
+    </notification>
+  </notifications>
+</workconnectExport>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkConnect — Connect. Work. Succeed.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroll-indicator"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="load-orb load-orb-1"></div>
+    <div class="load-orb load-orb-2"></div>
+    <div class="load-orb load-orb-3"></div>
+    <div class="load-content">
+      <div class="load-logo-ring">
+        <i class="fas fa-bolt load-logo-icon"></i>
+      </div>
+      <div class="load-title">Work<span>Connect</span></div>
+      <div class="load-tagline">CONNECT · WORK · SUCCEED</div>
+      <div class="load-bar-wrap">
+        <div id="loadBar" class="load-bar"></div>
+      </div>
+      <div class="load-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- LANDING PAGE -->
+  <div id="landingPage" class="landing" style="opacity: 0;">
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="landing-nav">
+      <div class="logo"><i class="fas fa-bolt"></i> WorkConnect</div>
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#how" data-i18n="nav_how">How it Works</a>
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn" onclick="toggleLangMenu(event)">
+            <i class="fas fa-globe"></i> <span id="currentLangLabel">EN</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i>
+          </button>
+          <div id="langMenu" class="lang-menu">
+            <div onclick="setLanguage('en')">English (EN)</div>
+            <div onclick="setLanguage('te')">తెలుగు (TE)</div>
+            <div onclick="setLanguage('hi')">हिन्दी (HI)</div>
+          </div>
+        </div>
+        <button type="button" class="btn-outline" onclick="showAuth('login')" data-i18n="nav_login">Login</button>
+        <button type="button" class="btn-primary" onclick="showAuth('register')" data-i18n="nav_start">Get Started</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-star"></i> <span data-i18n="hero_badge">#1 Worker Platform</span></div>
+        <h1>
+          <span data-i18n="hero_h1a">Connect. Work.</span><br>
+          <span class="gradient-text" data-i18n="hero_h1b">Succeed.</span>
+        </h1>
+        <p data-i18n="hero_p">The modern platform connecting skilled workers with managers. Post jobs, hire talent, and grow your career — all in one place.</p>
+        <div class="hero-btns">
+          <button type="button" class="btn-primary big" onclick="showAuth('register')">
+            <i class="fas fa-rocket"></i> <span data-i18n="hero_start">Get Started</span>
+          </button>
+          <button type="button" class="btn-outline big" onclick="showAuth('login')">
+            <i class="fas fa-sign-in-alt"></i> <span data-i18n="hero_login">Login</span>
+          </button>
+        </div>
+        <div class="stats">
+          <div>
+            <h3 id="landingWorkersCount">0</h3>
+            <p data-i18n="stat_workers">Workers</p>
+          </div>
+          <div>
+            <h3 id="landingManagersCount">0</h3>
+            <p data-i18n="stat_managers">Managers</p>
+          </div>
+          <div>
+            <h3 id="landingJobsCount">0</h3>
+            <p data-i18n="stat_jobs">Jobs Posted</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-graphic">
+        <div class="center-glow"></div>
+        <div class="float-card c1">
+          <div class="fc-icon"><i class="fas fa-hard-hat"></i></div>
+          <div><b data-i18n="cat_construction">Construction</b><br><small>AI Match &amp; Verified</small></div>
+        </div>
+        <div class="float-card c2">
+          <div class="fc-icon"><i class="fas fa-wrench"></i></div>
+          <div><b data-i18n="cat_plumbing">Plumbing</b><br><small>Instant Hiring</small></div>
+        </div>
+        <div class="float-card c3">
+          <div class="fc-icon"><i class="fas fa-bolt"></i></div>
+          <div><b data-i18n="cat_electrician">Electrician</b><br><small>Skill Certified</small></div>
+        </div>
+        <div class="float-card c4">
+          <div class="fc-icon"><i class="fas fa-paint-roller"></i></div>
+          <div><b data-i18n="cat_painting">Painting</b><br><small>Daily &amp; Contract</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="section-label" data-i18n="feat_label">Why Us</div>
+      <h2 data-i18n="feat_h2">Why Choose WorkConnect?</h2>
+      <p class="section-sub" data-i18n="feat_sub">Built for workers who take pride in their craft</p>
+      <div class="feature-grid reveal-stagger">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3 data-i18n="feat1_t">Instant Connect</h3>
+          <p data-i18n="feat1_d">Connect directly with employers and workers in seconds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3 data-i18n="feat2_t">Trusted &amp; Secure</h3>
+          <p data-i18n="feat2_d">Verified profiles, secure messaging, and full privacy.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-comments"></i></div>
+          <h3 data-i18n="feat3_t">Direct Messaging</h3>
+          <p data-i18n="feat3_d">Two-way chat between workers and managers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3 data-i18n="feat4_t">Track Progress</h3>
+          <p data-i18n="feat4_d">Monitor applications and recruitment in real-time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="section-label" data-i18n="how_label">Simple Steps</div>
+      <h2 data-i18n="how_h2">How it Works</h2>
+      <p class="section-sub" data-i18n="how_sub">Get started in under 2 minutes</p>
+      <div class="how-grid reveal-stagger">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1_t">Register</h3>
+          <p data-i18n="step1_d">Sign up as Worker or Manager</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2_t">Complete Profile</h3>
+          <p data-i18n="step2_d">Add your skills and preferences</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3_t">Connect</h3>
+          <p data-i18n="step3_d">Find jobs or post opportunities</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3 data-i18n="step4_t">Get Hired</h3>
+          <p data-i18n="step4_d">Start working together</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <p>&copy; 2026 WorkConnect. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal-overlay hidden" onclick="if(event.target.id==='authModal') closeAuth()">
+    <div class="auth-card glass">
+      <button type="button" class="close-btn" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <h2 data-i18n="login_h">Welcome Back</h2>
+        <p class="sub" data-i18n="login_sub">Login to continue</p>
+        <div class="input-group">
+          <label for="loginEmail" data-i18n="lbl_email_phone">Email or Phone Number</label>
+          <input type="text" id="loginEmail" placeholder="you@example.com or 9876543210">
+        </div>
+        <div class="input-group">
+          <label for="loginPassword" data-i18n="lbl_password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="••••••••" onkeydown="if(event.key==='Enter') handleLogin()">
+            <button type="button" class="toggle-pass" aria-label="Toggle password visibility" onclick="togglePassword('loginPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="forgot-row">
+          <a href="#" onclick="showForgot(event)" data-i18n="forgot">Forgot Password?</a>
+        </div>
+        <button type="button" class="btn-primary full" onclick="handleLogin()" data-i18n="btn_login">Login</button>
+        <p class="switch-text">
+          <span data-i18n="no_acc">Don't have an account?</span>
+          <a href="#" onclick="event.preventDefault(); showAuth('register')" data-i18n="btn_register">Register</a>
+        </p>
+      </div>
+
+      <!-- PROFESSION SELECTOR -->
+      <div id="professionForm" class="hidden">
+        <h2 data-i18n="signup_h">Create Account</h2>
+        <p class="sub" data-i18n="signup_sub">Choose your role to continue</p>
+        <div class="profession-options">
+          <div class="prof-option" onclick="selectProfession('worker')">
+            <i class="fas fa-hard-hat"></i>
+            <span data-i18n="role_worker">Worker</span>
+          </div>
+          <div class="prof-option" onclick="selectProfession('manager')">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="role_manager">Manager</span>
+          </div>
+        </div>
+        <p class="switch-text">
+          <span data-i18n="have_acc">Already have an account?</span>
+          <a href="#" onclick="event.preventDefault(); showAuth('login')" data-i18n="btn_login_link">Login</a>
+        </p>
+      </div>
+
+      <!-- WORKER REGISTER FORM -->
+      <div id="workerRegisterForm" class="hidden">
+        <h2 data-i18n="wr_h">Worker Sign Up</h2>
+        <p class="sub" data-i18n="wr_sub">Find jobs that match your skills</p>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="w_name" data-i18n="lbl_fullname">Full Name *</label>
+            <input type="text" id="w_name" placeholder="Ravi Kumar">
+          </div>
+          <div class="input-group">
+            <label for="w_mobile" data-i18n="lbl_mobile">Mobile Number *</label>
+            <input type="tel" id="w_mobile" placeholder="9876543210">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="w_email" data-i18n="lbl_email">Email</label>
+            <input type="email" id="w_email" placeholder="worker@example.com">
+          </div>
+          <div class="input-group">
+            <label for="w_password" data-i18n="lbl_password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="w_password" placeholder="Min 4 chars">
+              <button type="button" class="toggle-pass" aria-label="Toggle password visibility" onclick="togglePassword('w_password', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="w_jobRole" data-i18n="lbl_jobrole">Job Role *</label>
+            <select id="w_jobRole"></select>
+          </div>
+          <div class="input-group">
+            <label for="w_workType" data-i18n="lbl_worktype">Work Type *</label>
+            <select id="w_workType">
+              <option value="">-- Select --</option>
+              <option value="Full Time" data-i18n="wt_full">Full Time</option>
+              <option value="Part Time" data-i18n="wt_part">Part Time</option>
+              <option value="Contract" data-i18n="wt_contract">Contract</option>
+              <option value="Daily Wage" data-i18n="wt_daily">Daily Wage</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="w_experience" data-i18n="lbl_experience">Experience *</label>
+            <select id="w_experience">
+              <option value="">-- Select --</option>
+              <option value="Fresher" data-i18n="exp_fresher">Fresher</option>
+              <option value="1-2 Years">1-2 Years</option>
+              <option value="3-5 Years">3-5 Years</option>
+              <option value="5+ Years">5+ Years</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="w_timing" data-i18n="lbl_timing">Work Timings *</label>
+            <select id="w_timing">
+              <option value="">-- Select --</option>
+              <option value="Day Shift (9 AM - 6 PM)">Day Shift (9 AM - 6 PM)</option>
+              <option value="Morning (6 AM - 2 PM)">Morning (6 AM - 2 PM)</option>
+              <option value="Evening (2 PM - 10 PM)">Evening (2 PM - 10 PM)</option>
+              <option value="Night Shift">Night Shift</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="w_state" data-i18n="lbl_state">State *</label>
+            <select id="w_state" onchange="updateDistricts('w')"></select>
+          </div>
+          <div class="input-group">
+            <label for="w_district" data-i18n="lbl_district">District *</label>
+            <select id="w_district"></select>
+          </div>
+        </div>
+        <button type="button" class="btn-primary full" onclick="registerWorker()" data-i18n="btn_create">Create Account</button>
+        <p class="switch-text">
+          <a href="#" onclick="event.preventDefault(); showAuth('register')">Change Role</a> ·
+          <a href="#" onclick="event.preventDefault(); showAuth('login')" data-i18n="btn_login_link">Login</a>
+        </p>
+      </div>
+
+      <!-- MANAGER REGISTER FORM -->
+      <div id="managerRegisterForm" class="hidden">
+        <h2 data-i18n="mr_h">Manager Sign Up</h2>
+        <p class="sub" data-i18n="mr_sub">Post jobs &amp; hire skilled workers</p>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="m_name" data-i18n="lbl_fullname">Full Name *</label>
+            <input type="text" id="m_name" placeholder="Suresh Reddy">
+          </div>
+          <div class="input-group">
+            <label for="m_mobile" data-i18n="lbl_mobile">Mobile Number *</label>
+            <input type="tel" id="m_mobile" placeholder="9876543210">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="m_email" data-i18n="lbl_email">Email</label>
+            <input type="email" id="m_email" placeholder="manager@example.com">
+          </div>
+          <div class="input-group">
+            <label for="m_password" data-i18n="lbl_password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="m_password" placeholder="Min 4 chars">
+              <button type="button" class="toggle-pass" aria-label="Toggle password visibility" onclick="togglePassword('m_password', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="m_state" data-i18n="lbl_state">State *</label>
+            <select id="m_state" onchange="updateDistricts('m')"></select>
+          </div>
+          <div class="input-group">
+            <label for="m_district" data-i18n="lbl_district">District *</label>
+            <select id="m_district" onchange="updateCities('m')"></select>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="m_city" data-i18n="lbl_city">City *</label>
+          <select id="m_city"></select>
+        </div>
+        <button type="button" class="btn-primary full" onclick="registerManager()" data-i18n="btn_create">Create Account</button>
+        <p class="switch-text">
+          <a href="#" onclick="event.preventDefault(); showAuth('register')">Change Role</a> ·
+          <a href="#" onclick="event.preventDefault(); showAuth('login')" data-i18n="btn_login_link">Login</a>
+        </p>
+      </div>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <div id="forgotForm" class="hidden">
+        <h2 data-i18n="forgot_h">Reset Password</h2>
+        <p class="sub" data-i18n="forgot_sub">Enter your registered email to receive an OTP</p>
+
+        <div id="forgotStep1">
+          <div class="input-group">
+            <label for="forgotEmail" data-i18n="lbl_email">Email</label>
+            <input type="email" id="forgotEmail" placeholder="you@example.com" onkeydown="if(event.key==='Enter') sendForgotOtp()">
+          </div>
+          <button type="button" class="btn-primary full" onclick="sendForgotOtp()" data-i18n="btn_send_otp">Send OTP</button>
+        </div>
+
+        <div id="forgotStep2" class="hidden">
+          <div id="forgotOtpNotice" class="otp-notice"></div>
+          <div class="input-group">
+            <label for="forgotOtp" data-i18n="lbl_otp">Enter 6-Digit OTP</label>
+            <input type="text" id="forgotOtp" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP">
+          </div>
+          <div class="input-group">
+            <label for="forgotNewPass" data-i18n="lbl_newpass">New Password</label>
+            <div class="password-wrap">
+              <input type="password" id="forgotNewPass" placeholder="New password" onkeydown="if(event.key==='Enter') handleForgot()">
+              <button type="button" class="toggle-pass" aria-label="Toggle password visibility" onclick="togglePassword('forgotNewPass', this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn-primary full" onclick="handleForgot()" data-i18n="btn_reset">Reset Password</button>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px;">
+            <a href="#" onclick="event.preventDefault(); sendForgotOtp()" style="color:var(--worker-primary);text-decoration:none;font-weight:600;">Resend OTP</a>
+            <a href="#" onclick="event.preventDefault(); resetForgotFlow()" style="color:var(--text-muted);text-decoration:none;">Change Email</a>
+          </div>
+        </div>
+
+        <p class="switch-text">
+          <a href="#" onclick="event.preventDefault(); showAuth('login')" data-i18n="back_login">Back to Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

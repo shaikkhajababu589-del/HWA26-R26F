@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+data/ui_prefs.json
+node_modules/
+.DS_Store
+Thumbs.db

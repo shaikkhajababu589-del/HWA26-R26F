@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workconnect>
+  <app>
+    <name>WorkConnect</name>
+    <version>4.0.0</version>
+    <theme>
+      <primary>#f97316</primary>
+      <secondary>#ea580c</secondary>
+      <background>#ffffff</background>
+      <surface>#fffaf5</surface>
+    </theme>
+  </app>
+  <server>
+    <nodeHost>0.0.0.0</nodeHost>
+    <nodePort>3000</nodePort>
+    <pythonHost>127.0.0.1</pythonHost>
+    <pythonPort>5051</pythonPort>
+  </server>
+  <database>
+    <engine>sqlite3</engine>
+    <path>backend/workconnect.db</path>
+    <xmlExportPath>data/workconnect.xml</xmlExportPath>
+  </database>
+  <security>
+    <otpExpirySeconds>300</otpExpirySeconds>
+    <minPasswordLength>4</minPasswordLength>
+  </security>
+</workconnect>

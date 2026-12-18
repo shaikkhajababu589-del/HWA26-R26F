@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Dashboard — WorkConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="manager-theme">
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo"><i class="fas fa-bolt"></i> WorkConnect</div>
+      <ul>
+        <li class="active" data-section="dashboard" onclick="switchSection('dashboard')"><i class="fas fa-home"></i> <span data-i18n="menu_dashboard">Dashboard</span></li>
+        <li data-section="post-job" onclick="switchSection('post-job')"><i class="fas fa-plus-circle"></i> <span data-i18n="menu_post_job">Post a Job</span></li>
+        <li data-section="job-posts" onclick="switchSection('job-posts')"><i class="fas fa-briefcase"></i> <span data-i18n="menu_my_jobs">My Job Posts</span></li>
+        <li data-section="applications" onclick="switchSection('applications')"><i class="fas fa-users"></i> <span data-i18n="menu_client_requests">Client Requests</span></li>
+        <li data-section="accepted" onclick="switchSection('accepted')"><i class="fas fa-user-check"></i> <span data-i18n="menu_accepted_workers">Accepted Workers</span></li>
+        <li data-section="messages" onclick="switchSection('messages')"><i class="fas fa-comments"></i> <span data-i18n="menu_messages">Messages</span></li>
+        <li data-section="wage-estimator" onclick="switchSection('wage-estimator')"><i class="fas fa-calculator"></i> <span data-i18n="menu_wage_estimator">Wage Estimator</span></li>
+        <li data-section="referral" onclick="switchSection('referral')"><i class="fas fa-user-friends"></i> <span data-i18n="menu_referrals">Referrals</span></li>
+        <li data-section="account" onclick="switchSection('account')"><i class="fas fa-user-cog"></i> <span data-i18n="menu_account">Account</span></li>
+        <li onclick="logout()" style="margin-top:18px;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> <span data-i18n="menu_logout">Logout</span></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button type="button" class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <h1><span data-i18n="welcome_prefix">Welcome,</span> <span id="managerName">Manager</span></h1>
+        </div>
+        <div class="user-info">
+          <div class="notif-bell" onclick="toggleNotifPopover(event)">
+            <i class="fas fa-bell"></i>
+            <div id="notifPopover" class="notif-popover"></div>
+          </div>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn" onclick="toggleLangMenu(event)">
+              <i class="fas fa-globe"></i> <span id="currentLangLabel">EN</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i>
+            </button>
+            <div id="langMenu" class="lang-menu">
+              <div onclick="setLanguage('en')">English (EN)</div>
+              <div onclick="setLanguage('te')">తెలుగు (TE)</div>
+              <div onclick="setLanguage('hi')">हिन्दी (HI)</div>
+            </div>
+          </div>
+          <div class="avatar" id="managerAvatar">M</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD SECTION -->
+      <section id="section-dashboard" class="page-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_active_jobs">Active Jobs</span><i class="fas fa-briefcase stat-icon"></i></div>
+            <div class="stat-value" id="mStatJobs">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="menu_client_requests">Client Requests</span><i class="fas fa-users stat-icon"></i></div>
+            <div class="stat-value" id="mStatApplications">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_pending_review">Pending Review</span><i class="fas fa-clock stat-icon"></i></div>
+            <div class="stat-value" id="mStatPending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_accepted">Accepted</span><i class="fas fa-user-check stat-icon"></i></div>
+            <div class="stat-value" id="mStatAccepted">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_rejected">Rejected</span><i class="fas fa-user-times stat-icon"></i></div>
+            <div class="stat-value" id="mStatRejected">0</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div>
+            <div class="card">
+              <h3>
+                <span data-i18n="menu_my_jobs">My Job Posts</span>
+                <span class="view-all" onclick="switchSection('post-job')"><i class="fas fa-plus"></i> <span data-i18n="post_new_job_short">Post New Job</span></span>
+              </h3>
+              <div id="myJobsList"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>
+                <span data-i18n="menu_client_requests">Client Requests</span>
+                <span class="view-all" onclick="switchSection('applications')" data-i18n="view_all">View All</span>
+              </h3>
+              <div id="recentAppsList"></div>
+            </div>
+
+            <div class="card">
+              <h3 data-i18n="notifications">Notifications</h3>
+              <div id="notificationsList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POST JOB SECTION -->
+      <section id="section-post-job" class="page-section">
+        <h2 class="page-title" data-i18n="post_new_job">Post a New Job</h2>
+        <div class="card form-card">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="jobTitle" data-i18n="lbl_job_title">Job Title *</label>
+              <input type="text" id="jobTitle" placeholder="e.g., Senior Residential Electrician">
+            </div>
+            <div class="input-group">
+              <label for="jobRole" data-i18n="lbl_jobrole">Job Role *</label>
+              <select id="jobRole"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="jobWorkers" data-i18n="lbl_workers_needed">Workers Required *</label>
+              <input type="number" id="jobWorkers" min="1" placeholder="e.g., 3">
+            </div>
+            <div class="input-group">
+              <label for="jobWorkType" data-i18n="lbl_worktype">Work Type *</label>
+              <select id="jobWorkType">
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Contract">Contract</option>
+                <option value="Daily Wage">Daily Wage</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="jobCity" data-i18n="lbl_city">City *</label>
+              <input type="text" id="jobCity" placeholder="e.g., Hyderabad">
+            </div>
+            <div class="input-group">
+              <label for="jobDistrict" data-i18n="lbl_district">District *</label>
+              <input type="text" id="jobDistrict" placeholder="e.g., Hyderabad">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="jobTiming" data-i18n="lbl_timing">Work Timings *</label>
+              <select id="jobTiming">
+                <option value="">-- Select --</option>
+                <option value="Day Shift (9 AM - 6 PM)">Day Shift (9 AM - 6 PM)</option>
+                <option value="Morning (6 AM - 2 PM)">Morning (6 AM - 2 PM)</option>
+                <option value="Evening (2 PM - 10 PM)">Evening (2 PM - 10 PM)</option>
+                <option value="Night Shift">Night Shift</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="jobExperience" data-i18n="lbl_exp_needed">Experience Needed *</label>
+              <select id="jobExperience">
+                <option value="">-- Select --</option>
+                <option value="Fresher">Fresher</option>
+                <option value="1-2 Years">1-2 Years</option>
+                <option value="3-5 Years">3-5 Years</option>
+                <option value="5+ Years">5+ Years</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="jobEducation" data-i18n="lbl_education">Education (Optional)</label>
+            <select id="jobEducation">
+              <option value="Any">Any</option>
+              <option value="10th Pass">10th Pass</option>
+              <option value="12th Pass">12th Pass</option>
+              <option value="ITI / Diploma">ITI / Diploma</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary full" onclick="postJob()"><i class="fas fa-plus-circle"></i> <span data-i18n="post_job">Post Job</span></button>
+        </div>
+      </section>
+
+      <!-- MY JOB POSTS SECTION -->
+      <section id="section-job-posts" class="page-section">
+        <h2 class="page-title" data-i18n="menu_my_jobs">My Job Posts</h2>
+        <div id="myJobsList2"></div>
+      </section>
+
+      <!-- APPLICATIONS SECTION -->
+      <section id="section-applications" class="page-section">
+        <h2 class="page-title" data-i18n="menu_client_requests">Client Requests</h2>
+        <div class="card">
+          <div id="applicationsList"></div>
+        </div>
+      </section>
+
+      <!-- ACCEPTED WORKERS SECTION -->
+      <section id="section-accepted" class="page-section">
+        <h2 class="page-title" data-i18n="menu_accepted_workers">Accepted Workers</h2>
+        <div class="card">
+          <div id="acceptedList"></div>
+        </div>
+      </section>
+
+      <!-- MESSAGES SECTION -->
+      <section id="section-messages" class="page-section">
+        <h2 class="page-title" data-i18n="menu_messages">Messages</h2>
+        <div class="messages-layout">
+          <div class="msg-sidebar">
+            <div class="msg-sidebar-header" data-i18n="conversations">Conversations</div>
+            <div id="msgContacts"></div>
+          </div>
+          <div class="msg-chat">
+            <div class="msg-chat-header" id="chatHeader" data-i18n="select_conversation">Select a conversation</div>
+            <div class="msg-thread" id="chatThread">
+              <div class="empty-state"><i class="fas fa-comments"></i><p data-i18n="select_contact_msg">Select a contact to start messaging</p></div>
+            </div>
+            <div class="msg-input-area">
+              <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+              <button type="button" class="btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAGE ESTIMATOR SECTION -->
+      <section id="section-wage-estimator" class="page-section">
+        <h2 class="page-title" data-i18n="daily_wage_est">Daily Wage Estimator</h2>
+        <div class="card form-card wage-estimator-card">
+          <p class="sub" style="color:var(--text-muted);margin-bottom:20px;font-size:14px;" data-i18n="wage_sub_mgr">Estimate market daily wages when budgeting for new hires.</p>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="wageRole" data-i18n="lbl_jobrole_plain">Job Role</label>
+              <select id="wageRole" onchange="updateWageEstimate()"></select>
+            </div>
+            <div class="input-group">
+              <label for="wageCity" data-i18n="lbl_city_plain">City</label>
+              <select id="wageCity" onchange="updateWageEstimate()"></select>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="updateWageEstimate()"><i class="fas fa-calculator"></i> <span data-i18n="btn_estimate_wage">Estimate Wage</span></button>
+          <div id="wageResult" class="wage-result" style="display:none;">
+            <div class="wage-range" id="wageRange">₹0 - ₹0</div>
+            <div class="wage-label" data-i18n="wage_range_lbl">Estimated Daily Wage Range</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFERRAL SECTION -->
+      <section id="section-referral" class="page-section">
+        <h2 class="page-title" data-i18n="referral_program">Referral Program</h2>
+        <div class="card form-card referral-card">
+          <h3 data-i18n="your_ref_code">Your Referral Code</h3>
+          <p style="color:var(--text-muted);font-size:13px;" data-i18n="ref_sub">Share your code with other managers or workers. Earn 50 points when they apply it!</p>
+          <div class="referral-code" id="myReferralCode">------</div>
+          <div style="margin-bottom:24px;">
+            <span style="font-size:13px;color:var(--text-muted);" data-i18n="total_ref_points">Total Referral Points</span>
+            <div class="referral-points" id="myReferralPoints">0</div>
+          </div>
+          <div class="input-group" style="text-align:left;">
+            <label for="referralInput" data-i18n="have_ref_code">Have a Referral Code?</label>
+            <div style="display:flex;gap:10px;">
+              <input type="text" id="referralInput" placeholder="Enter referral code">
+              <button type="button" class="btn-primary" onclick="submitReferral()" data-i18n="btn_apply">Apply</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT SECTION -->
+      <section id="section-account" class="page-section">
+        <h2 class="page-title" data-i18n="account_settings">Account Settings</h2>
+        <div class="card form-card">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="acc_name" data-i18n="lbl_fullname_plain">Full Name</label>
+              <input type="text" id="acc_name">
+            </div>
+            <div class="input-group">
+              <label for="acc_mobile" data-i18n="lbl_mobile_plain">Mobile Number</label>
+              <input type="tel" id="acc_mobile">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="acc_email" data-i18n="lbl_email">Email</label>
+              <input type="email" id="acc_email" readonly>
+            </div>
+            <div class="input-group">
+              <label for="acc_workType" data-i18n="lbl_worktype_plain">Work Type</label>
+              <select id="acc_workType">
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Contract">Contract</option>
+                <option value="Daily Wage">Daily Wage</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="acc_experience" data-i18n="lbl_experience_plain">Experience</label>
+              <select id="acc_experience">
+                <option value="Fresher">Fresher</option>
+                <option value="1-2 Years">1-2 Years</option>
+                <option value="3-5 Years">3-5 Years</option>
+                <option value="5+ Years">5+ Years</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="acc_education" data-i18n="lbl_education_plain">Education</label>
+              <input type="text" id="acc_education">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="acc_state" data-i18n="lbl_state_plain">State</label>
+              <input type="text" id="acc_state">
+            </div>
+            <div class="input-group">
+              <label for="acc_district" data-i18n="lbl_district_plain">District</label>
+              <input type="text" id="acc_district">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="acc_city" data-i18n="lbl_city_plain">City</label>
+            <input type="text" id="acc_city">
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn-primary" onclick="saveManagerProfile()"><i class="fas fa-save"></i> <span data-i18n="save_profile">Save Profile</span></button>
+            <button type="button" class="btn-outline" onclick="changeProfession()"><i class="fas fa-exchange-alt"></i> <span data-i18n="switch_to_worker">Switch to Worker</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
