@@ -153,7 +153,7 @@ def language_menu(lang: str, on_change: Callable[[str], None]) -> ft.PopupMenuBu
     )
 
 
-def stat_card(label: str, value: int, icon: str, color: str = PRIMARY, width: int = 136) -> ft.Container:
+def stat_card(label: str, value: Any, icon: str, color: str = PRIMARY, width: int = 136) -> ft.Container:
     return ft.Container(
         bgcolor=ft.Colors.WHITE,
         border=ft.Border.all(1, BORDER),
@@ -185,12 +185,124 @@ def stat_card(label: str, value: int, icon: str, color: str = PRIMARY, width: in
 
 def status_chip(status: str) -> ft.Container:
     low = (status or "").lower()
-    col = SUCCESS if low in ("accepted", "active") else DANGER if low == "rejected" else WARNING
+    col = SUCCESS if low in ("accepted", "confirmed", "active", "paid", "checked_in", "checked_out") else DANGER if low in ("rejected", "declined") else WARNING
+    label = low.replace("_", " ").upper()
     return ft.Container(
         padding=ft.Padding.symmetric(horizontal=10, vertical=4),
         border_radius=20,
         bgcolor=ft.Colors.with_opacity(0.14, col),
-        content=ft.Text(low.upper(), size=10, weight=ft.FontWeight.BOLD, color=col),
+        content=ft.Text(label, size=10, weight=ft.FontWeight.BOLD, color=col),
+    )
+
+
+def format_money(amount: Any) -> str:
+    try:
+        n = float(amount or 0)
+    except (ValueError, TypeError):
+        return "₹0"
+    return f"₹{int(n)}" if n == int(n) else f"₹{n:.2f}"
+
+
+def build_payments_view(
+    payments: List[Dict[str, Any]],
+    summary: Dict[str, Any],
+    is_manager: bool = False,
+    on_mark_paid: Optional[Callable[[int], None]] = None,
+) -> ft.Control:
+    stats = ft.Row(
+        scroll=ft.ScrollMode.AUTO,
+        spacing=10,
+        controls=[
+            stat_card("Total Paid", format_money(summary.get("totalPaid", 0)), ft.Icons.CHECK_CIRCLE, SUCCESS),  # type: ignore[arg-type]
+            stat_card("Pending", format_money(summary.get("totalPending", 0)), ft.Icons.HOURGLASS_TOP, WARNING),  # type: ignore[arg-type]
+            stat_card("Paid Receipts", int(summary.get("paidCount", 0)), ft.Icons.RECEIPT_LONG, PRIMARY),
+        ],
+    )
+    cards: List[ft.Control] = []
+    for p in payments:
+        is_paid = p.get("status") == "paid"
+        row_items: List[ft.Control] = [
+            ft.Row(
+                [
+                    ft.Text(f"#PAY-{p['id']} · {p['jobTitle']}", weight=ft.FontWeight.BOLD, expand=True),
+                    status_chip(p.get("status", "pending")),
+                ]
+            ),
+            ft.Text(
+                f"{p['workerName'] if is_manager else p['managerName']} · {format_money(p.get('amount'))}/{p.get('wageUnit', 'day')}",
+                size=13,
+                color=TEXT_MUTED,
+            ),
+        ]
+        if is_paid:
+            meta = f"Date: {p.get('paymentDate') or '-'} · {(p.get('paymentMethod') or '-').upper().replace('_', ' ')}"
+            if p.get("referenceNote"):
+                meta += f" · Ref: {p['referenceNote']}"
+            row_items.append(ft.Text(meta, size=12, color=SUCCESS, weight=ft.FontWeight.W_600))
+        elif is_manager and on_mark_paid:
+            row_items.append(
+                ft.FilledButton(
+                    "Mark Paid",
+                    icon=ft.Icons.CURRENCY_RUPEE,
+                    bgcolor=SUCCESS,
+                    on_click=lambda _, aid=int(p["appId"]): on_mark_paid(aid),
+                )
+            )
+        cards.append(
+            ft.Container(
+                bgcolor=ft.Colors.WHITE,
+                border=ft.Border.all(1, SUCCESS if is_paid else BORDER),
+                border_radius=14,
+                padding=14,
+                content=ft.Column(row_items, spacing=6),
+            )
+        )
+    return ft.ListView(
+        padding=16,
+        spacing=12,
+        controls=[
+            ft.Text("Payments", size=20, weight=ft.FontWeight.W_800),
+            stats,
+            *(cards or [ft.Text("No payment records yet.", color=TEXT_MUTED)]),
+        ],
+    )
+
+
+def show_masked_call_sheet(page: ft.Page, call_info: Dict[str, Any], on_open_chat: Callable[[], None]) -> None:
+    show_app_sheet(
+        page,
+        "Masked Relay Call",
+        [
+            ft.Container(
+                bgcolor=SURFACE,
+                border=ft.Border.all(1.5, SUCCESS),
+                border_radius=14,
+                padding=16,
+                alignment=ft.Alignment.CENTER,
+                content=ft.Column(
+                    [
+                        ft.Icon(ft.Icons.PHONE_IN_TALK, size=36, color=SUCCESS),
+                        ft.Text(f"Calling {call_info.get('calleeName', 'Contact')}", weight=ft.FontWeight.BOLD),
+                        ft.Text(call_info.get("maskedNumber", ""), size=22, weight=ft.FontWeight.W_900, color=SECONDARY, selectable=True),
+                        ft.Text(f"Extension: {call_info.get('callSessionCode', '')}", weight=ft.FontWeight.W_600),
+                        ft.Text(
+                            call_info.get("note", "Both personal phone numbers remain hidden."),
+                            size=12,
+                            color=TEXT_MUTED,
+                            text_align=ft.TextAlign.CENTER,
+                        ),
+                    ],
+                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                    spacing=6,
+                ),
+            ),
+            ft.FilledButton(
+                "Switch to In-App Chat",
+                icon=ft.Icons.CHAT,
+                width=float("inf"),
+                on_click=lambda _: (page.pop_dialog(), on_open_chat()),
+            ),
+        ],
     )
 
 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Security Portal — WorkConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-theme">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo"><i class="fas fa-user-shield"></i> WorkConnect Admin</div>
+      <ul>
+        <li class="active" data-section="dashboard" onclick="switchSection('dashboard')"><i class="fas fa-shield-alt"></i> Overview</li>
+        <li data-section="reports" onclick="switchSection('reports')"><i class="fas fa-flag"></i> Misuse Reports</li>
+        <li data-section="audit" onclick="switchSection('audit')"><i class="fas fa-clipboard-list"></i> Audit Trail</li>
+        <li data-section="benchmark" onclick="switchSection('benchmark')"><i class="fas fa-chart-line"></i> Ranking Benchmark</li>
+        <li onclick="logout()" style="margin-top:18px;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button type="button" class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <h1>Admin Security &amp; Audit, <span id="adminName">Admin</span></h1>
+        </div>
+        <div class="user-info">
+          <button type="button" class="btn-outline" onclick="syncAdminDashboard()"><i class="fas fa-rotate"></i> Refresh</button>
+          <div class="avatar" id="adminAvatar">A</div>
+        </div>
+      </header>
+
+      <section id="section-dashboard" class="page-section active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Users</span><i class="fas fa-users stat-icon"></i></div><div class="stat-value" id="aStatUsers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Workers</span><i class="fas fa-hard-hat stat-icon"></i></div><div class="stat-value" id="aStatWorkers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Employers</span><i class="fas fa-user-tie stat-icon"></i></div><div class="stat-value" id="aStatEmployers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Open Reports</span><i class="fas fa-flag stat-icon" style="color:var(--danger);"></i></div><div class="stat-value" id="aStatReports">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Audit Events</span><i class="fas fa-clipboard-list stat-icon"></i></div><div class="stat-value" id="aStatAudit">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Paid</span><i class="fas fa-indian-rupee-sign stat-icon" style="color:var(--success);"></i></div><div class="stat-value" id="aStatPaid">₹0</div></div>
+        </div>
+        <div class="card">
+          <h3>Registered Users (Personal phones masked)</h3>
+          <div id="adminUsersList"></div>
+        </div>
+      </section>
+
+      <section id="section-reports" class="page-section">
+        <h2 class="page-title">Misuse &amp; Safety Reports</h2>
+        <div class="card">
+          <div id="adminReportsList"></div>
+        </div>
+      </section>
+
+      <section id="section-audit" class="page-section">
+        <h2 class="page-title">Security Audit Trail</h2>
+        <div class="card">
+          <div id="adminAuditList"></div>
+        </div>
+      </section>
+
+      <section id="section-benchmark" class="page-section">
+        <h2 class="page-title">30-Case Ranking Benchmark</h2>
+        <div class="card">
+          <div id="adminBenchmarkView"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js?v=5.0"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "workconnect",
   "version": "4.0.0",
-  "description": "WorkConnect platform with Node.js HTTP/API server, Python SQLite local database engine, XML config/export, HTML frontend, and Python Flet (Flutter) UI (zero Dart)",
+  "description": "WorkConnect platform with Node.js HTTP/API server, Python Supabase database engine, XML config/export, HTML frontend, and Python Flet (Flutter) UI (zero Dart)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

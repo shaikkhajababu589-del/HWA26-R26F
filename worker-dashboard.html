@@ -21,6 +21,7 @@
         <li data-section="applications" onclick="switchSection('applications')"><i class="fas fa-file-alt"></i> <span data-i18n="menu_applications">Applications</span></li>
         <li data-section="saved" onclick="switchSection('saved')"><i class="fas fa-bookmark"></i> <span data-i18n="menu_saved">Saved Jobs</span></li>
         <li data-section="offers" onclick="switchSection('offers')"><i class="fas fa-gift"></i> <span data-i18n="menu_offers">Job Offers</span></li>
+        <li data-section="payments" onclick="switchSection('payments')"><i class="fas fa-receipt"></i> <span data-i18n="menu_payments">Payments</span></li>
         <li data-section="messages" onclick="switchSection('messages')"><i class="fas fa-comments"></i> <span data-i18n="menu_messages">Messages</span></li>
         <li data-section="skill-test" onclick="switchSection('skill-test')"><i class="fas fa-award"></i> <span data-i18n="menu_skill_test">Skill Test</span></li>
         <li data-section="wage-estimator" onclick="switchSection('wage-estimator')"><i class="fas fa-calculator"></i> <span data-i18n="menu_wage_estimator">Wage Estimator</span></li>
@@ -60,6 +61,10 @@
             <div class="stat-value" id="statAvailable">0</div>
           </div>
           <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_nearby">Nearby ≤ 5 km</span><i class="fas fa-location-arrow stat-icon"></i></div>
+            <div class="stat-value" id="statNearby">0</div>
+          </div>
+          <div class="stat-card">
             <div class="stat-top"><span class="stat-label" data-i18n="stat_applied">Applied</span><i class="fas fa-paper-plane stat-icon"></i></div>
             <div class="stat-value" id="statApplied">0</div>
           </div>
@@ -68,16 +73,12 @@
             <div class="stat-value" id="statPending">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-top"><span class="stat-label" data-i18n="stat_accepted">Accepted</span><i class="fas fa-check-circle stat-icon"></i></div>
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_accepted">Confirmed</span><i class="fas fa-check-circle stat-icon"></i></div>
             <div class="stat-value" id="statAccepted">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-top"><span class="stat-label" data-i18n="stat_rejected">Rejected</span><i class="fas fa-times-circle stat-icon"></i></div>
-            <div class="stat-value" id="statRejected">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-label" data-i18n="stat_saved">Saved Jobs</span><i class="fas fa-bookmark stat-icon"></i></div>
-            <div class="stat-value" id="statSaved">0</div>
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_total_paid">Total Paid</span><i class="fas fa-indian-rupee-sign stat-icon"></i></div>
+            <div class="stat-value" id="statTotalPaid">₹0</div>
           </div>
         </div>
 
@@ -136,17 +137,19 @@
             <input type="text" id="jobSearch" placeholder="Search by role, title, city, or district..." oninput="searchJobs()">
           </div>
           <button type="button" class="btn-primary" onclick="searchJobs()"><i class="fas fa-search"></i> <span data-i18n="btn_search">Search</span></button>
+          <button type="button" class="btn-outline" onclick="startTeluguVoiceSearch()"><i class="fas fa-microphone"></i> తెలుగు వాయిస్ (Voice)</button>
+          <button type="button" class="btn-outline" id="btnNearbyFilter" onclick="toggleNearbyOnly()"><i class="fas fa-location-arrow"></i> Nearby ≤ 5 km</button>
           <button type="button" class="btn-outline" onclick="loadWorkerJobs('__all__')"><i class="fas fa-globe"></i> <span data-i18n="btn_browse_all">Browse All</span></button>
         </div>
+        <div id="voiceSearchStatus" class="geo-status" style="margin-bottom:10px;"></div>
+        <div id="workerLocationBanner" class="geo-banner" style="display:none;"></div>
         <div id="jobListMain"></div>
       </section>
 
-      <!-- APPLICATIONS SECTION -->
+      <!-- APPLICATIONS / BOOKINGS SECTION -->
       <section id="section-applications" class="page-section">
-        <h2 class="page-title" data-i18n="my_applications">My Applications</h2>
-        <div class="card">
-          <div id="applicationsList"></div>
-        </div>
+        <h2 class="page-title" data-i18n="my_bookings">My Bookings &amp; Attendance</h2>
+        <div id="applicationsList"></div>
       </section>
 
       <!-- SAVED JOBS SECTION -->
@@ -159,6 +162,15 @@
       <section id="section-offers" class="page-section">
         <h2 class="page-title" data-i18n="menu_offers">Job Offers</h2>
         <div id="offersList"></div>
+      </section>
+
+      <!-- PAYMENTS SECTION -->
+      <section id="section-payments" class="page-section">
+        <h2 class="page-title" data-i18n="menu_payments">Payments</h2>
+        <div id="workerPaymentSummary" class="stats-grid" style="margin-bottom:20px;"></div>
+        <div class="card">
+          <div id="workerPaymentsList"></div>
+        </div>
       </section>
 
       <!-- MESSAGES SECTION -->
@@ -298,8 +310,39 @@
               <input type="text" id="acc_education">
             </div>
           </div>
+          <div class="geo-box">
+            <div class="geo-box-header">
+              <span><i class="fas fa-location-crosshairs"></i> Live Location (for 5 km nearby job alerts)</span>
+              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('acc_lat', 'acc_lng', 'accGeoStatus')"><i class="fas fa-crosshairs"></i> Use My GPS</button>
+            </div>
+            <div class="form-row">
+              <div class="input-group" style="margin-bottom:0;">
+                <label for="acc_lat">Latitude</label>
+                <input type="number" step="0.000001" id="acc_lat" placeholder="e.g., 16.306700">
+              </div>
+              <div class="input-group" style="margin-bottom:0;">
+                <label for="acc_lng">Longitude</label>
+                <input type="number" step="0.000001" id="acc_lng" placeholder="e.g., 80.436500">
+              </div>
+            </div>
+            <div id="accGeoStatus" class="geo-status"></div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="acc_village">Village / Locality</label>
+              <input type="text" id="acc_village" placeholder="e.g., Brodipet">
+            </div>
+            <div class="input-group">
+              <label for="acc_pincode">Pincode (when GPS off)</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="acc_pincode" maxlength="6" placeholder="522002">
+                <button type="button" class="btn-sm ghost" onclick="lookupPincodeInto('acc_pincode','acc_village','acc_state','acc_district','accGeoStatus')">Lookup</button>
+              </div>
+            </div>
+          </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="btn-primary" onclick="saveWorkerProfile()"><i class="fas fa-save"></i> <span data-i18n="save_profile">Save Profile</span></button>
+            <button type="button" class="btn-outline" onclick="openVerifyOtpModal()"><i class="fas fa-shield-alt"></i> Verify Account (OTP)</button>
             <button type="button" class="btn-outline" onclick="changeProfession()"><i class="fas fa-exchange-alt"></i> <span data-i18n="switch_to_manager">Switch to Manager</span></button>
           </div>
         </div>
@@ -308,6 +351,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>

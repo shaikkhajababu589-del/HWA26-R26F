@@ -20,7 +20,8 @@
         <li data-section="post-job" onclick="switchSection('post-job')"><i class="fas fa-plus-circle"></i> <span data-i18n="menu_post_job">Post a Job</span></li>
         <li data-section="job-posts" onclick="switchSection('job-posts')"><i class="fas fa-briefcase"></i> <span data-i18n="menu_my_jobs">My Job Posts</span></li>
         <li data-section="applications" onclick="switchSection('applications')"><i class="fas fa-users"></i> <span data-i18n="menu_client_requests">Client Requests</span></li>
-        <li data-section="accepted" onclick="switchSection('accepted')"><i class="fas fa-user-check"></i> <span data-i18n="menu_accepted_workers">Accepted Workers</span></li>
+        <li data-section="accepted" onclick="switchSection('accepted')"><i class="fas fa-user-check"></i> <span data-i18n="menu_accepted_workers">Confirmed Workers</span></li>
+        <li data-section="payments" onclick="switchSection('payments')"><i class="fas fa-receipt"></i> <span data-i18n="menu_payments">Payments</span></li>
         <li data-section="messages" onclick="switchSection('messages')"><i class="fas fa-comments"></i> <span data-i18n="menu_messages">Messages</span></li>
         <li data-section="wage-estimator" onclick="switchSection('wage-estimator')"><i class="fas fa-calculator"></i> <span data-i18n="menu_wage_estimator">Wage Estimator</span></li>
         <li data-section="referral" onclick="switchSection('referral')"><i class="fas fa-user-friends"></i> <span data-i18n="menu_referrals">Referrals</span></li>
@@ -71,12 +72,16 @@
             <div class="stat-value" id="mStatPending">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-top"><span class="stat-label" data-i18n="stat_accepted">Accepted</span><i class="fas fa-user-check stat-icon"></i></div>
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_accepted">Confirmed</span><i class="fas fa-user-check stat-icon"></i></div>
             <div class="stat-value" id="mStatAccepted">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-top"><span class="stat-label" data-i18n="stat_rejected">Rejected</span><i class="fas fa-user-times stat-icon"></i></div>
-            <div class="stat-value" id="mStatRejected">0</div>
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_checked_in">Checked In</span><i class="fas fa-qrcode stat-icon"></i></div>
+            <div class="stat-value" id="mStatCheckedIn">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label" data-i18n="stat_total_paid">Total Paid</span><i class="fas fa-indian-rupee-sign stat-icon"></i></div>
+            <div class="stat-value" id="mStatTotalPaid">₹0</div>
           </div>
         </div>
 
@@ -112,57 +117,76 @@
       <section id="section-post-job" class="page-section">
         <h2 class="page-title" data-i18n="post_new_job">Post a New Job</h2>
         <div class="card form-card">
-          <div class="form-row">
-            <div class="input-group">
-              <label for="jobTitle" data-i18n="lbl_job_title">Job Title *</label>
-              <input type="text" id="jobTitle" placeholder="e.g., Senior Residential Electrician">
-            </div>
-            <div class="input-group">
-              <label for="jobRole" data-i18n="lbl_jobrole">Job Role *</label>
-              <select id="jobRole"></select>
-            </div>
+          <div id="postJobBroadcastResult" class="broadcast-result" style="display:none;"></div>
+          <div class="input-group">
+            <label for="jobRole" data-i18n="lbl_jobrole">Job Role *</label>
+            <select id="jobRole" onchange="runLiveMinWageCheck()"></select>
           </div>
           <div class="form-row">
             <div class="input-group">
-              <label for="jobWorkers" data-i18n="lbl_workers_needed">Workers Required *</label>
-              <input type="number" id="jobWorkers" min="1" placeholder="e.g., 3">
+              <label for="jobWageAmount">Wage Amount (₹) *</label>
+              <input type="number" id="jobWageAmount" min="1" step="1" placeholder="e.g., 900" oninput="runLiveMinWageCheck()">
             </div>
             <div class="input-group">
-              <label for="jobWorkType" data-i18n="lbl_worktype">Work Type *</label>
+              <label for="jobWageUnit">Wage Unit *</label>
+              <select id="jobWageUnit" onchange="runLiveMinWageCheck()">
+                <option value="day">Per Day</option>
+                <option value="hour">Per Hour</option>
+                <option value="job">Per Job (Fixed)</option>
+              </select>
+            </div>
+          </div>
+          <div id="minWageWarning" class="wage-warning-banner" style="display:none;"></div>
+          <div class="input-group">
+            <label for="jobLocation">Site Location / Address / Landmark *</label>
+            <input type="text" id="jobLocation" placeholder="e.g., Near Bus Stand, Brodipet 4th Lane">
+          </div>
+          <div class="geo-box">
+            <div class="geo-box-header">
+              <span><i class="fas fa-location-dot"></i> Site GPS Coordinates (alerts workers within radius)</span>
+              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('jobLat', 'jobLng', 'jobGeoStatus')"><i class="fas fa-crosshairs"></i> Use My GPS</button>
+            </div>
+            <div class="form-row">
+              <div class="input-group" style="margin-bottom:0;">
+                <label for="jobLat">Latitude</label>
+                <input type="number" step="0.000001" id="jobLat" placeholder="Auto-filled from city or GPS">
+              </div>
+              <div class="input-group" style="margin-bottom:0;">
+                <label for="jobLng">Longitude</label>
+                <input type="number" step="0.000001" id="jobLng" placeholder="Auto-filled from city or GPS">
+              </div>
+            </div>
+            <div id="jobGeoStatus" class="geo-status"></div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="jobWorkers" data-i18n="lbl_workers_needed">Workers Required</label>
+              <input type="number" id="jobWorkers" min="1" value="1" placeholder="1">
+            </div>
+            <div class="input-group">
+              <label for="jobWorkType" data-i18n="lbl_worktype">Work Type</label>
               <select id="jobWorkType">
-                <option value="Full Time">Full Time</option>
-                <option value="Part Time">Part Time</option>
-                <option value="Contract">Contract</option>
                 <option value="Daily Wage">Daily Wage</option>
+                <option value="Contract">Contract</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Full Time">Full Time</option>
               </select>
             </div>
           </div>
           <div class="form-row">
             <div class="input-group">
-              <label for="jobCity" data-i18n="lbl_city">City *</label>
-              <input type="text" id="jobCity" placeholder="e.g., Hyderabad">
-            </div>
-            <div class="input-group">
-              <label for="jobDistrict" data-i18n="lbl_district">District *</label>
-              <input type="text" id="jobDistrict" placeholder="e.g., Hyderabad">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="input-group">
-              <label for="jobTiming" data-i18n="lbl_timing">Work Timings *</label>
+              <label for="jobTiming" data-i18n="lbl_timing">Shift Timing</label>
               <select id="jobTiming">
-                <option value="">-- Select --</option>
+                <option value="Flexible">Flexible</option>
                 <option value="Day Shift (9 AM - 6 PM)">Day Shift (9 AM - 6 PM)</option>
                 <option value="Morning (6 AM - 2 PM)">Morning (6 AM - 2 PM)</option>
                 <option value="Evening (2 PM - 10 PM)">Evening (2 PM - 10 PM)</option>
                 <option value="Night Shift">Night Shift</option>
-                <option value="Flexible">Flexible</option>
               </select>
             </div>
             <div class="input-group">
-              <label for="jobExperience" data-i18n="lbl_exp_needed">Experience Needed *</label>
+              <label for="jobExperience" data-i18n="lbl_exp_needed">Experience Needed</label>
               <select id="jobExperience">
-                <option value="">-- Select --</option>
                 <option value="Fresher">Fresher</option>
                 <option value="1-2 Years">1-2 Years</option>
                 <option value="3-5 Years">3-5 Years</option>
@@ -180,13 +204,33 @@
               <option value="Graduate">Graduate</option>
             </select>
           </div>
+          <div class="voice-note-box">
+            <div class="geo-box-header">
+              <span><i class="fas fa-microphone-lines"></i> Voice Note for Workers (optional, up to 60 seconds)</span>
+              <span id="voiceRecTimer" class="distance-badge">0s / 60s</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn-sm primary" id="btnVoiceRecStart" onclick="startJobVoiceNote()"><i class="fas fa-circle"></i> Record Voice Note</button>
+              <button type="button" class="btn-sm danger" id="btnVoiceRecStop" disabled onclick="stopJobVoiceNote()"><i class="fas fa-stop"></i> Stop</button>
+              <button type="button" class="btn-sm ghost" id="btnVoiceRecClear" style="display:none;" onclick="clearJobVoiceNote()"><i class="fas fa-trash"></i> Clear</button>
+            </div>
+            <audio id="voiceNotePreview" controls style="width:100%;margin-top:10px;display:none;"></audio>
+            <div id="voiceRecStatus" class="geo-status">Explain work details in Telugu, English, or Hindi so workers who prefer listening can play it.</div>
+          </div>
+          <label class="notify-toggle-row" for="notifyNearbyCheck">
+            <input type="checkbox" id="notifyNearbyCheck">
+            <span><strong>Notify Workers Within 5 km</strong> <small>(Check to alert nearby workers when posting)</small></span>
+          </label>
           <button type="button" class="btn-primary full" onclick="postJob()"><i class="fas fa-plus-circle"></i> <span data-i18n="post_job">Post Job</span></button>
         </div>
       </section>
 
       <!-- MY JOB POSTS SECTION -->
       <section id="section-job-posts" class="page-section">
-        <h2 class="page-title" data-i18n="menu_my_jobs">My Job Posts</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <h2 class="page-title" style="margin-bottom:0;" data-i18n="menu_my_jobs">My Job Posts</h2>
+          <button type="button" class="btn-outline" onclick="openRankingBenchmarkModal()"><i class="fas fa-chart-line"></i> View 30-Case Ranking Benchmark</button>
+        </div>
         <div id="myJobsList2"></div>
       </section>
 
@@ -198,11 +242,18 @@
         </div>
       </section>
 
-      <!-- ACCEPTED WORKERS SECTION -->
+      <!-- ACCEPTED / CONFIRMED WORKERS SECTION -->
       <section id="section-accepted" class="page-section">
-        <h2 class="page-title" data-i18n="menu_accepted_workers">Accepted Workers</h2>
+        <h2 class="page-title" data-i18n="menu_accepted_workers">Confirmed Workers — Call, Attendance &amp; Pay</h2>
+        <div id="acceptedList"></div>
+      </section>
+
+      <!-- PAYMENTS SECTION -->
+      <section id="section-payments" class="page-section">
+        <h2 class="page-title" data-i18n="menu_payments">Payments</h2>
+        <div id="managerPaymentSummary" class="stats-grid" style="margin-bottom:20px;"></div>
         <div class="card">
-          <div id="acceptedList"></div>
+          <div id="managerPaymentsList"></div>
         </div>
       </section>
 
@@ -329,8 +380,26 @@
             <label for="acc_city" data-i18n="lbl_city_plain">City</label>
             <input type="text" id="acc_city">
           </div>
+          <div class="geo-box">
+            <div class="geo-box-header">
+              <span><i class="fas fa-location-crosshairs"></i> Default Site Coordinates</span>
+              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('acc_lat', 'acc_lng', 'accGeoStatus')"><i class="fas fa-crosshairs"></i> Use My GPS</button>
+            </div>
+            <div class="form-row">
+              <div class="input-group" style="margin-bottom:0;">
+                <label for="acc_lat">Latitude</label>
+                <input type="number" step="0.000001" id="acc_lat" placeholder="e.g., 16.306700">
+              </div>
+              <div class="input-group" style="margin-bottom:0;">
+                <label for="acc_lng">Longitude</label>
+                <input type="number" step="0.000001" id="acc_lng" placeholder="e.g., 80.436500">
+              </div>
+            </div>
+            <div id="accGeoStatus" class="geo-status"></div>
+          </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="btn-primary" onclick="saveManagerProfile()"><i class="fas fa-save"></i> <span data-i18n="save_profile">Save Profile</span></button>
+            <button type="button" class="btn-outline" onclick="openVerifyOtpModal()"><i class="fas fa-shield-alt"></i> Verify Account (OTP)</button>
             <button type="button" class="btn-outline" onclick="changeProfession()"><i class="fas fa-exchange-alt"></i> <span data-i18n="switch_to_worker">Switch to Worker</span></button>
           </div>
         </div>
@@ -339,6 +408,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>

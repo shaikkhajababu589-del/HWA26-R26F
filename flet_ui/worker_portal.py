@@ -22,13 +22,16 @@ from flet_ui.components import (
     WORK_TYPES,
     app_frame,
     build_messages_view,
+    build_payments_view,
     build_referral_view,
     build_wage_estimator_view,
+    format_money,
     language_menu,
     match_badge,
     quick_action_pill,
     section_header,
     show_app_sheet,
+    show_masked_call_sheet,
     show_toast,
     stat_card,
     status_chip,
@@ -45,6 +48,7 @@ class WorkerPortal:
         (ft.Icons.ASSIGNMENT, "menu_applications"),
         (ft.Icons.BOOKMARK, "menu_saved"),
         (ft.Icons.CARD_GIFTCARD, "menu_offers"),
+        (ft.Icons.RECEIPT_LONG, "menu_payments"),
         (ft.Icons.CHAT, "menu_messages"),
         (ft.Icons.WORKSPACE_PREMIUM, "menu_skill_test"),
         (ft.Icons.CALCULATE, "menu_wage_estimator"),
@@ -152,12 +156,12 @@ class WorkerPortal:
 
         def on_nav_change(e: ft.ControlEvent) -> None:
             idx = e.control.selected_index
-            self.section_idx = 5 if idx == 4 else idx
+            self.section_idx = 6 if idx == 4 else idx
             self.render_body()
 
         nav_bar = ft.NavigationBar(
             bgcolor=ft.Colors.WHITE,
-            selected_index=self.section_idx if self.section_idx < 4 else (4 if self.section_idx == 5 else 0),
+            selected_index=self.section_idx if self.section_idx < 4 else (4 if self.section_idx == 6 else 0),
             on_change=on_nav_change,
             destinations=[
                 ft.NavigationBarDestination(icon=ft.Icons.HOME_OUTLINED, selected_icon=ft.Icons.HOME, label=self._t("nav_home")),
@@ -194,7 +198,7 @@ class WorkerPortal:
                 ft.Container(
                     padding=ft.Padding.only(right=10, left=4),
                     content=ft.GestureDetector(
-                        on_tap=lambda _: self._go(9),
+                        on_tap=lambda _: self._go(10),
                         content=ft.CircleAvatar(
                             radius=16,
                             bgcolor=PRIMARY,
@@ -223,9 +227,22 @@ class WorkerPortal:
 
     def _apply(self, job_id: int, quick: bool = False) -> None:
         try:
-            res = self.api.apply_job(job_id, self.user["email"], quick=quick)
-            show_toast(self.page, res.get("message", "Applied!"), "success")
+            res = self.api.accept_job(job_id, self.user["email"])
+            show_toast(self.page, res.get("message", "Job accepted! Waiting for confirmation."), "success")
             self.refresh()
+        except Exception as exc:
+            show_toast(self.page, str(exc), "error")
+
+    def _masked_call(self, app: Dict[str, Any]) -> None:
+        try:
+            res = self.api.initiate_masked_call(int(app["id"]), self.user["email"])
+            call_info = res.get("call") or {}
+            show_masked_call_sheet(
+                self.page,
+                call_info,
+                lambda: self._message_manager(app["managerEmail"], app["managerName"]),
+            )
+            self.refresh(render=False)
         except Exception as exc:
             show_toast(self.page, str(exc), "error")
 
@@ -249,7 +266,7 @@ class WorkerPortal:
                 show_toast(self.page, str(exc), "error")
                 return
         self.active_peer = {"email": mgr_email, "name": mgr_name}
-        self._go(5)
+        self._go(6)
 
     def _show_notifs_sheet(self) -> None:
         notifs = self.data.get("notifications") or []
@@ -272,15 +289,12 @@ class WorkerPortal:
             self.page.pop_dialog()
             self._apply(job["id"])
 
-        def close_and_chat(_) -> None:
-            self.page.pop_dialog()
-            self._message_manager(job["managerEmail"], job["manager"])
-
+        dist_txt = f" · {job['distanceKm']:.1f} km away" if isinstance(job.get("distanceKm"), (int, float)) else ""
         show_app_sheet(
             self.page,
             job["title"],
             [
-                ft.Row([ft.Text(f"{job['manager']} · {job['city']}", color=TEXT_MUTED, expand=True), match_badge(int(job.get("matchScore", 0)))]),
+                ft.Row([ft.Text(f"{job['manager']} · {job.get('location') or job['city']}{dist_txt}", color=TEXT_MUTED, expand=True), match_badge(int(job.get("matchScore", 0)))]),
                 ft.Container(
                     bgcolor=SURFACE,
                     border=ft.Border.all(1, BORDER),
@@ -288,30 +302,32 @@ class WorkerPortal:
                     padding=12,
                     content=ft.Column(
                         [
-                            ft.Text(f"Job Role: {job['role']}"),
-                            ft.Text(f"Work Type: {job['workType']}"),
-                            ft.Text(f"Workers Required: {job['workers']}"),
-                            ft.Text(f"Experience Needed: {job['experience']}"),
-                            ft.Text(f"Education: {job.get('education', 'Any')}"),
-                            ft.Text(f"Timings: {job['timing']}"),
-                            ft.Text(f"Location: {job['district']}, {job.get('state') or job['city']}"),
+                            ft.Text(f"Skill / Role: {job['role']}"),
+                            ft.Text(f"Wage: {job.get('wageDisplay') or 'Discuss on confirm'}", weight=ft.FontWeight.BOLD, color=SUCCESS),
+                            ft.Text(f"Start Time: {job.get('startTime') or job['timing']}"),
+                            ft.Text(f"Site Location: {job.get('location') or job['city']}"),
+                            ft.Text(f"Work Type: {job['workType']} · {job['workers']} workers"),
+                            ft.Text("Contact: Masked call & in-app chat unlock after employer confirms.", size=12, color=TEXT_MUTED),
                         ],
                         spacing=4,
                     ),
                 ),
-                ft.Row(
-                    [
-                        ft.FilledButton(self._t("apply_now"), icon=ft.Icons.SEND, on_click=close_and_apply, expand=True),
-                        ft.OutlinedButton(self._t("message"), icon=ft.Icons.CHAT, on_click=close_and_chat),
-                    ],
-                    spacing=10,
-                ),
+                ft.FilledButton(self._t("apply"), icon=ft.Icons.SEND, on_click=close_and_apply, width=float("inf")),
             ],
         )
 
     def _job_card(self, job: Dict[str, Any]) -> ft.Container:
         saved_ids = self.data.get("savedJobIds") or []
         is_saved = job["id"] in saved_ids
+        chips: list[ft.Control] = [ft.Chip(label=ft.Text(job["role"], size=11))]
+        if job.get("wageDisplay"):
+            chips.append(ft.Chip(label=ft.Text(job["wageDisplay"], size=11, weight=ft.FontWeight.BOLD), bgcolor=ft.Colors.with_opacity(0.12, SUCCESS)))
+        if isinstance(job.get("distanceKm"), (int, float)):
+            lbl = f"{job['distanceKm']:.1f} km · Nearby" if job.get("isNearby") else f"{job['distanceKm']:.1f} km"
+            chips.append(ft.Chip(label=ft.Text(lbl, size=11), bgcolor=ft.Colors.with_opacity(0.12, SUCCESS if job.get("isNearby") else TEXT_MUTED)))
+        if job.get("startTime"):
+            chips.append(ft.Chip(label=ft.Text(job["startTime"].replace("T", " "), size=11)))
+
         return ft.Container(
             bgcolor=ft.Colors.WHITE,
             border=ft.Border.all(1, BORDER),
@@ -325,7 +341,7 @@ class WorkerPortal:
                             ft.Column(
                                 [
                                     ft.Text(job["title"], size=15, weight=ft.FontWeight.W_800, color=TEXT_MAIN),
-                                    ft.Text(f"{job['manager']} · {job['city']}", size=12, color=TEXT_MUTED),
+                                    ft.Text(f"{job['manager']} · {job.get('location') or job['city']}", size=12, color=TEXT_MUTED),
                                 ],
                                 spacing=2,
                                 expand=True,
@@ -333,20 +349,11 @@ class WorkerPortal:
                             match_badge(int(job.get("matchScore", 0))),
                         ]
                     ),
-                    ft.Row(
-                        [
-                            ft.Chip(label=ft.Text(job["role"], size=11)),
-                            ft.Chip(label=ft.Text(job["workType"], size=11)),
-                            ft.Chip(label=ft.Text(f"{job['workers']} workers", size=11)),
-                        ],
-                        wrap=True,
-                        spacing=6,
-                    ),
+                    ft.Row(chips, wrap=True, spacing=6),
                     ft.Row(
                         [
                             ft.FilledButton(self._t("apply"), icon=ft.Icons.SEND, on_click=lambda _, jid=job["id"]: self._apply(jid)),
                             ft.OutlinedButton(self._t("saved") if is_saved else self._t("save"), icon=ft.Icons.BOOKMARK if is_saved else ft.Icons.BOOKMARK_BORDER, on_click=lambda _, jid=job["id"]: self._toggle_save(jid)),
-                            ft.IconButton(ft.Icons.CHAT_OUTLINED, icon_color=PRIMARY, tooltip=self._t("message"), on_click=lambda _, j=job: self._message_manager(j["managerEmail"], j["manager"])),
                         ]
                     ),
                 ],
@@ -368,10 +375,11 @@ class WorkerPortal:
                 spacing=10,
                 controls=[
                     quick_action_pill(ft.Icons.SEARCH, self._t("find_jobs"), lambda _: self._go(1)),
-                    quick_action_pill(ft.Icons.WORKSPACE_PREMIUM, self._t("menu_skill_test"), lambda _: self._go(6), SUCCESS),
-                    quick_action_pill(ft.Icons.CALCULATE, self._t("qa_wages"), lambda _: self._go(7), SECONDARY),
+                    quick_action_pill(ft.Icons.RECEIPT_LONG, self._t("menu_payments"), lambda _: self._go(5), SUCCESS),
+                    quick_action_pill(ft.Icons.WORKSPACE_PREMIUM, self._t("menu_skill_test"), lambda _: self._go(7), SUCCESS),
+                    quick_action_pill(ft.Icons.CALCULATE, self._t("qa_wages"), lambda _: self._go(8), SECONDARY),
                     quick_action_pill(ft.Icons.CARD_GIFTCARD, self._t("qa_offers"), lambda _: self._go(4), WARNING),
-                    quick_action_pill(ft.Icons.GROUP_ADD, self._t("menu_referrals"), lambda _: self._go(8), PRIMARY),
+                    quick_action_pill(ft.Icons.GROUP_ADD, self._t("menu_referrals"), lambda _: self._go(9), PRIMARY),
                 ],
             )
 
@@ -380,11 +388,10 @@ class WorkerPortal:
                 spacing=10,
                 controls=[
                     stat_card(self._t("stat_available"), s.get("available", 0), ft.Icons.WORK),
-                    stat_card(self._t("stat_applied"), s.get("applied", 0), ft.Icons.SEND),
+                    stat_card(self._t("stat_nearby"), s.get("nearbyJobs", 0), ft.Icons.NEAR_ME, SUCCESS),
                     stat_card(self._t("stat_pending"), s.get("pending", 0), ft.Icons.HOURGLASS_TOP, WARNING),
                     stat_card(self._t("stat_accepted"), s.get("accepted", 0), ft.Icons.CHECK_CIRCLE, SUCCESS),
-                    stat_card(self._t("stat_rejected"), s.get("rejected", 0), ft.Icons.CANCEL, DANGER),
-                    stat_card(self._t("stat_saved"), s.get("saved", 0), ft.Icons.BOOKMARK),
+                    stat_card(self._t("stat_total_paid"), format_money(s.get("totalPaid", 0)), ft.Icons.CURRENCY_RUPEE, PRIMARY),  # type: ignore[arg-type]
                 ],
             )
 
@@ -423,7 +430,7 @@ class WorkerPortal:
                             [
                                 ft.Row([ft.Text(self._t("profile_completion"), weight=ft.FontWeight.BOLD, expand=True), ft.Text(f"{round(pct * 100)}%", weight=ft.FontWeight.BOLD, color=PRIMARY)]),
                                 ft.ProgressBar(value=pct, color=PRIMARY),
-                                ft.TextButton(self._t("complete_profile"), on_click=lambda _: self._go(9)),
+                                ft.TextButton(self._t("complete_profile"), on_click=lambda _: self._go(10)),
                             ],
                             spacing=6,
                         ),
@@ -447,10 +454,12 @@ class WorkerPortal:
 
             search_field.on_submit = do_search
             jobs = self.data.get("jobs") or []
-            if self.role_chip_filter != "All":
+            if self.role_chip_filter == "Nearby ≤ 5 km":
+                jobs = [j for j in jobs if j.get("isNearby")]
+            elif self.role_chip_filter != "All":
                 jobs = [j for j in jobs if j["role"] == self.role_chip_filter or j["workType"] == self.role_chip_filter]
 
-            chip_options = ["All", "Electrician", "Plumber", "Carpenter", "Painter", "Full Time", "Daily Wage"]
+            chip_options = ["All", "Nearby ≤ 5 km", "Electrician", "Plumber", "Carpenter", "Painter", "Daily Wage"]
             filter_chips = ft.Row(
                 scroll=ft.ScrollMode.AUTO,
                 spacing=6,
@@ -476,28 +485,125 @@ class WorkerPortal:
             )
         elif idx == 2:
             apps = self.data.get("applications") or []
+            booking_cards = []
+            for a in apps:
+                att = a.get("attendance") or {}
+                pay = a.get("payment") or {}
+                is_conf = a["status"] == "accepted"
+                items: list[ft.Control] = [
+                    ft.Row(
+                        [
+                            ft.Text(a["jobTitle"], weight=ft.FontWeight.W_800, size=15, expand=True),
+                            status_chip("confirmed" if is_conf else a["status"]),
+                        ]
+                    ),
+                    ft.Text(
+                        f"{a['managerName']} · {a.get('jobLocation') or a.get('jobCity') or ''}"
+                        + (f" · {a.get('wageDisplay')}" if a.get("wageDisplay") else ""),
+                        size=12,
+                        color=TEXT_MUTED,
+                    ),
+                ]
+                if not is_conf:
+                    items.append(
+                        ft.Text(
+                            "Contact, masked calling & OTP/QR attendance unlock once employer confirms."
+                            if a["status"] == "pending"
+                            else "Booking was declined by the employer.",
+                            size=12,
+                            color=TEXT_MUTED,
+                        )
+                    )
+                else:
+                    items.append(
+                        ft.Container(
+                            bgcolor=SURFACE,
+                            border=ft.Border.all(1, BORDER),
+                            border_radius=10,
+                            padding=10,
+                            content=ft.Column(
+                                [
+                                    ft.Text(f"Masked Relay: {a.get('maskedNumber') or ''} (Ext. {a.get('callSessionCode') or ''})", size=12, weight=ft.FontWeight.BOLD, color=SECONDARY),
+                                    ft.Row(
+                                        [
+                                            ft.FilledButton("Masked Call", icon=ft.Icons.PHONE, on_click=lambda _, app=a: self._masked_call(app)),
+                                            ft.OutlinedButton("Chat", icon=ft.Icons.CHAT, on_click=lambda _, app=a: self._message_manager(app["managerEmail"], app["managerName"])),
+                                        ],
+                                        wrap=True,
+                                    ),
+                                ],
+                                spacing=6,
+                            ),
+                        )
+                    )
+                    if att.get("status") in ("checked_in", "checked_out"):
+                        items.append(
+                            ft.Text(
+                                f"Attendance: {att['status'].replace('_', ' ').upper()} via {(att.get('method') or 'otp').upper()}",
+                                size=12,
+                                color=SUCCESS,
+                                weight=ft.FontWeight.BOLD,
+                            )
+                        )
+                    else:
+                        code_f = ft.TextField(hint_text="6-digit OTP or QR token (WC-ATT:...)", dense=True, border=ft.InputBorder.OUTLINE, expand=True)
+
+                        def verify_cb(method_name: str, app_id: int, field: ft.TextField) -> None:
+                            val = (field.value or "").strip()
+                            if not val:
+                                show_toast(self.page, "Enter OTP or QR token", "error")
+                                return
+                            try:
+                                res = self.api.verify_attendance(app_id, self.user["email"], method_name, val)
+                                show_toast(self.page, res.get("message", "Checked in!"), "success")
+                                self.refresh()
+                            except Exception as exc:
+                                show_toast(self.page, str(exc), "error")
+
+                        items.append(
+                            ft.Column(
+                                [
+                                    code_f,
+                                    ft.Row(
+                                        [
+                                            ft.FilledButton("Verify OTP", on_click=lambda _, aid=int(a["id"]), f=code_f: verify_cb("otp", aid, f)),
+                                            ft.OutlinedButton("Verify QR", icon=ft.Icons.QR_CODE_SCANNER, on_click=lambda _, aid=int(a["id"]), f=code_f: verify_cb("qr", aid, f)),
+                                        ],
+                                        wrap=True,
+                                    ),
+                                ],
+                                spacing=6,
+                            )
+                        )
+
+                    if pay.get("status") == "paid":
+                        items.append(
+                            ft.Text(
+                                f"PAID {format_money(pay.get('amount'))} on {pay.get('paymentDate')} (#PAY-{pay.get('id')})",
+                                size=12,
+                                color=SUCCESS,
+                                weight=ft.FontWeight.W_800,
+                            )
+                        )
+                    else:
+                        items.append(ft.Text("Payment: Pending", size=12, color=WARNING, weight=ft.FontWeight.W_600))
+
+                booking_cards.append(
+                    ft.Container(
+                        bgcolor=ft.Colors.WHITE,
+                        border=ft.Border.all(1, BORDER),
+                        border_radius=14,
+                        padding=14,
+                        content=ft.Column(items, spacing=8),
+                    )
+                )
+
             self.body_host.content = ft.ListView(
                 padding=16,
                 spacing=10,
                 controls=[
-                    ft.Text(self._t("my_applications"), size=20, weight=ft.FontWeight.W_800),
-                    *(
-                        [
-                            ft.Container(
-                                bgcolor=ft.Colors.WHITE,
-                                border=ft.Border.all(1, BORDER),
-                                border_radius=14,
-                                content=ft.ListTile(
-                                    title=ft.Text(a["jobTitle"], weight=ft.FontWeight.BOLD),
-                                    subtitle=ft.Text(f"{a['managerName']} · {time_ago(a['date'])}"),
-                                    trailing=status_chip(a["status"]),
-                                ),
-                            )
-                            for a in apps
-                        ]
-                        if apps
-                        else [ft.Text(self._t("no_applications"), color=TEXT_MUTED)]
-                    ),
+                    ft.Text("My Bookings & Attendance", size=20, weight=ft.FontWeight.W_800),
+                    *(booking_cards or [ft.Text(self._t("no_applications"), color=TEXT_MUTED)]),
                 ],
             )
         elif idx == 3:
@@ -561,6 +667,12 @@ class WorkerPortal:
                 ],
             )
         elif idx == 5:
+            self.body_host.content = build_payments_view(
+                self.data.get("payments") or [],
+                self.data.get("paymentSummary") or {},
+                is_manager=False,
+            )
+        elif idx == 6:
             def select_peer(peer: Optional[Dict[str, str]]) -> None:
                 self.active_peer = peer
                 self.refresh()
@@ -575,7 +687,7 @@ class WorkerPortal:
                 self.refresh,
                 self.lang,
             )
-        elif idx == 6:
+        elif idx == 7:
             qs = SKILL_QUESTIONS.get(self.skill_role, SKILL_QUESTIONS["Electrician"])
 
             def pick_role(r: str) -> None:
@@ -637,9 +749,9 @@ class WorkerPortal:
                     ft.FilledButton(self._t("submit_test"), icon=ft.Icons.CHECK, on_click=submit_test),
                 ],
             )
-        elif idx == 7:
-            self.body_host.content = build_wage_estimator_view(self.lang)
         elif idx == 8:
+            self.body_host.content = build_wage_estimator_view(self.lang)
+        elif idx == 9:
             def on_ref_updated(u: Dict[str, Any]) -> None:
                 self.user = u
                 self.on_user_updated(u)
@@ -657,24 +769,29 @@ class WorkerPortal:
             dist_f = ft.TextField(label=self._t("lbl_district").replace(" *", ""), value=self.user.get("district", ""), border=ft.InputBorder.OUTLINE)
             city_f = ft.TextField(label=self._t("lbl_city").replace(" *", ""), value=self.user.get("city", ""), border=ft.InputBorder.OUTLINE)
             edu_f = ft.TextField(label=self._t("lbl_education").replace(" (Optional)", ""), value=self.user.get("education", ""), border=ft.InputBorder.OUTLINE)
+            lat_f = ft.TextField(label="Latitude (for 5 km alerts)", value=str(self.user.get("latitude") or ""), border=ft.InputBorder.OUTLINE)
+            lng_f = ft.TextField(label="Longitude (for 5 km alerts)", value=str(self.user.get("longitude") or ""), border=ft.InputBorder.OUTLINE)
 
             def save_profile(_: ft.ControlEvent) -> None:
                 roles = [r.strip() for r in (roles_f.value or "").split(",") if r.strip()]
+                payload: Dict[str, Any] = {
+                    "name": (name_f.value or "").strip(),
+                    "mobile": (mobile_f.value or "").strip(),
+                    "jobRoles": roles,
+                    "workType": wt_dd.value,
+                    "experience": exp_dd.value,
+                    "state": (state_f.value or "").strip(),
+                    "district": (dist_f.value or "").strip(),
+                    "city": (city_f.value or "").strip(),
+                    "education": (edu_f.value or "").strip(),
+                }
+                lat_v = (lat_f.value or "").strip()
+                lng_v = (lng_f.value or "").strip()
+                if lat_v or lng_v:
+                    payload["latitude"] = lat_v
+                    payload["longitude"] = lng_v
                 try:
-                    res = self.api.update_user(
-                        self.user["email"],
-                        {
-                            "name": (name_f.value or "").strip(),
-                            "mobile": (mobile_f.value or "").strip(),
-                            "jobRoles": roles,
-                            "workType": wt_dd.value,
-                            "experience": exp_dd.value,
-                            "state": (state_f.value or "").strip(),
-                            "district": (dist_f.value or "").strip(),
-                            "city": (city_f.value or "").strip(),
-                            "education": (edu_f.value or "").strip(),
-                        },
-                    )
+                    res = self.api.update_user(self.user["email"], payload)
                     self.user = res["user"]
                     self.on_user_updated(self.user)
                     show_toast(self.page, res.get("message", "Profile updated!"), "success")
@@ -712,6 +829,8 @@ class WorkerPortal:
                                 dist_f,
                                 city_f,
                                 edu_f,
+                                lat_f,
+                                lng_f,
                                 ft.FilledButton(self._t("save_profile"), icon=ft.Icons.SAVE, on_click=save_profile, width=float("inf")),
                                 ft.OutlinedButton(self._t("switch_to_manager"), icon=ft.Icons.SWAP_HORIZ, on_click=switch_role, width=float("inf")),
                             ],

@@ -1,4 +1,4 @@
-"""HTTP client for the WorkConnect Flet (Python Flutter) app talking to Node.js + Python SQLite API."""
+"""HTTP client for the WorkConnect Flet (Python Flutter) app talking to Node.js + Python Supabase API."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ class WorkConnectApi:
             return False
 
     def ensure_server_running(self) -> bool:
-        """Ensure shared Node.js + Python SQLite server is running so website & app share backend/workconnect.db."""
+        """Ensure shared Node.js + Python Supabase server is running so website & app share the same database."""
         if self.health():
             return True
         if "localhost:3000" not in self.base_url and "127.0.0.1:3000" not in self.base_url:
@@ -96,8 +96,9 @@ class WorkConnectApi:
     def reset_password(self, email: str, otp: str, new_password: str) -> Dict[str, Any]:
         return self._request("POST", "/auth/forgot/reset", {"email": email, "otp": otp, "newPassword": new_password})
 
-    def fetch_user(self, email: str) -> Dict[str, Any]:
-        return self._request("GET", f"/users/{urllib.parse.quote(email, safe='')}")
+    def fetch_user(self, email: str, viewer_email: str = "") -> Dict[str, Any]:
+        suffix = f"?viewerEmail={urllib.parse.quote(viewer_email, safe='')}" if viewer_email else ""
+        return self._request("GET", f"/users/{urllib.parse.quote(email, safe='')}{suffix}")
 
     def update_user(self, email: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         return self._request("PUT", f"/users/{urllib.parse.quote(email, safe='')}", payload)
@@ -113,6 +114,13 @@ class WorkConnectApi:
     def create_job(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         return self._request("POST", "/jobs", payload)
 
+    def notify_job_nearby(self, job_id: int, manager_email: str, enabled: bool = True, radius_km: float = 5.0) -> Dict[str, Any]:
+        return self._request(
+            "POST",
+            f"/jobs/{job_id}/notify-nearby",
+            {"managerEmail": manager_email, "enabled": enabled, "notifyRadiusKm": radius_km},
+        )
+
     def update_job_title(self, job_id: int, title: str) -> Dict[str, Any]:
         return self._request("PUT", f"/jobs/{job_id}", {"title": title})
 
@@ -122,8 +130,50 @@ class WorkConnectApi:
     def apply_job(self, job_id: int, worker_email: str, quick: bool = False) -> Dict[str, Any]:
         return self._request("POST", "/applications", {"jobId": job_id, "workerEmail": worker_email, "quick": quick})
 
-    def respond_application(self, app_id: int, status: str) -> Dict[str, Any]:
-        return self._request("PATCH", f"/applications/{app_id}", {"status": status})
+    def accept_job(self, job_id: int, worker_email: str) -> Dict[str, Any]:
+        return self._request("POST", f"/jobs/{job_id}/accept", {"workerEmail": worker_email})
+
+    def respond_application(self, app_id: int, status: str, manager_email: str = "") -> Dict[str, Any]:
+        body: Dict[str, Any] = {"status": status}
+        if manager_email:
+            body["managerEmail"] = manager_email
+        return self._request("PATCH", f"/applications/{app_id}", body)
+
+    def initiate_masked_call(self, app_id: int, caller_email: str) -> Dict[str, Any]:
+        return self._request("POST", "/calls/masked", {"appId": app_id, "callerEmail": caller_email})
+
+    def qr_svg_url(self, app_id: int, manager_email: str, version: str = "") -> str:
+        qp = httpx.QueryParams({"managerEmail": manager_email, **({"v": version} if version else {})})
+        return f"{self.base_url}/hires/{app_id}/qr.svg?{qp}"
+
+    def verify_attendance(
+        self,
+        app_id: int,
+        worker_email: str,
+        method: str,
+        code: str,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        body: Dict[str, Any] = {
+            "appId": app_id,
+            "workerEmail": worker_email,
+            "method": method,
+            "code": code,
+        }
+        if latitude is not None and longitude is not None:
+            body["latitude"] = latitude
+            body["longitude"] = longitude
+        return self._request("POST", "/attendance/verify", body)
+
+    def regenerate_attendance(self, app_id: int, manager_email: str) -> Dict[str, Any]:
+        return self._request("POST", f"/attendance/{app_id}/regenerate", {"managerEmail": manager_email})
+
+    def checkout_attendance(self, app_id: int, manager_email: str) -> Dict[str, Any]:
+        return self._request("POST", f"/attendance/{app_id}/checkout", {"managerEmail": manager_email})
+
+    def mark_payment_paid(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        return self._request("POST", "/payments/mark-paid", payload)
 
     def toggle_saved_job(self, job_id: int, worker_email: str) -> Dict[str, Any]:
         return self._request("POST", "/saved-jobs/toggle", {"jobId": job_id, "workerEmail": worker_email})

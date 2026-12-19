@@ -100,12 +100,12 @@ function checkPythonHealth() {
 async function ensurePythonService() {
   const health = await checkPythonHealth();
   if (health.ok) {
-    console.log(`[server.js] Connected to existing Python SQLite service on ${CONFIG.pythonHost}:${CONFIG.pythonPort}`);
+    console.log(`[server.js] Connected to existing Python Supabase service on ${CONFIG.pythonHost}:${CONFIG.pythonPort}`);
     return;
   }
 
   const pyCmd = process.platform === 'win32' ? 'python' : 'python3';
-  console.log(`[server.js] Starting Python SQLite service (${pyCmd} backend/db_service.py --serve)...`);
+  console.log(`[server.js] Starting Python Supabase service (${pyCmd} backend/db_service.py --serve)...`);
   pythonProc = spawn(pyCmd, [PY_SERVICE_PATH, '--serve'], {
     cwd: ROOT_DIR,
     stdio: ['ignore', 'pipe', 'pipe']
@@ -125,7 +125,7 @@ async function ensurePythonService() {
     const check = await checkPythonHealth();
     if (check.ok) return;
   }
-  console.warn('[server.js] Python SQLite service did not respond to /health within 5s');
+  console.warn('[server.js] Python Supabase service did not respond to /health within 5s');
 }
 
 function proxyToPython(req, res) {
@@ -136,6 +136,12 @@ function proxyToPython(req, res) {
     const headers = {
       'Content-Type': req.headers['content-type'] || 'application/json; charset=utf-8'
     };
+    if (req.headers['authorization']) {
+      headers['Authorization'] = req.headers['authorization'];
+    }
+    if (req.headers['x-forwarded-for'] || req.socket?.remoteAddress) {
+      headers['X-Forwarded-For'] = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    }
     if (body.length > 0) {
       headers['Content-Length'] = body.length;
     }
@@ -159,7 +165,7 @@ function proxyToPython(req, res) {
 
     proxyReq.on('error', (err) => {
       sendJson(res, 502, {
-        error: 'Python SQLite service unavailable',
+        error: 'Python Supabase service unavailable',
         detail: err.message
       });
     });
@@ -179,19 +185,28 @@ function serveStaticFile(req, res, pathname) {
   }
 
   const safePath = path.normalize(path.join(ROOT_DIR, target));
-  if (!safePath.startsWith(ROOT_DIR)) {
+  const rel = path.relative(ROOT_DIR, safePath).replace(/\\/g, '/');
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
 
   const ext = path.extname(safePath).toLowerCase();
-  const rel = path.relative(ROOT_DIR, safePath).replace(/\\/g, '/');
+  const baseName = path.basename(safePath).toLowerCase();
   if (
     rel.startsWith('backend/') ||
     rel.startsWith('flet_ui/') ||
+    rel.startsWith('supabase/') ||
+    rel.startsWith('config/') ||
+    rel.startsWith('data/') ||
+    rel.startsWith('.git/') ||
+    baseName === '.env' ||
+    baseName.startsWith('.env.') ||
     ext === '.db' ||
     ext === '.py' ||
-    rel === 'server.js'
+    ext === '.sql' ||
+    rel === 'server.js' ||
+    rel === 'package.json'
   ) {
     res.writeHead(403);
     return res.end('Forbidden');

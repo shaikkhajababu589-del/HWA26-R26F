@@ -852,3 +852,378 @@ body { background: var(--bg-dark); color: var(--text); overflow-x: hidden; min-h
     transform: none !important;
   }
 }
+
+/* ============================================
+   PHASE-2 MC-2: NEARBY, MASKED CALL, OTP/QR, PAYMENTS
+   ============================================ */
+.geo-box {
+  background: #fffaf5;
+  border: 1px dashed var(--border-hover);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.geo-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.geo-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.geo-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.broadcast-result {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #065f46;
+  font-size: 13px;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.broadcast-result h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.broadcast-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.nearby-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.distance-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(107, 114, 128, 0.12);
+  color: var(--text-muted);
+}
+.wage-pill {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.booking-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.06);
+}
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.booking-header h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.booking-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.booking-panel {
+  background: #fffaf5;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.booking-panel h5 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.relay-box {
+  background: #ffffff;
+  border: 1px solid var(--border-hover);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.relay-num {
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--worker-secondary);
+}
+.otp-display {
+  font-family: 'Courier New', monospace;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: var(--worker-secondary);
+  background: #ffffff;
+  border: 2px dashed rgba(249, 115, 22, 0.45);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.qr-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+.qr-preview img {
+  width: 170px;
+  height: 170px;
+  display: block;
+}
+.qr-token-text {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  word-break: break-all;
+  text-align: center;
+}
+.checkin-tabs {
+  display: flex;
+  gap: 6px;
+}
+.checkin-tabs button {
+  flex: 1;
+}
+.payment-receipt {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  color: #065f46;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.payment-receipt .amt {
+  font-size: 22px;
+  font-weight: 900;
+  color: #047857;
+}
+.status-badge.paid,
+.status-badge.checked_in,
+.status-badge.checked_out {
+  background: rgba(16, 185, 129, 0.15);
+  color: #047857;
+}
+.btn-outline.active-filter {
+  background: linear-gradient(135deg, var(--worker-primary), var(--worker-secondary));
+  color: #ffffff;
+  border-color: transparent;
+}
+.qr-scanner-video {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  background: #111827;
+  object-fit: cover;
+}
+.input-group input[type="datetime-local"],
+.input-group input[type="date"],
+.input-group input[type="number"],
+.input-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: #fffaf5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+.notify-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: #fffaf5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+}
+.notify-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--worker-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.notify-toggle-row small {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.post-job-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.post-job-actions button {
+  flex: 1;
+  min-width: 190px;
+  padding: 14px 18px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ============================================
+   PHASE-2/3: RANKING, VOICE, MIN WAGE, ADMIN
+   ============================================ */
+.voice-assist-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px dashed rgba(249, 115, 22, 0.45);
+  border-radius: 12px;
+}
+.voice-note-box {
+  background: #fffaf5;
+  border: 1px dashed var(--border-hover);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.wage-warning-banner {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+}
+.wage-warning-banner.ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #065f46;
+}
+.reason-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--worker-secondary);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 14px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--worker-primary), var(--worker-secondary));
+}
+.low-wage-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+.admin-theme .sidebar li.active {
+  background: linear-gradient(135deg, #1f2937, #374151);
+}
+.admin-theme .logo,
+.admin-theme .stat-icon {
+  color: #1f2937;
+}
+.admin-theme .avatar {
+  background: linear-gradient(135deg, #1f2937, #374151);
+}

@@ -17,8 +17,9 @@
     <pythonPort>5051</pythonPort>
   </server>
   <database>
-    <engine>sqlite3</engine>
-    <path>backend/workconnect.db</path>
+    <engine>supabase</engine>
+    <url>https://eqhogfketawhmqpogdlx.supabase.co</url>
+    <schema>public</schema>
     <xmlExportPath>data/workconnect.xml</xmlExportPath>
   </database>
   <security>
