@@ -54,33 +54,361 @@ function escapeHtml(str) {
 
 // ---------- i18n (Translations) ----------
 const I18N = {
-  en: { nav_features:"Features", nav_how:"How it Works", nav_login:"Login", nav_start:"Get Started", hero_badge:"#1 Worker Platform", hero_h1a:"Connect. Work.", hero_h1b:"Succeed.", hero_p:"The modern platform connecting skilled workers with managers. Post jobs, hire talent, and grow your career — all in one place.", hero_start:"Get Started", hero_login:"Login", stat_workers:"Workers", stat_managers:"Managers", stat_jobs:"Jobs Posted", cat_construction:"Construction", cat_plumbing:"Plumbing", cat_electrician:"Electrician", cat_painting:"Painting", feat_label:"Why Us", feat_h2:"Why Choose WorkConnect?", feat_sub:"Built for workers who take pride in their craft", feat1_t:"Instant Connect", feat1_d:"Connect directly with employers and workers in seconds.", feat2_t:"Trusted & Secure", feat2_d:"Verified profiles, secure messaging, and full privacy.", feat3_t:"Direct Messaging", feat3_d:"Two-way chat between workers and managers.", feat4_t:"Track Progress", feat4_d:"Monitor applications and recruitment in real-time.", how_label:"Simple Steps", how_h2:"How it Works", how_sub:"Get started in under 2 minutes", step1_t:"Register", step1_d:"Sign up as Worker or Manager", step2_t:"Complete Profile", step2_d:"Add your skills and preferences", step3_t:"Connect", step3_d:"Find jobs or post opportunities", step4_t:"Get Hired", step4_d:"Start working together", login_h:"Welcome Back", login_sub:"Login to continue", lbl_email:"Email", lbl_email_phone:"Email or Phone Number", lbl_password:"Password", forgot:"Forgot Password?", btn_login:"Login", no_acc:"Don't have an account?", btn_register:"Register", signup_h:"Create Account", signup_sub:"Choose your role to continue", role_worker:"Worker", role_manager:"Manager", have_acc:"Already have an account?", btn_login_link:"Login", wr_h:"Worker Sign Up", wr_sub:"Find jobs that match your skills", mr_h:"Manager Sign Up", mr_sub:"Post jobs & hire skilled workers", lbl_fullname:"Full Name *", lbl_mobile:"Mobile Number *", lbl_jobrole:"Job Role *", lbl_worktype:"Work Type *", lbl_experience:"Experience *", lbl_state:"State *", lbl_district:"District *", lbl_city:"City *", lbl_timing:"Work Timings *", lbl_education:"Education (Optional)", lbl_workers_needed:"Workers Required *", wt_full:"Full Time", wt_part:"Part Time", wt_contract:"Contract", wt_daily:"Daily Wage", exp_fresher:"Fresher", btn_create:"Create Account", forgot_h:"Reset Password", forgot_sub:"Enter your registered email to receive an OTP", btn_send_otp:"Send OTP", lbl_otp:"Enter 6-Digit OTP", lbl_newpass:"New Password", btn_reset:"Reset Password", back_login:"Back to Login", welcome_prefix:"Welcome,", menu_dashboard:"Dashboard", menu_find_jobs:"Find Jobs", menu_applications:"Applications", menu_saved:"Saved Jobs", menu_offers:"Job Offers", menu_payments:"Payments", menu_messages:"Messages", menu_skill_test:"Skill Test", menu_wage_estimator:"Wage Estimator", menu_referrals:"Referrals", menu_account:"Account", menu_logout:"Logout", menu_post_job:"Post a Job", menu_my_jobs:"My Job Posts", menu_client_requests:"Client Requests", menu_accepted_workers:"Confirmed Workers", stat_available:"Available Jobs", stat_nearby:"Nearby ≤ 5 km", stat_applied:"Applied", stat_pending:"Pending", stat_accepted:"Confirmed", stat_checked_in:"Checked In", stat_total_paid:"Total Paid", stat_rejected:"Rejected", stat_saved:"Saved Jobs", stat_active_jobs:"Active Jobs", stat_pending_review:"Pending Review", rec_jobs_ai:"Recommended Jobs (AI Match)", view_all:"View All", recent_activity:"Recent Activity", trust_score:"Trust Score", profile_completion:"Profile Completion", complete_profile:"Complete Profile", smart_matches:"Smart Matches", notifications:"Notifications", btn_search:"Search", btn_browse_all:"Browse All", my_applications:"My Applications", my_bookings:"My Bookings & Attendance", conversations:"Conversations", select_conversation:"Select a conversation", select_contact_msg:"Select a contact to start messaging", skill_cert_test:"Skill Certification Test", daily_wage_est:"Daily Wage Estimator", wage_sub:"Estimate expected daily wages based on your job role and city.", wage_sub_mgr:"Estimate market daily wages when budgeting for new hires.", lbl_jobrole_plain:"Job Role", lbl_city_plain:"City", btn_estimate_wage:"Estimate Wage", wage_range_lbl:"Estimated Daily Wage Range", referral_program:"Referral Program", your_ref_code:"Your Referral Code", ref_sub:"Share your code with friends. Earn 50 points when they apply it!", total_ref_points:"Total Referral Points", have_ref_code:"Have a Referral Code?", btn_apply:"Apply", account_settings:"Account Settings", lbl_fullname_plain:"Full Name", lbl_mobile_plain:"Mobile Number", lbl_jobroles_csv:"Job Roles (comma separated)", lbl_worktype_plain:"Work Type", lbl_experience_plain:"Experience", lbl_state_plain:"State", lbl_district_plain:"District", lbl_education_plain:"Education", save_profile:"Save Profile", switch_to_manager:"Switch to Manager", switch_to_worker:"Switch to Worker", post_new_job:"Post a New Job", post_new_job_short:"Post New Job", lbl_job_title:"Job Title (Optional)", lbl_exp_needed:"Experience Needed", post_job:"Post Job" },
-  te: { nav_features:"ఫీచర్లు", nav_how:"ఎలా పనిచేస్తుంది", nav_login:"లాగిన్", nav_start:"ప్రారంభించండి", hero_badge:"#1 వర్కర్ ప్లాట్ఫారమ్", hero_h1a:"కనెక్ట్ అవ్వండి. పని చేయండి.", hero_h1b:"విజయవంతం అవ్వండి.", hero_p:"నైపుణ్యం ఉన్న కార్మికులను మేనేజర్లతో కలిపే ఆధునిక వేదిక. ఉద్యోగాలు పోస్ట్ చేయండి, ప్రతిభను నియమించుకోండి మరియు మీ కెరీర్ను పెంచుకోండి.", hero_start:"ప్రారంభించండి", hero_login:"లాగిన్", stat_workers:"కార్మికులు", stat_managers:"మేనేజర్లు", stat_jobs:"ఉద్యోగాలు", cat_construction:"నిర్మాణం", cat_plumbing:"ప్లంబింగ్", cat_electrician:"ఎలక్ట్రీషియన్", cat_painting:"పెయింటింగ్", feat_label:"మా ప్రత్యేకత", feat_h2:"WorkConnect ఎందుకు ఎంచుకోవాలి?", feat_sub:"తమ పనిపై గర్వపడే కార్మికుల కోసం", feat1_t:"తక్షణ కనెక్షన్", feat1_d:"యజమానులు మరియు కార్మికులతో నేరుగా కనెక్ట్ అవ్వండి.", feat2_t:"నమ్మకమైన & సురక్షితం", feat2_d:"ధృవీకరించిన ప్రొఫైల్లు, సురక్షిత మెసేజింగ్ మరియు పూర్తి గోప్యత.", feat3_t:"నేరు మెసేజింగ్", feat3_d:"కార్మికులు మరియు మేనేజర్ల మధ్య ద్విముఖ చాట్.", feat4_t:"ప్రగతిని ట్రాక్ చేయండి", feat4_d:"దరఖాస్తులు మరియు నియామకాన్ని నిజ-సమయంలో పర్యవేక్షించండి.", how_label:"సులభ దశలు", how_h2:"ఎలా పనిచేస్తుంది", how_sub:"2 నిమిషాల్లో ప్రారంభించండి", step1_t:"నమోదు", step1_d:"వర్కర్ లేదా మేనేజర్గా సైన్ అప్ చేయండి", step2_t:"ప్రొఫైల్ పూర్తి చేయండి", step2_d:"మీ నైపుణ్యాలు మరియు ప్రాధాన్యతలను జోడించండి", step3_t:"కనెక్ట్ అవ్వండి", step3_d:"ఉద్యోగాలు కనుగొనండి లేదా అవకాశాలను పోస్ట్ చేయండి", step4_t:"నియామకం పొందండి", step4_d:"కలిసి పని చేయడం ప్రారంభించండి", login_h:"తిరిగి స్వాగతం", login_sub:"కొనసాగించడానికి లాగిన్ అవ్వండి", lbl_email:"ఇమెయిల్", lbl_email_phone:"ఇమెయిల్ లేదా ఫోన్ నంబర్", lbl_password:"పాస్వర్డ్", forgot:"పాస్వర్డ్ మర్చిపోయారా?", btn_login:"లాగిన్", no_acc:"ఖాతా లేదా?", btn_register:"నమోదు చేయండి", signup_h:"ఖాతా సృష్టించండి", signup_sub:"కొనసాగించడానికి మీ పాత్రను ఎంచుకోండి", role_worker:"వర్కర్", role_manager:"మేనేజర్", have_acc:"ఇప్పటికే ఖాతా ఉందా?", btn_login_link:"లాగిన్", wr_h:"వర్కర్ సైన్ అప్", wr_sub:"మీ నైపుణ్యాలకు సరిపోయే ఉద్యోగాలను కనుగొనండి", mr_h:"మేనేజర్ సైన్ అప్", mr_sub:"ఉద్యోగాలు పోస్ట్ చేయండి & నైపుణ్యం ఉన్న కార్మికులను నియమించుకోండి", lbl_fullname:"పూర్తి పేరు *", lbl_mobile:"మొబైల్ నంబర్ *", lbl_jobrole:"ఉద్యోగ పాత్ర *", lbl_worktype:"పని రకం *", lbl_experience:"అనుభవం *", lbl_state:"రాష్ట్రం *", lbl_district:"జిల్లా *", lbl_city:"నగరం *", lbl_timing:"పని సమయాలు *", lbl_education:"విద్య (ఐచ్ఛికం)", lbl_workers_needed:"అవసరమైన కార్మికులు *", wt_full:"పూర్తి సమయం", wt_part:"పార్ట్ టైమ్", wt_contract:"కాంట్రాక్ట్", wt_daily:"రోజువారీ వేతనం", exp_fresher:"ప్రొఫెషనల్ కాదు", btn_create:"ఖాతా సృష్టించండి", forgot_h:"పాస్వర్డ్ రీసెట్", forgot_sub:"OTP పొందడానికి మీ నమోదు చేసిన ఇమెయిల్ నమోదు చేయండి", btn_send_otp:"OTP పంపండి", lbl_otp:"6-అంకెల OTP నమోదు చేయండి", lbl_newpass:"కొత్త పాస్వర్డ్", btn_reset:"పాస్వర్డ్ రీసెట్", back_login:"లాగిన్కు తిరిగి వెళ్ళండి", welcome_prefix:"స్వాగతం,", menu_dashboard:"డాష్‌బోర్డ్", menu_find_jobs:"ఉద్యోగాలు వెతకండి", menu_applications:"దరఖాస్తులు", menu_saved:"సేవ్ చేసినవి", menu_offers:"ఉద్యోగ ఆఫర్లు", menu_payments:"చెల్లింపులు", menu_messages:"సందేశాలు", menu_skill_test:"స్కిల్ టెస్ట్", menu_wage_estimator:"వేతన అంచనా", menu_referrals:"రిఫరల్స్", menu_account:"ఖాతా", menu_logout:"లాగ్అవుట్", menu_post_job:"ఉద్యోగం పోస్ట్ చేయండి", menu_my_jobs:"నా ఉద్యోగ పోస్ట్‌లు", menu_client_requests:"క్లయింట్ అభ్యర్థనలు", menu_accepted_workers:"నిర్ధారించిన కార్మికులు", stat_available:"అందుబాటులో ఉన్న ఉద్యోగాలు", stat_nearby:"సమీపంలో ≤ 5 కి.మీ", stat_applied:"దరఖాస్తు", stat_pending:"పెండింగ్", stat_accepted:"నిర్ధారించినవి", stat_checked_in:"చెక్-ఇన్", stat_total_paid:"మొత్తం చెల్లింపు", stat_rejected:"తిరస్కరించినవి", stat_saved:"సేవ్ చేసిన ఉద్యోగాలు", stat_active_jobs:"యాక్టివ్ ఉద్యోగాలు", stat_pending_review:"సమీక్షలో ఉన్నాయి", rec_jobs_ai:"సిఫార్సు చేసిన ఉద్యోగాలు (AI మ్యాచ్)", view_all:"అన్నీ చూడండి", recent_activity:"ఇటీవలి కార్యకలాపం", trust_score:"నమ్మక స్కోరు", profile_completion:"ప్రొఫైల్ పూర్తి", complete_profile:"ప్రొఫైల్ పూర్తి చేయండి", smart_matches:"స్మార్ట్ మ్యాచ్‌లు", notifications:"నోటిఫికేషన్లు", btn_search:"వెతకండి", btn_browse_all:"అన్నీ చూడండి", my_applications:"నా దరఖాస్తులు", my_bookings:"నా బుకింగ్‌లు & హాజరు", conversations:"సంభాషణలు", select_conversation:"సంభాషణను ఎంచుకోండి", select_contact_msg:"సందేశం పంపడానికి కాంటాక్ట్‌ను ఎంచుకోండి", skill_cert_test:"నైపుణ్య ధృవీకరణ పరీక్ష", daily_wage_est:"రోజువారీ వేతన అంచనా", wage_sub:"మీ ఉద్యోగ పాత్ర మరియు నగరం ఆధారంగా రోజువారీ వేతనాన్ని అంచనా వేయండి.", wage_sub_mgr:"కొత్త నియామకాల బడ్జెట్ కోసం రోజువారీ వేతనాన్ని అంచనా వేయండి.", lbl_jobrole_plain:"ఉద్యోగ పాత్ర", lbl_city_plain:"నగరం", btn_estimate_wage:"వేతనం అంచనా వేయండి", wage_range_lbl:"అంచనా వేసిన రోజువారీ వేతనం", referral_program:"రిఫరల్ ప్రోగ్రామ్", your_ref_code:"మీ రిఫరల్ కోడ్", ref_sub:"మీ కోడ్‌ను స్నేహితులతో పంచుకోండి. వారు ఉపయోగిస్తే 50 పాయింట్లు పొందండి!", total_ref_points:"మొత్తం రిఫరల్ పాయింట్లు", have_ref_code:"రిఫరల్ కోడ్ ఉందా?", btn_apply:"వర్తింపజేయండి", account_settings:"ఖాతా సెట్టింగ్‌లు", lbl_fullname_plain:"పూర్తి పేరు", lbl_mobile_plain:"మొబైల్ నంబర్", lbl_jobroles_csv:"ఉద్యోగ పాత్రలు (కామాతో)", lbl_worktype_plain:"పని రకం", lbl_experience_plain:"అనుభవం", lbl_state_plain:"రాష్ట్రం", lbl_district_plain:"జిల్లా", lbl_education_plain:"విద్య", save_profile:"ప్రొఫైల్ సేవ్ చేయండి", switch_to_manager:"మేనేజర్‌గా మారండి", switch_to_worker:"వర్కర్‌గా మారండి", post_new_job:"కొత్త ఉద్యోగం పోస్ట్ చేయండి", post_new_job_short:"కొత్త ఉద్యోగం పోస్ట్", lbl_job_title:"ఉద్యోగ శీర్షిక (ఐచ్ఛికం)", lbl_exp_needed:"అవసరమైన అనుభవం", post_job:"ఉద్యోగం పోస్ట్ చేయండి" },
-  hi: { nav_features:"विशेषताएं", nav_how:"यह कैसे काम करता है", nav_login:"लॉगिन", nav_start:"शुरू करें", hero_badge:"#1 वर्कर प्लेटफॉर्म", hero_h1a:"जुड़ें। काम करें।", hero_h1b:"सफल हों।", hero_p:"कुशल श्रमिकों को प्रबंधकों से जोड़ने वाला आधुनिक मंच। नौकरियां पोस्ट करें, प्रतिभा को नियुक्त करें और अपना करियर बढ़ाएं।", hero_start:"शुरू करें", hero_login:"लॉगिन", stat_workers:"श्रमिक", stat_managers:"प्रबंधक", stat_jobs:"नौकरियां", cat_construction:"निर्माण", cat_plumbing:"प्लंबिंग", cat_electrician:"इलेक्ट्रीशियन", cat_painting:"पेंटिंग", feat_label:"हमारी खासियत", feat_h2:"WorkConnect क्यों चुनें?", feat_sub:"उन श्रमिकों के लिए जो अपने काम पर गर्व करते हैं", feat1_t:"तत्काल कनेक्शन", feat1_d:"नियोक्ताओं और श्रमिकों से सीधे जुड़ें।", feat2_t:"विश्वसनीय और सुरक्षित", feat2_d:"सत्यापित प्रोफाइल, सुरक्षित मैसेजिंग और पूर्ण गोपनीयता।", feat3_t:"सीधा संदेश", feat3_d:"श्रमिकों और प्रबंधकों के बीच दो-तरफा चैट।", feat4_t:"प्रगति ट्रैक करें", feat4_d:"आवेदनों और भर्ती की वास्तविक समय में निगरानी करें।", how_label:"सरल कदम", how_h2:"यह कैसे काम करता है", how_sub:"2 मिनट में शुरू करें", step1_t:"पंजीकरण", step1_d:"वर्कर या मैनेजर के रूप में साइन अप करें", step2_t:"प्रोफाइल पूरा करें", step2_d:"अपने कौशल और प्राथमिकताएं जोड़ें", step3_t:"जुड़ें", step3_d:"नौकरियां खोजें या अवसर पोस्ट करें", step4_t:"नियुक्ति पाएं", step4_d:"साथ काम करना शुरू करें", login_h:"वापस स्वागत है", login_sub:"जारी रखने के लिए लॉगिन करें", lbl_email:"ईमेल", lbl_email_phone:"ईमेल या फोन नंबर", lbl_password:"पासवर्ड", forgot:"पासवर्ड भूल गए?", btn_login:"लॉगिन", no_acc:"खाता नहीं है?", btn_register:"पंजीकरण", signup_h:"खाता बनाएं", signup_sub:"जारी रखने के लिए अपनी भूमिका चुनें", role_worker:"वर्कर", role_manager:"मैनेजर", have_acc:"पहले से खाता है?", btn_login_link:"लॉगिन", wr_h:"वर्कर साइन अप", wr_sub:"अपने कौशल से मेल खाने वाली नौकरियां खोजें", mr_h:"मैनेजर साइन अप", mr_sub:"नौकरियां पोस्ट करें और कुशल श्रमिकों को नियुक्त करें", lbl_fullname:"पूरा नाम *", lbl_mobile:"मोबाइल नंबर *", lbl_jobrole:"नौकरी की भूमिका *", lbl_worktype:"कार्य प्रकार *", lbl_experience:"अनुभव *", lbl_state:"राज्य *", lbl_district:"जिला *", lbl_city:"शहर *", lbl_timing:"कार्य समय *", lbl_education:"शिक्षा (वैकल्पिक)", lbl_workers_needed:"आवश्यक श्रमिक *", wt_full:"पूर्णकालिक", wt_part:"अंशकालिक", wt_contract:"अनुबंध", wt_daily:"दैनिक मजदूरी", exp_fresher:"नौसिखिया", btn_create:"खाता बनाएं", forgot_h:"पासवर्ड रीसेट", forgot_sub:"OTP प्राप्त करने के लिए अपना पंजीकृत ईमेल दर्ज करें", btn_send_otp:"OTP भेजें", lbl_otp:"6-अंकीय OTP दर्ज करें", lbl_newpass:"नया पासवर्ड", btn_reset:"पासवर्ड रीसेट", back_login:"लॉगिन पर वापस जाएं", welcome_prefix:"स्वागत है,", menu_dashboard:"डैशबोर्ड", menu_find_jobs:"नौकरियां खोजें", menu_applications:"आवेदन", menu_saved:"सहेजी गई नौकरियां", menu_offers:"नौकरी ऑफर", menu_payments:"भुगतान", menu_messages:"संदेश", menu_skill_test:"कौशल परीक्षा", menu_wage_estimator:"मजदूरी अनुमानक", menu_referrals:"रेफरल", menu_account:"खाता", menu_logout:"लॉगआउट", menu_post_job:"नौकरी पोस्ट करें", menu_my_jobs:"मेरी नौकरी पोस्ट", menu_client_requests:"क्लाइंट अनुरोध", menu_accepted_workers:"पुष्ट श्रमिक", stat_available:"उपलब्ध नौकरियां", stat_nearby:"पास में ≤ 5 किमी", stat_applied:"आवेदित", stat_pending:"लंबित", stat_accepted:"पुष्ट", stat_checked_in:"चेक-इन", stat_total_paid:"कुल भुगतान", stat_rejected:"अस्वीकृत", stat_saved:"सहेजी गई नौकरियां", stat_active_jobs:"सक्रिय नौकरियां", stat_pending_review:"समीक्षा लंबित", rec_jobs_ai:"अनुशंसित नौकरियां (AI मैच)", view_all:"सभी देखें", recent_activity:"हाल की गतिविधि", trust_score:"विश्वास स्कोर", profile_completion:"प्रोफाइल पूर्णता", complete_profile:"प्रोफाइल पूरा करें", smart_matches:"स्मार्ट मैच", notifications:"सूचनाएं", btn_search:"खोजें", btn_browse_all:"सभी देखें", my_applications:"मेरे आवेदन", my_bookings:"मेरी बुकिंग और उपस्थिति", conversations:"बातचीत", select_conversation:"बातचीत चुनें", select_contact_msg:"संदेश भेजने के लिए संपर्क चुनें", skill_cert_test:"कौशल प्रमाणन परीक्षा", daily_wage_est:"दैनिक मजदूरी अनुमानक", wage_sub:"नौकरी की भूमिका और शहर के आधार पर दैनिक मजदूरी का अनुमान लगाएं।", wage_sub_mgr:"नई भर्ती के बजट के लिए बाजार मजदूरी का अनुमान लगाएं।", lbl_jobrole_plain:"नौकरी की भूमिका", lbl_city_plain:"शहर", btn_estimate_wage:"मजदूरी अनुमान लगाएं", wage_range_lbl:"अनुमानित दैनिक मजदूरी", referral_program:"रेफरल प्रोग्राम", your_ref_code:"आपका रेफरल कोड", ref_sub:"अपने दोस्तों के साथ कोड साझा करें। उपयोग करने पर 50 अंक पाएं!", total_ref_points:"कुल रेफरल अंक", have_ref_code:"क्या आपके पास रेफरल कोड है?", btn_apply:"लागू करें", account_settings:"खाता सेटिंग्स", lbl_fullname_plain:"पूरा नाम", lbl_mobile_plain:"मोबाइल नंबर", lbl_jobroles_csv:"नौकरी की भूमिकाएं (कॉमा से अलग)", lbl_worktype_plain:"कार्य प्रकार", lbl_experience_plain:"अनुभव", lbl_state_plain:"राज्य", lbl_district_plain:"जिला", lbl_education_plain:"शिक्षा", save_profile:"प्रोफाइल सहेजें", switch_to_manager:"मैनेजर पर स्विच करें", switch_to_worker:"वर्कर पर स्विच करें", post_new_job:"नई नौकरी पोस्ट करें", post_new_job_short:"नई नौकरी पोस्ट", lbl_job_title:"नौकरी का शीर्षक (वैकल्पिक)", lbl_exp_needed:"आवश्यक अनुभव", post_job:"नौकरी पोस्ट करें" }
+  en: {
+    nav_features:"Features", nav_how:"How it Works", nav_login:"Login", nav_start:"Get Started",
+    hero_badge:"#1 Worker Platform", hero_h1a:"Connect. Work.", hero_h1b:"Succeed.",
+    hero_p:"The modern platform connecting skilled workers with managers. Post jobs, hire talent, and grow your career — all in one place.",
+    hero_start:"Get Started", hero_login:"Login", stat_workers:"Workers", stat_managers:"Managers", stat_jobs:"Jobs Posted",
+    cat_construction:"Construction", cat_plumbing:"Plumbing", cat_electrician:"Electrician", cat_painting:"Painting",
+    feat_label:"Why Us", feat_h2:"Why Choose WorkConnect?", feat_sub:"Built for workers who take pride in their craft",
+    feat1_t:"Instant Connect", feat1_d:"Connect directly with employers and workers in seconds.",
+    feat2_t:"Trusted & Secure", feat2_d:"Verified profiles, secure messaging, and full privacy.",
+    feat3_t:"Direct Messaging", feat3_d:"Two-way chat between workers and managers.",
+    feat4_t:"Track Progress", feat4_d:"Monitor applications and recruitment in real-time.",
+    how_label:"Simple Steps", how_h2:"How it Works", how_sub:"Get started in under 2 minutes",
+    step1_t:"Register", step1_d:"Sign up as Worker or Manager", step2_t:"Complete Profile", step2_d:"Add your skills and preferences",
+    step3_t:"Connect", step3_d:"Find jobs or post opportunities", step4_t:"Get Hired", step4_d:"Start working together",
+    login_h:"Welcome Back", login_sub:"Login to continue", lbl_email:"Email", lbl_email_phone:"Email or Phone Number",
+    lbl_password:"Password", forgot:"Forgot Password?", btn_login:"Login", no_acc:"Don't have an account?",
+    btn_register:"Register", signup_h:"Create Account", signup_sub:"Choose your role to continue",
+    role_worker:"Worker", role_manager:"Employer / Manager", role_admin:"Admin (Security & Reports)",
+    have_acc:"Already have an account?", btn_login_link:"Login",
+    wr_h:"Worker Sign Up", wr_sub:"Find jobs that match your skills",
+    mr_h:"Manager Sign Up", mr_sub:"Post jobs & hire skilled workers",
+    lbl_fullname:"Full Name *", lbl_mobile:"Mobile Number *", lbl_jobrole:"Job Role *",
+    lbl_worktype:"Work Type *", lbl_experience:"Experience *", lbl_state:"State *", lbl_district:"District *",
+    lbl_city:"City *", lbl_timing:"Work Timings *", lbl_education:"Education (Optional)", lbl_workers_needed:"Workers Required",
+    wt_full:"Full Time", wt_part:"Part Time", wt_contract:"Contract", wt_daily:"Daily Wage", exp_fresher:"Fresher",
+    btn_create:"Create Account", forgot_h:"Reset Password", forgot_sub:"Enter your registered email to receive an OTP",
+    btn_send_otp:"Send OTP", lbl_otp:"Enter 6-Digit OTP", lbl_newpass:"New Password", btn_reset:"Reset Password",
+    back_login:"Back to Login", change_role:"Change Role", resend_otp:"Resend OTP", change_email:"Change Email",
+    welcome_prefix:"Welcome,", menu_dashboard:"Dashboard", menu_find_jobs:"Find Jobs", menu_applications:"Applications",
+    menu_saved:"Saved Jobs", menu_offers:"Job Offers", menu_payments:"Payments", menu_messages:"Messages",
+    menu_skill_test:"Skill Test", menu_wage_estimator:"Wage Estimator", menu_referrals:"Referrals", menu_account:"Account",
+    menu_logout:"Logout", menu_post_job:"Post a Job", menu_my_jobs:"My Job Posts", menu_client_requests:"Client Requests",
+    menu_accepted_workers:"Confirmed Workers", menu_overview:"Overview", menu_reports:"Misuse Reports",
+    menu_audit:"Audit Trail", menu_benchmark:"Ranking Benchmark",
+    stat_available:"Available Jobs", stat_nearby:"Nearby ≤ 5 km", stat_applied:"Applied", stat_pending:"Pending",
+    stat_accepted:"Confirmed", stat_checked_in:"Checked In", stat_total_paid:"Total Paid", stat_rejected:"Rejected",
+    stat_saved:"Saved Jobs", stat_active_jobs:"Active Jobs", stat_pending_review:"Pending Review",
+    stat_total_users:"Total Users", stat_employers:"Employers", stat_open_reports:"Open Reports", stat_audit_events:"Audit Events",
+    rec_jobs_ai:"Recommended Jobs (AI Match)", view_all:"View All", recent_activity:"Recent Activity",
+    trust_score:"Trust Score", profile_completion:"Profile Completion", complete_profile:"Complete Profile",
+    smart_matches:"Smart Matches", notifications:"Notifications", btn_search:"Search", btn_browse_all:"Browse All",
+    btn_voice_search:"Voice Search", btn_voice_register:"Speak to Register (Voice)",
+    btn_nearby_filter:"Nearby ≤ 5 km", btn_use_gps:"Use My GPS", btn_find:"Find", btn_lookup:"Lookup",
+    my_applications:"My Applications", my_bookings:"My Bookings & Attendance", conversations:"Conversations",
+    select_conversation:"Select a conversation", select_contact_msg:"Select a contact to start messaging",
+    skill_cert_test:"Skill Certification Test", daily_wage_est:"Daily Wage Estimator",
+    wage_sub:"Estimate expected daily wages based on your job role and city.",
+    wage_sub_mgr:"Estimate market daily wages when budgeting for new hires.",
+    lbl_jobrole_plain:"Job Role", lbl_city_plain:"City", btn_estimate_wage:"Estimate Wage",
+    wage_range_lbl:"Estimated Daily Wage Range", referral_program:"Referral Program", your_ref_code:"Your Referral Code",
+    ref_sub:"Share your code with friends. Earn 50 points when they apply it!",
+    total_ref_points:"Total Referral Points", have_ref_code:"Have a Referral Code?", btn_apply:"Apply",
+    account_settings:"Account Settings", lbl_fullname_plain:"Full Name", lbl_mobile_plain:"Mobile Number",
+    lbl_jobroles_csv:"Job Roles (comma separated)", lbl_worktype_plain:"Work Type", lbl_experience_plain:"Experience",
+    lbl_state_plain:"State", lbl_district_plain:"District", lbl_education_plain:"Education",
+    lbl_village:"Village / Locality", lbl_pincode:"Pincode (when GPS off)",
+    lbl_live_location:"Live Location (for 5 km nearby job alerts)", lbl_default_coords:"Default Site Coordinates",
+    lbl_site_coords:"Site GPS Coordinates (alerts workers within radius)", lbl_lat:"Latitude", lbl_lng:"Longitude",
+    lbl_wage_amount:"Wage Amount (₹) *", lbl_wage_unit:"Wage Unit *", lbl_site_location:"Site Location / Address / Landmark *",
+    unit_day:"Per Day", unit_hour:"Per Hour", unit_job:"Per Job (Fixed)",
+    voice_note_title:"Voice Note for Workers (optional, up to 60 seconds)",
+    voice_note_hint:"Explain work details in Telugu, English, or Hindi so workers who prefer listening can play it.",
+    btn_record:"Record Voice Note", btn_stop:"Stop", btn_clear:"Clear",
+    notify_nearby_lbl:"Notify Workers Within 5 km", notify_nearby_sub:"(Check to alert nearby workers when posting)",
+    save_profile:"Save Profile", btn_verify_otp:"Verify Account (OTP)",
+    switch_to_manager:"Switch to Manager", switch_to_worker:"Switch to Worker",
+    post_new_job:"Post a New Job", post_new_job_short:"Post New Job", lbl_job_title:"Job Title (Optional)",
+    lbl_exp_needed:"Experience Needed", post_job:"Post Job",
+    btn_view_benchmark:"View 30-Case Ranking Benchmark", btn_refresh:"Refresh",
+    admin_heading:"Admin Security & Audit,", admin_users_title:"Registered Users (Personal phones masked)",
+    admin_reports_title:"Misuse & Safety Reports", admin_audit_title:"Security Audit Trail",
+    admin_benchmark_title:"30-Case Ranking Benchmark",
+    accepted_title:"Confirmed Workers — Call, Attendance & Pay",
+    voice_on:"Voice On", voice_off:"Voice Off", btn_guide:"Guide", btn_listen:"Listen",
+    ph_search_jobs:"Search by role, title, city, or district...", ph_chat:"Type a message...",
+    ph_ref_code:"Enter referral code", ph_site_location:"e.g., Near Bus Stand, Brodipet 4th Lane",
+    ph_village:"e.g., Brodipet", footer_copy:"© 2026 WorkConnect. All rights reserved.",
+    skip_to_main:"Skip to main content",
+    onb_title:"Quick Guide", onb_step_of:"Step {cur} of {total}",
+    onb_prev:"Back", onb_next:"Next", onb_skip:"Skip", onb_finish:"Start Using App", onb_read:"Read Aloud",
+    onb1_t:"1. Choose Language & Voice", onb1_d:"Use the EN / తె / हि switch at the top to change language. Turn on Voice On to hear important alerts read aloud.",
+    onb2_t:"2. Complete Your Profile", onb2_d:"Add your job role, village or pincode, or tap Use My GPS so nearby employers and jobs within 5 km can find you.",
+    onb3_t:"3. Find Nearby Jobs & Listen", onb3_d:"Tap Find Jobs or Nearby ≤ 5 km. Use Voice Search and tap Listen on any job card to hear the wage and location.",
+    onb4_t:"4. Apply, Confirm & Talk Safely", onb4_d:"Tap Apply on a job. Once confirmed, both sides get Masked Call and In-App Chat without exposing personal phone numbers.",
+    onb5_t:"5. Attendance (OTP/QR) & Payment", onb5_d:"Check in at the work site with the 6-digit OTP or QR code. After work, your payment receipt shows amount and date.",
+    onb_m1_t:"1. Choose Language & Voice", onb_m1_d:"Switch between English, Telugu, and Hindi anytime. Turn on Voice On to hear alerts and confirmations aloud.",
+    onb_m2_t:"2. Post a Job Quickly", onb_m2_d:"Pick Job Role, Wage, Site Location, and optionally record a 60s Voice Note. Check Notify Workers Within 5 km before posting.",
+    onb_m3_t:"3. Review Ranked Workers", onb_m3_d:"See applicants ranked by skill match, distance, rating, and reliability — with the top 3 reasons shown for each worker.",
+    onb_m4_t:"4. Confirm & Connect Safely", onb_m4_d:"Confirm a worker to unlock Masked Call and In-App Chat while keeping personal phone numbers private.",
+    onb_m5_t:"5. Site OTP/QR & Mark Paid", onb_m5_d:"Share the 6-digit OTP or QR code at the site for attendance. Mark payment Paid with amount and date for a digital receipt."
+  },
+  te: {
+    nav_features:"ఫీచర్లు", nav_how:"ఎలా పనిచేస్తుంది", nav_login:"లాగిన్", nav_start:"ప్రారంభించండి",
+    hero_badge:"#1 వర్కర్ ప్లాట్‌ఫారమ్", hero_h1a:"కనెక్ట్ అవ్వండి. పని చేయండి.", hero_h1b:"విజయవంతం అవ్వండి.",
+    hero_p:"నైపుణ్యం ఉన్న కార్మికులను మేనేజర్లతో కలిపే ఆధునిక వేదిక. ఉద్యోగాలు పోస్ట్ చేయండి, ప్రతిభను నియమించుకోండి మరియు మీ కెరీర్‌ను పెంచుకోండి.",
+    hero_start:"ప్రారంభించండి", hero_login:"లాగిన్", stat_workers:"కార్మికులు", stat_managers:"మేనేజర్లు", stat_jobs:"ఉద్యోగాలు",
+    cat_construction:"నిర్మాణం", cat_plumbing:"ప్లంబింగ్", cat_electrician:"ఎలక్ట్రీషియన్", cat_painting:"పెయింటింగ్",
+    feat_label:"మా ప్రత్యేకత", feat_h2:"WorkConnect ఎందుకు ఎంచుకోవాలి?", feat_sub:"తమ పనిపై గర్వపడే కార్మికుల కోసం",
+    feat1_t:"తక్షణ కనెక్షన్", feat1_d:"యజమానులు మరియు కార్మికులతో నేరుగా కనెక్ట్ అవ్వండి.",
+    feat2_t:"నమ్మకమైన & సురక్షితం", feat2_d:"ధృవీకరించిన ప్రొఫైళ్లు, సురక్షిత మెసేజింగ్ మరియు పూర్తి గోప్యత.",
+    feat3_t:"నేరు మెసేజింగ్", feat3_d:"కార్మికులు మరియు మేనేజర్ల మధ్య ద్విముఖ చాట్.",
+    feat4_t:"ప్రగతిని ట్రాక్ చేయండి", feat4_d:"దరఖాస్తులు మరియు నియామకాన్ని నిజ-సమయంలో పర్యవేక్షించండి.",
+    how_label:"సులభ దశలు", how_h2:"ఎలా పనిచేస్తుంది", how_sub:"2 నిమిషాల్లో ప్రారంభించండి",
+    step1_t:"నమోదు", step1_d:"వర్కర్ లేదా మేనేజర్‌గా సైన్ అప్ చేయండి", step2_t:"ప్రొఫైల్ పూర్తి చేయండి", step2_d:"మీ నైపుణ్యాలు మరియు ప్రాధాన్యతలను జోడించండి",
+    step3_t:"కనెక్ట్ అవ్వండి", step3_d:"ఉద్యోగాలు కనుగొనండి లేదా అవకాశాలను పోస్ట్ చేయండి", step4_t:"నియామకం పొందండి", step4_d:"కలిసి పని చేయడం ప్రారంభించండి",
+    login_h:"తిరిగి స్వాగతం", login_sub:"కొనసాగించడానికి లాగిన్ అవ్వండి", lbl_email:"ఇమెయిల్", lbl_email_phone:"ఇమెయిల్ లేదా ఫోన్ నంబర్",
+    lbl_password:"పాస్‌వర్డ్", forgot:"పాస్‌వర్డ్ మర్చిపోయారా?", btn_login:"లాగిన్", no_acc:"ఖాతా లేదా?",
+    btn_register:"నమోదు చేయండి", signup_h:"ఖాతా సృష్టించండి", signup_sub:"కొనసాగించడానికి మీ పాత్రను ఎంచుకోండి",
+    role_worker:"వర్కర్", role_manager:"యజమాని / మేనేజర్", role_admin:"అడ్మిన్ (భద్రత & నివేదికలు)",
+    have_acc:"ఇప్పటికే ఖాతా ఉందా?", btn_login_link:"లాగిన్",
+    wr_h:"వర్కర్ సైన్ అప్", wr_sub:"మీ నైపుణ్యాలకు సరిపోయే ఉద్యోగాలను కనుగొనండి",
+    mr_h:"మేనేజర్ సైన్ అప్", mr_sub:"ఉద్యోగాలు పోస్ట్ చేయండి & నైపుణ్యం ఉన్న కార్మికులను నియమించుకోండి",
+    lbl_fullname:"పూర్తి పేరు *", lbl_mobile:"మొబైల్ నంబర్ *", lbl_jobrole:"ఉద్యోగ పాత్ర *",
+    lbl_worktype:"పని రకం *", lbl_experience:"అనుభవం *", lbl_state:"రాష్ట్రం *", lbl_district:"జిల్లా *",
+    lbl_city:"నగరం *", lbl_timing:"పని సమయాలు *", lbl_education:"విద్య (ఐచ్ఛికం)", lbl_workers_needed:"అవసరమైన కార్మికులు",
+    wt_full:"పూర్తి సమయం", wt_part:"పార్ట్ టైమ్", wt_contract:"కాంట్రాక్ట్", wt_daily:"రోజువారీ వేతనం", exp_fresher:"ఫ్రెషర్",
+    btn_create:"ఖాతా సృష్టించండి", forgot_h:"పాస్‌వర్డ్ రీసెట్", forgot_sub:"OTP పొందడానికి మీ నమోదు చేసిన ఇమెయిల్ నమోదు చేయండి",
+    btn_send_otp:"OTP పంపండి", lbl_otp:"6-అంకెల OTP నమోదు చేయండి", lbl_newpass:"కొత్త పాస్‌వర్డ్", btn_reset:"పాస్‌వర్డ్ రీసెట్",
+    back_login:"లాగిన్‌కు తిరిగి వెళ్ళండి", change_role:"పాత్ర మార్చండి", resend_otp:"OTP మళ్లీ పంపండి", change_email:"ఇమెయిల్ మార్చండి",
+    welcome_prefix:"స్వాగతం,", menu_dashboard:"డాష్‌బోర్డ్", menu_find_jobs:"ఉద్యోగాలు వెతకండి", menu_applications:"దరఖాస్తులు",
+    menu_saved:"సేవ్ చేసినవి", menu_offers:"ఉద్యోగ ఆఫర్లు", menu_payments:"చెల్లింపులు", menu_messages:"సందేశాలు",
+    menu_skill_test:"స్కిల్ టెస్ట్", menu_wage_estimator:"వేతన అంచనా", menu_referrals:"రిఫరల్స్", menu_account:"ఖాతా",
+    menu_logout:"లాగ్అవుట్", menu_post_job:"ఉద్యోగం పోస్ట్ చేయండి", menu_my_jobs:"నా ఉద్యోగ పోస్ట్‌లు", menu_client_requests:"క్లయింట్ అభ్యర్థనలు",
+    menu_accepted_workers:"నిర్ధారించిన కార్మికులు", menu_overview:"సమీక్ష", menu_reports:"దుర్వినియోగ నివేదికలు",
+    menu_audit:"ఆడిట్ ట్రయల్", menu_benchmark:"ర్యాంకింగ్ బెంచ్‌మార్క్",
+    stat_available:"అందుబాటులో ఉన్న ఉద్యోగాలు", stat_nearby:"సమీపంలో ≤ 5 కి.మీ", stat_applied:"దరఖాస్తు", stat_pending:"పెండింగ్",
+    stat_accepted:"నిర్ధారించినవి", stat_checked_in:"చెక్-ఇన్", stat_total_paid:"మొత్తం చెల్లింపు", stat_rejected:"తిరస్కరించినవి",
+    stat_saved:"సేవ్ చేసిన ఉద్యోగాలు", stat_active_jobs:"యాక్టివ్ ఉద్యోగాలు", stat_pending_review:"సమీక్షలో ఉన్నాయి",
+    stat_total_users:"మొత్తం వినియోగదారులు", stat_employers:"యజమానులు", stat_open_reports:"తెరిచిన నివేదికలు", stat_audit_events:"ఆడిట్ ఘటనలు",
+    rec_jobs_ai:"సిఫార్సు చేసిన ఉద్యోగాలు (AI మ్యాచ్)", view_all:"అన్నీ చూడండి", recent_activity:"ఇటీవలి కార్యకలాపం",
+    trust_score:"నమ్మక స్కోరు", profile_completion:"ప్రొఫైల్ పూర్తి", complete_profile:"ప్రొఫైల్ పూర్తి చేయండి",
+    smart_matches:"స్మార్ట్ మ్యాచ్‌లు", notifications:"నోటిఫికేషన్లు", btn_search:"వెతకండి", btn_browse_all:"అన్నీ చూడండి",
+    btn_voice_search:"వాయిస్ శోధన", btn_voice_register:"తెలుగులో మాట్లాడి నమోదు చేయండి",
+    btn_nearby_filter:"సమీపంలో ≤ 5 కి.మీ", btn_use_gps:"నా GPS వాడండి", btn_find:"కనుగొనండి", btn_lookup:"వెతకండి",
+    my_applications:"నా దరఖాస్తులు", my_bookings:"నా బుకింగ్‌లు & హాజరు", conversations:"సంభాషణలు",
+    select_conversation:"సంభాషణను ఎంచుకోండి", select_contact_msg:"సందేశం పంపడానికి కాంటాక్ట్‌ను ఎంచుకోండి",
+    skill_cert_test:"నైపుణ్య ధృవీకరణ పరీక్ష", daily_wage_est:"రోజువారీ వేతన అంచనా",
+    wage_sub:"మీ ఉద్యోగ పాత్ర మరియు నగరం ఆధారంగా రోజువారీ వేతనాన్ని అంచనా వేయండి.",
+    wage_sub_mgr:"కొత్త నియామకాల బడ్జెట్ కోసం రోజువారీ వేతనాన్ని అంచనా వేయండి.",
+    lbl_jobrole_plain:"ఉద్యోగ పాత్ర", lbl_city_plain:"నగరం", btn_estimate_wage:"వేతనం అంచనా వేయండి",
+    wage_range_lbl:"అంచనా వేసిన రోజువారీ వేతనం", referral_program:"రిఫరల్ ప్రోగ్రామ్", your_ref_code:"మీ రిఫరల్ కోడ్",
+    ref_sub:"మీ కోడ్‌ను స్నేహితులతో పంచుకోండి. వారు ఉపయోగిస్తే 50 పాయింట్లు పొందండి!",
+    total_ref_points:"మొత్తం రిఫరల్ పాయింట్లు", have_ref_code:"రిఫరల్ కోడ్ ఉందా?", btn_apply:"వర్తింపజేయండి",
+    account_settings:"ఖాతా సెట్టింగ్‌లు", lbl_fullname_plain:"పూర్తి పేరు", lbl_mobile_plain:"మొబైల్ నంబర్",
+    lbl_jobroles_csv:"ఉద్యోగ పాత్రలు (కామాతో)", lbl_worktype_plain:"పని రకం", lbl_experience_plain:"అనుభవం",
+    lbl_state_plain:"రాష్ట్రం", lbl_district_plain:"జిల్లా", lbl_education_plain:"విద్య",
+    lbl_village:"గ్రామం / ప్రాంతం", lbl_pincode:"పిన్‌కోడ్ (GPS ఆఫ్ ఉన్నప్పుడు)",
+    lbl_live_location:"లైవ్ లొకేషన్ (5 కి.మీ సమీప ఉద్యోగ అలర్ట్‌ల కోసం)", lbl_default_coords:"డిఫాల్ట్ సైట్ కోఆర్డినేట్లు",
+    lbl_site_coords:"సైట్ GPS కోఆర్డినేట్లు (సమీప కార్మికులకు అలర్ట్)", lbl_lat:"అక్షాంశం (Latitude)", lbl_lng:"రేఖాంశం (Longitude)",
+    lbl_wage_amount:"వేతనం (₹) *", lbl_wage_unit:"వేతన యూనిట్ *", lbl_site_location:"పని స్థలం / చిరునామా / ల్యాండ్‌మార్క్ *",
+    unit_day:"రోజుకు", unit_hour:"గంటకు", unit_job:"పనికి (స్థిరమైనది)",
+    voice_note_title:"కార్మికుల కోసం వాయిస్ నోట్ (ఐచ్ఛికం, గరిష్టంగా 60 సెకన్లు)",
+    voice_note_hint:"తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో పని వివరాలు చెప్పండి.",
+    btn_record:"వాయిస్ నోట్ రికార్డ్", btn_stop:"ఆపండి", btn_clear:"తొలగించు",
+    notify_nearby_lbl:"5 కి.మీ లోపు కార్మికులకు తెలియజేయండి", notify_nearby_sub:"(పోస్ట్ చేసేటప్పుడు సమీప కార్మికులకు అలర్ట్ పంపడానికి టిక్ చేయండి)",
+    save_profile:"ప్రొఫైల్ సేవ్ చేయండి", btn_verify_otp:"ఖాతా ధృవీకరణ (OTP)",
+    switch_to_manager:"మేనేజర్‌గా మారండి", switch_to_worker:"వర్కర్‌గా మారండి",
+    post_new_job:"కొత్త ఉద్యోగం పోస్ట్ చేయండి", post_new_job_short:"కొత్త ఉద్యోగం పోస్ట్", lbl_job_title:"ఉద్యోగ శీర్షిక (ఐచ్ఛికం)",
+    lbl_exp_needed:"అవసరమైన అనుభవం", post_job:"ఉద్యోగం పోస్ట్ చేయండి",
+    btn_view_benchmark:"30-కేస్ ర్యాంకింగ్ బెంచ్‌మార్క్ చూడండి", btn_refresh:"రిఫ్రెష్",
+    admin_heading:"అడ్మిన్ భద్రత & ఆడిట్,", admin_users_title:"నమోదైన వినియోగదారులు (ఫోన్లు మాస్క్ చేయబడ్డాయి)",
+    admin_reports_title:"దుర్వినియోగ & భద్రతా నివేదికలు", admin_audit_title:"భద్రతా ఆడిట్ ట్రయల్",
+    admin_benchmark_title:"30-కేస్ ర్యాంకింగ్ బెంచ్‌మార్క్",
+    accepted_title:"నిర్ధారించిన కార్మికులు — కాల్, హాజరు & చెల్లింపు",
+    voice_on:"వాయిస్ ఆన్", voice_off:"వాయిస్ ఆఫ్", btn_guide:"గైడ్", btn_listen:"వినండి",
+    ph_search_jobs:"పాత్ర, నగరం లేదా జిల్లా ద్వారా వెతకండి...", ph_chat:"సందేశం టైప్ చేయండి...",
+    ph_ref_code:"రిఫరల్ కోడ్ నమోదు చేయండి", ph_site_location:"ఉదా: బస్ స్టాండ్ దగ్గర, బ్రాడీపేట 4వ లేన్",
+    ph_village:"ఉదా: బ్రాడీపేట", footer_copy:"© 2026 WorkConnect. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.",
+    skip_to_main:"ప్రధాన కంటెంట్‌కు వెళ్ళండి",
+    onb_title:"త్వరిత గైడ్", onb_step_of:"దశ {cur} / {total}",
+    onb_prev:"వెనుకకు", onb_next:"తదుపరి", onb_skip:"దాటవేయండి", onb_finish:"యాప్ ప్రారంభించండి", onb_read:"చదివి వినిపించండి",
+    onb1_t:"1. భాష & వాయిస్ ఎంచుకోండి", onb1_d:"పైన ఉన్న EN / తె / हि బటన్ ద్వారా భాషను మార్చండి. ముఖ్యమైన అలర్ట్‌లను వినడానికి వాయిస్ ఆన్ చేయండి.",
+    onb2_t:"2. మీ ప్రొఫైల్ పూర్తి చేయండి", onb2_d:"మీ ఉద్యోగ పాత్ర, గ్రామం లేదా పిన్‌కోడ్ నమోదు చేయండి లేదా GPS వాడి 5 కి.మీ సమీప ఉద్యోగాలను పొందండి.",
+    onb3_t:"3. సమీప ఉద్యోగాలు వెతికి వినండి", onb3_d:"ఉద్యోగాలు వెతకండి లేదా సమీపంలో ≤ 5 కి.మీ నొక్కండి. వాయిస్ శోధన వాడి ప్రతి కార్డుపై 'వినండి' నొక్కండి.",
+    onb4_t:"4. దరఖాస్తు చేసి సురక్షితంగా మాట్లాడండి", onb4_d:"ఉద్యోగానికి దరఖాస్తు చేయండి. నిర్ధారించిన తర్వాత మాస్క్డ్ కాల్ మరియు ఇన్-యాప్ చాట్ తెరుచుకుంటుంది.",
+    onb5_t:"5. హాజరు (OTP/QR) & చెల్లింపు", onb5_d:"పని స్థలంలో 6-అంకెల OTP లేదా QR కోడ్‌తో హాజరు వేయండి. పని పూర్తయ్యాక చెల్లింపు రసీదు లభిస్తుంది.",
+    onb_m1_t:"1. భాష & వాయిస్ ఎంచుకోండి", onb_m1_d:"ఎప్పుడైనా ఇంగ్లీష్, తెలుగు లేదా హిందీలోకి మారండి. అలర్ట్‌లు వినడానికి వాయిస్ ఆన్ చేయండి.",
+    onb_m2_t:"2. త్వరగా ఉద్యోగం పోస్ట్ చేయండి", onb_m2_d:"పాత్ర, వేతనం, స్థలం నమోదు చేసి అవసరమైతే 60 సెకన్ల వాయిస్ నోట్ జత చేయండి. 5 కి.మీ అలర్ట్ టిక్ చేయండి.",
+    onb_m3_t:"3. ర్యాంక్ చేసిన కార్మికులు", onb_m3_d:"నైపుణ్యం, దూరం, రేటింగ్ మరియు విశ్వసనీయత ఆధారంగా టాప్ 3 కారణాలతో కార్మికులను చూడండి.",
+    onb_m4_t:"4. నిర్ధారించి సురక్షితంగా మాట్లాడండి", onb_m4_d:"కార్మికుడిని నిర్ధారించిన తర్వాత ఫోన్ నంబర్లు దాచిపెట్టి మాస్క్డ్ కాల్ & చాట్ చేయండి.",
+    onb_m5_t:"5. OTP/QR హాజరు & చెల్లింపు", onb_m5_d:"హాజరు కోసం 6-అంకెల OTP లేదా QR షేర్ చేయండి. పని తర్వాత మొత్తం & తేదీతో Paid గుర్తించండి."
+  },
+  hi: {
+    nav_features:"विशेषताएं", nav_how:"यह कैसे काम करता है", nav_login:"लॉगिन", nav_start:"शुरू करें",
+    hero_badge:"#1 वर्कर प्लेटफॉर्म", hero_h1a:"जुड़ें। काम करें।", hero_h1b:"सफल हों।",
+    hero_p:"कुशल श्रमिकों को प्रबंधकों से जोड़ने वाला आधुनिक मंच। नौकरियां पोस्ट करें, प्रतिभा को नियुक्त करें और अपना करियर बढ़ाएं।",
+    hero_start:"शुरू करें", hero_login:"लॉगिन", stat_workers:"श्रमिक", stat_managers:"प्रबंधक", stat_jobs:"नौकरियां",
+    cat_construction:"निर्माण", cat_plumbing:"प्लंबिंग", cat_electrician:"इलेक्ट्रीशियन", cat_painting:"पेंटिंग",
+    feat_label:"हमारी खासियत", feat_h2:"WorkConnect क्यों चुनें?", feat_sub:"उन श्रमिकों के लिए जो अपने काम पर गर्व करते हैं",
+    feat1_t:"तत्काल कनेक्शन", feat1_d:"नियोक्ताओं और श्रमिकों से सीधे जुड़ें।",
+    feat2_t:"विश्वसनीय और सुरक्षित", feat2_d:"सत्यापित प्रोफाइल, सुरक्षित मैसेजिंग और पूर्ण गोपनीयता।",
+    feat3_t:"सीधा संदेश", feat3_d:"श्रमिकों और प्रबंधकों के बीच दो-तरफा चैट।",
+    feat4_t:"प्रगति ट्रैक करें", feat4_d:"आवेदनों और भर्ती की वास्तविक समय में निगरानी करें।",
+    how_label:"सरल कदम", how_h2:"यह कैसे काम करता है", how_sub:"2 मिनट में शुरू करें",
+    step1_t:"पंजीकरण", step1_d:"वर्कर या मैनेजर के रूप में साइन अप करें", step2_t:"प्रोफाइल पूरा करें", step2_d:"अपने कौशल और प्राथमिकताएं जोड़ें",
+    step3_t:"जुड़ें", step3_d:"नौकरियां खोजें या अवसर पोस्ट करें", step4_t:"नियुक्ति पाएं", step4_d:"साथ काम करना शुरू करें",
+    login_h:"वापस स्वागत है", login_sub:"जारी रखने के लिए लॉगिन करें", lbl_email:"ईमेल", lbl_email_phone:"ईमेल या फोन नंबर",
+    lbl_password:"पासवर्ड", forgot:"पासवर्ड भूल गए?", btn_login:"लॉगिन", no_acc:"खाता नहीं है?",
+    btn_register:"पंजीकरण", signup_h:"खाता बनाएं", signup_sub:"जारी रखने के लिए अपनी भूमिका चुनें",
+    role_worker:"वर्कर", role_manager:"नियोक्ता / मैनेजर", role_admin:"एडमिन (सुरक्षा और रिपोर्ट)",
+    have_acc:"पहले से खाता है?", btn_login_link:"लॉगिन",
+    wr_h:"वर्कर साइन अप", wr_sub:"अपने कौशल से मेल खाने वाली नौकरियां खोजें",
+    mr_h:"मैनेजर साइन अप", mr_sub:"नौकरियां पोस्ट करें और कुशल श्रमिकों को नियुक्त करें",
+    lbl_fullname:"पूरा नाम *", lbl_mobile:"मोबाइल नंबर *", lbl_jobrole:"नौकरी की भूमिका *",
+    lbl_worktype:"कार्य प्रकार *", lbl_experience:"अनुभव *", lbl_state:"राज्य *", lbl_district:"जिला *",
+    lbl_city:"शहर *", lbl_timing:"कार्य समय *", lbl_education:"शिक्षा (वैकल्पिक)", lbl_workers_needed:"आवश्यक श्रमिक",
+    wt_full:"पूर्णकालिक", wt_part:"अंशकालिक", wt_contract:"अनुबंध", wt_daily:"दैनिक मजदूरी", exp_fresher:"फ्रेशर",
+    btn_create:"खाता बनाएं", forgot_h:"पासवर्ड रीसेट", forgot_sub:"OTP प्राप्त करने के लिए अपना पंजीकृत ईमेल दर्ज करें",
+    btn_send_otp:"OTP भेजें", lbl_otp:"6-अंकीय OTP दर्ज करें", lbl_newpass:"नया पासवर्ड", btn_reset:"पासवर्ड रीसेट",
+    back_login:"लॉगिन पर वापस जाएं", change_role:"भूमिका बदलें", resend_otp:"OTP फिर से भेजें", change_email:"ईमेल बदलें",
+    welcome_prefix:"स्वागत है,", menu_dashboard:"डैशबोर्ड", menu_find_jobs:"नौकरियां खोजें", menu_applications:"आवेदन",
+    menu_saved:"सहेजी गई नौकरियां", menu_offers:"नौकरी ऑफर", menu_payments:"भुगतान", menu_messages:"संदेश",
+    menu_skill_test:"कौशल परीक्षा", menu_wage_estimator:"मजदूरी अनुमानक", menu_referrals:"रेफरल", menu_account:"खाता",
+    menu_logout:"लॉगआउट", menu_post_job:"नौकरी पोस्ट करें", menu_my_jobs:"मेरी नौकरी पोस्ट", menu_client_requests:"क्लाइंट अनुरोध",
+    menu_accepted_workers:"पुष्ट श्रमिक", menu_overview:"सारांश", menu_reports:"दुरुपयोग रिपोर्ट",
+    menu_audit:"ऑडिट ट्रेल", menu_benchmark:"रैंकिंग बेंचमार्क",
+    stat_available:"उपलब्ध नौकरियां", stat_nearby:"पास में ≤ 5 किमी", stat_applied:"आवेदित", stat_pending:"लंबित",
+    stat_accepted:"पुष्ट", stat_checked_in:"चेक-इन", stat_total_paid:"कुल भुगतान", stat_rejected:"अस्वीकृत",
+    stat_saved:"सहेजी गई नौकरियां", stat_active_jobs:"सक्रिय नौकरियां", stat_pending_review:"समीक्षा लंबित",
+    stat_total_users:"कुल उपयोगकर्ता", stat_employers:"नियोक्ता", stat_open_reports:"खुली रिपोर्ट", stat_audit_events:"ऑडिट घटनाएं",
+    rec_jobs_ai:"अनुशंसित नौकरियां (AI मैच)", view_all:"सभी देखें", recent_activity:"हाल की गतिविधि",
+    trust_score:"विश्वास स्कोर", profile_completion:"प्रोफाइल पूर्णता", complete_profile:"प्रोफाइल पूरा करें",
+    smart_matches:"स्मार्ट मैच", notifications:"सूचनाएं", btn_search:"खोजें", btn_browse_all:"सभी देखें",
+    btn_voice_search:"आवाज़ से खोजें", btn_voice_register:"बोलकर पंजीकरण करें (वॉइस)",
+    btn_nearby_filter:"पास में ≤ 5 किमी", btn_use_gps:"मेरा GPS उपयोग करें", btn_find:"खोजें", btn_lookup:"खोजें",
+    my_applications:"मेरे आवेदन", my_bookings:"मेरी बुकिंग और उपस्थिति", conversations:"बातचीत",
+    select_conversation:"बातचीत चुनें", select_contact_msg:"संदेश भेजने के लिए संपर्क चुनें",
+    skill_cert_test:"कौशल प्रमाणन परीक्षा", daily_wage_est:"दैनिक मजदूरी अनुमानक",
+    wage_sub:"नौकरी की भूमिका और शहर के आधार पर दैनिक मजदूरी का अनुमान लगाएं।",
+    wage_sub_mgr:"नई भर्ती के बजट के लिए बाजार मजदूरी का अनुमान लगाएं।",
+    lbl_jobrole_plain:"नौकरी की भूमिका", lbl_city_plain:"शहर", btn_estimate_wage:"मजदूरी अनुमान लगाएं",
+    wage_range_lbl:"अनुमानित दैनिक मजदूरी", referral_program:"रेफरल प्रोग्राम", your_ref_code:"आपका रेफरल कोड",
+    ref_sub:"अपने दोस्तों के साथ कोड साझा करें। उपयोग करने पर 50 अंक पाएं!",
+    total_ref_points:"कुल रेफरल अंक", have_ref_code:"क्या आपके पास रेफरल कोड है?", btn_apply:"लागू करें",
+    account_settings:"खाता सेटिंग्स", lbl_fullname_plain:"पूरा नाम", lbl_mobile_plain:"मोबाइल नंबर",
+    lbl_jobroles_csv:"नौकरी की भूमिकाएं (कॉमा से अलग)", lbl_worktype_plain:"कार्य प्रकार", lbl_experience_plain:"अनुभव",
+    lbl_state_plain:"राज्य", lbl_district_plain:"जिला", lbl_education_plain:"शिक्षा",
+    lbl_village:"गांव / इलाका", lbl_pincode:"पिनकोड (जब GPS बंद हो)",
+    lbl_live_location:"लाइव लोकेशन (5 किमी पास की नौकरी अलर्ट के लिए)", lbl_default_coords:"डिफ़ॉल्ट साइट निर्देशांक",
+    lbl_site_coords:"साइट GPS निर्देशांक (पास के श्रमिकों को अलर्ट)", lbl_lat:"अक्षांश (Latitude)", lbl_lng:"देशांतर (Longitude)",
+    lbl_wage_amount:"मजदूरी राशि (₹) *", lbl_wage_unit:"मजदूरी इकाई *", lbl_site_location:"कार्य स्थल / पता / लैंडमार्क *",
+    unit_day:"प्रति दिन", unit_hour:"प्रति घंटा", unit_job:"प्रति काम (निश्चित)",
+    voice_note_title:"श्रमिकों के लिए वॉइस नोट (वैकल्पिक, अधिकतम 60 सेकंड)",
+    voice_note_hint:"तेलुगु, हिंदी या अंग्रेजी में काम का विवरण बोलें ताकि सुनने वाले श्रमिक सुन सकें।",
+    btn_record:"वॉइस नोट रिकॉर्ड करें", btn_stop:"रोकें", btn_clear:"साफ करें",
+    notify_nearby_lbl:"5 किमी के भीतर श्रमिकों को सूचित करें", notify_nearby_sub:"(पोस्ट करते समय पास के श्रमिकों को अलर्ट करने के लिए टिक करें)",
+    save_profile:"प्रोफाइल सहेजें", btn_verify_otp:"खाता सत्यापित करें (OTP)",
+    switch_to_manager:"मैनेजर पर स्विच करें", switch_to_worker:"वर्कर पर स्विच करें",
+    post_new_job:"नई नौकरी पोस्ट करें", post_new_job_short:"नई नौकरी पोस्ट", lbl_job_title:"नौकरी का शीर्षक (वैकल्पिक)",
+    lbl_exp_needed:"आवश्यक अनुभव", post_job:"नौकरी पोस्ट करें",
+    btn_view_benchmark:"30-केस रैंकिंग बेंचमार्क देखें", btn_refresh:"रिफ्रेश",
+    admin_heading:"एडमिन सुरक्षा और ऑडिट,", admin_users_title:"पंजीकृत उपयोगकर्ता (फोन मास्क किए गए)",
+    admin_reports_title:"दुरुपयोग और सुरक्षा रिपोर्ट", admin_audit_title:"सुरक्षा ऑडिट ट्रेल",
+    admin_benchmark_title:"30-केस रैंकिंग बेंचमार्क",
+    accepted_title:"पुष्ट श्रमिक — कॉल, उपस्थिति और भुगतान",
+    voice_on:"आवाज़ चालू", voice_off:"आवाज़ बंद", btn_guide:"गाइड", btn_listen:"सुनें",
+    ph_search_jobs:"भूमिका, शहर या जिले से खोजें...", ph_chat:"संदेश लिखें...",
+    ph_ref_code:"रेफरल कोड दर्ज करें", ph_site_location:"उदा: बस स्टैंड के पास, ब्रॉडीपेट 4वीं लेन",
+    ph_village:"उदा: ब्रॉडीपेट", footer_copy:"© 2026 WorkConnect. सर्वाधिकार सुरक्षित।",
+    skip_to_main:"मुख्य सामग्री पर जाएं",
+    onb_title:"त्वरित गाइड", onb_step_of:"चरण {cur} / {total}",
+    onb_prev:"पीछे", onb_next:"आगे", onb_skip:"छोड़ें", onb_finish:"ऐप शुरू करें", onb_read:"पढ़कर सुनाएं",
+    onb1_t:"1. भाषा और आवाज़ चुनें", onb1_d:"ऊपर EN / తె / हि बटन से भाषा बदलें। महत्वपूर्ण अलर्ट सुनने के लिए आवाज़ चालू रखें।",
+    onb2_t:"2. अपनी प्रोफाइल पूरी करें", onb2_d:"अपनी भूमिका, गांव या पिनकोड जोड़ें या GPS दबाएं ताकि 5 किमी के अंदर काम मिल सके।",
+    onb3_t:"3. पास की नौकरियां खोजें और सुनें", onb3_d:"नौकरियां खोजें या पास में ≤ 5 किमी दबाएं। वॉइस खोज करें और सुनें बटन से मजदूरी सुनें।",
+    onb4_t:"4. आवेदन करें और सुरक्षित बात करें", onb4_d:"नौकरी पर आवेदन करें। पुष्टि के बाद मास्क कॉल और इन-ऐप चैट खुलेगी।",
+    onb5_t:"5. उपस्थिति (OTP/QR) और भुगतान", onb5_d:"साइट पर 6-अंकीय OTP या QR कोड से उपस्थिति दर्ज करें। काम के बाद भुगतान रसीद देखें।",
+    onb_m1_t:"1. भाषा और आवाज़ चुनें", onb_m1_d:"किसी भी समय अंग्रेजी, तेलुगु या हिंदी चुनें। अलर्ट सुनने के लिए आवाज़ चालू करें।",
+    onb_m2_t:"2. जल्दी नौकरी पोस्ट करें", onb_m2_d:"भूमिका, मजदूरी और पता भरें और चाहें तो 60 सेकंड का वॉइस नोट जोड़ें। 5 किमी अलर्ट टिक करें।",
+    onb_m3_t:"3. रैंक किए गए श्रमिक देखें", onb_m3_d:"कौशल, दूरी, रेटिंग और विश्वसनीयता के शीर्ष 3 कारणों के साथ श्रमिक देखें।",
+    onb_m4_t:"4. पुष्टि करें और सुरक्षित बात करें", onb_m4_d:"श्रमिक की पुष्टि कर निजी नंबर छिपाते हुए मास्क कॉल और चैट करें।",
+    onb_m5_t:"5. OTP/QR उपस्थिति और भुगतान", onb_m5_d:"साइट पर 6-अंकीय OTP या QR साझा करें। काम के बाद राशि और तारीख के साथ Paid मार्क करें।"
+  }
 };
 
+const LANG_TTS_MAP = { en: 'en-IN', te: 'te-IN', hi: 'hi-IN' };
 let currentLang = localStorage.getItem('wc_lang') || 'en';
+let voiceAutoRead = localStorage.getItem('wc_voice_read') !== 'false';
+
+function t(key, fallback = '') {
+  const dict = I18N[currentLang] || I18N.en;
+  return dict[key] || I18N.en[key] || fallback || key;
+}
+
+function speakText(text, lang = currentLang) {
+  const msg = String(text || '').trim();
+  if (!msg || !('speechSynthesis' in window)) return false;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(msg);
+    u.lang = LANG_TTS_MAP[lang] || 'en-IN';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function updateVoiceToggleUI() {
+  document.querySelectorAll('.voice-toggle-btn').forEach(btn => {
+    btn.classList.toggle('active', voiceAutoRead);
+    btn.setAttribute('aria-pressed', String(voiceAutoRead));
+    const icon = btn.querySelector('i');
+    if (icon) icon.className = voiceAutoRead ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+    const lbl = btn.querySelector('span');
+    if (lbl) lbl.textContent = voiceAutoRead ? t('voice_on', 'Voice On') : t('voice_off', 'Voice Off');
+  });
+}
+
+function toggleVoiceRead() {
+  voiceAutoRead = !voiceAutoRead;
+  localStorage.setItem('wc_voice_read', String(voiceAutoRead));
+  updateVoiceToggleUI();
+  if (voiceAutoRead) {
+    speakText(t('voice_on', 'Voice alerts turned on'), currentLang);
+  } else if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
 
 function applyLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem('wc_lang', lang);
-  const dict = I18N[lang] || I18N.en;
+  currentLang = I18N[lang] ? lang : 'en';
+  localStorage.setItem('wc_lang', currentLang);
+  const dict = I18N[currentLang] || I18N.en;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) el.textContent = dict[key];
   });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key]) el.setAttribute('placeholder', dict[key]);
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria-label');
+    if (dict[key]) el.setAttribute('aria-label', dict[key]);
+  });
   const label = document.getElementById('currentLangLabel');
-  if (label) label.textContent = lang === 'en' ? 'EN' : lang === 'te' ? 'తె' : 'हि';
-  document.documentElement.lang = lang;
+  if (label) label.textContent = currentLang === 'en' ? 'EN' : currentLang === 'te' ? 'తె' : 'हि';
+  document.documentElement.lang = currentLang;
   document.body.classList.remove('lang-te', 'lang-hi');
-  if (lang === 'te') document.body.classList.add('lang-te');
-  if (lang === 'hi') document.body.classList.add('lang-hi');
+  if (currentLang === 'te') document.body.classList.add('lang-te');
+  if (currentLang === 'hi') document.body.classList.add('lang-hi');
+  updateVoiceToggleUI();
+  if (document.getElementById('onboardingModal')) renderOnboardingModal();
 }
 
 function setLanguage(lang) {
   applyLanguage(lang);
   document.getElementById('langMenu')?.classList.remove('open');
   apiRequest('POST', '/prefs', { lang }).catch(() => {});
+  if (voiceAutoRead) {
+    const msg = lang === 'te' ? 'భాష తెలుగులోకి మార్చబడింది' : lang === 'hi' ? 'भाषा हिन्दी में बदल दी गई है' : 'Language switched to English';
+    speakText(msg, lang);
+  }
 }
 
 function toggleLangMenu(e) {
@@ -126,11 +454,17 @@ function initLoading() {
 
 // ---------- TOAST ----------
 function toast(msg, type = 'info') {
-  const t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.className = 'toast ' + type;
-  setTimeout(() => t.classList.add('hidden'), 3200);
+  const tEl = document.getElementById('toast');
+  if (!tEl) return;
+  tEl.textContent = msg;
+  tEl.className = 'toast ' + type;
+  tEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  tEl.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+  if (voiceAutoRead && msg) {
+    speakText(msg, currentLang);
+  }
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => tEl.classList.add('hidden'), 3600);
 }
 
 // ---------- AUTH ----------
@@ -2379,13 +2713,24 @@ function startTeluguVoiceSearch() {
 function speakTeluguAlert(jobId) {
   const job = (STATE.jobs || []).find(j => j.id === jobId);
   if (!job) return;
-  const text = job.teluguAlertText || `కొత్త ${job.role} ఉద్యోగం ${job.location || job.city} లో ఉంది. వేతనం ${job.wageDisplay}.`;
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'te-IN';
-    window.speechSynthesis.speak(u);
-    toast('Reading job alert aloud in Telugu...', 'info');
+  const role = job.role || job.title || 'Job';
+  const loc = job.location || job.city || '';
+  const wage = job.wageDisplay || '';
+  let text = job.teluguAlertText || `కొత్త ${role} ఉద్యోగం ${loc} లో ఉంది. వేతనం ${wage}.`;
+  if (currentLang === 'hi') {
+    text = `नई ${role} नौकरी ${loc} में उपलब्ध है। मजदूरी ${wage}।`;
+  } else if (currentLang === 'en') {
+    text = `New ${role} job at ${loc}. Wage is ${wage}.`;
+  }
+  if (speakText(text, currentLang)) {
+    const label = currentLang === 'te' ? 'తెలుగులో చదువుతోంది...' : currentLang === 'hi' ? 'हिन्दी में पढ़कर सुना रहे हैं...' : 'Reading job alert aloud...';
+    const tEl = document.getElementById('toast');
+    if (tEl) {
+      tEl.textContent = label;
+      tEl.className = 'toast info';
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => tEl.classList.add('hidden'), 2600);
+    }
   } else {
     toast(text, 'info');
   }
@@ -2562,25 +2907,25 @@ async function syncAdminDashboard() {
 
     const ul = document.getElementById('adminUsersList');
     if (ul) {
-      ul.innerHTML = `<table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Masked Phone</th><th>Verified</th><th>Rating</th></tr></thead><tbody>
+      ul.innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Masked Phone</th><th>Verified</th><th>Rating</th></tr></thead><tbody>
         ${(data.users || []).map(u => `<tr><td>${escapeHtml(u.name)}</td><td><span class="status-badge accepted">${escapeHtml(u.role)}</span></td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.mobile)}</td><td>${u.otpVerified ? 'OTP Verified' : 'Pending'}</td><td>${u.avgRating ? `${u.avgRating}/5 (${u.ratingCount})` : '-'}</td></tr>`).join('')}
-      </tbody></table>`;
+      </tbody></table></div>`;
     }
     const rl = document.getElementById('adminReportsList');
     if (rl) {
       const reps = data.reports || [];
       rl.innerHTML = reps.length === 0 ? `<div class="empty-state"><i class="fas fa-shield-check"></i><p>No misuse reports yet.</p></div>`
-        : `<table class="data-table"><thead><tr><th>Category</th><th>Reporter</th><th>Reported</th><th>Details</th><th>Status</th><th>Action</th></tr></thead><tbody>
+        : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Category</th><th>Reporter</th><th>Reported</th><th>Details</th><th>Status</th><th>Action</th></tr></thead><tbody>
           ${reps.map(r => `<tr><td><b>${escapeHtml(r.category)}</b></td><td>${escapeHtml(r.reporter_email)}</td><td>${escapeHtml(r.reported_email)}</td><td>${escapeHtml(r.description)}</td><td><span class="status-badge ${r.status === 'resolved' ? 'accepted' : 'pending'}">${escapeHtml(r.status)}</span></td><td>${r.status === 'open' ? `<button class="btn-sm success" onclick="resolveAdminReport(${r.id}, 'resolved')">Resolve</button>` : 'Done'}</td></tr>`).join('')}
-        </tbody></table>`;
+        </tbody></table></div>`;
     }
     const al = document.getElementById('adminAuditList');
     if (al) {
       const logs = data.auditLogs || [];
       al.innerHTML = logs.length === 0 ? `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No audit logs yet.</p></div>`
-        : `<table class="data-table"><thead><tr><th>Time</th><th>Action</th><th>Actor</th><th>Role</th><th>Status</th><th>Target</th></tr></thead><tbody>
+        : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Time</th><th>Action</th><th>Actor</th><th>Role</th><th>Status</th><th>Target</th></tr></thead><tbody>
           ${logs.map(l => `<tr><td>${formatTimestamp(l.created_at)}</td><td><code>${escapeHtml(l.action)}</code></td><td>${escapeHtml(l.actor_email || '-')}</td><td>${escapeHtml(l.actor_role || '-')}</td><td><span class="status-badge ${l.status === 'ok' ? 'accepted' : 'rejected'}">${escapeHtml(l.status)}</span></td><td>${escapeHtml((l.target_type || '') + ' ' + (l.target_id || ''))}</td></tr>`).join('')}
-        </tbody></table>`;
+        </tbody></table></div>`;
     }
     const bv = document.getElementById('adminBenchmarkView');
     if (bv && data.benchmark) bv.innerHTML = renderBenchmarkHtml(data.benchmark);
@@ -2599,3 +2944,113 @@ async function resolveAdminReport(id, status) {
     toast(err.message, 'error');
   }
 }
+
+// ============================================
+// FIRST-RUN 5-STEP ONBOARDING TOUR (REPLAYABLE)
+// ============================================
+let onboardingStep = 0;
+
+function getOnboardingSteps() {
+  const isManager = document.body.classList.contains('manager-theme');
+  const icons = ['fa-language', 'fa-user-check', isManager ? 'fa-ranking-star' : 'fa-location-arrow', 'fa-shield-alt', 'fa-qrcode'];
+  const keys = isManager
+    ? [['onb_m1_t', 'onb_m1_d'], ['onb_m2_t', 'onb_m2_d'], ['onb_m3_t', 'onb_m3_d'], ['onb_m4_t', 'onb_m4_d'], ['onb_m5_t', 'onb_m5_d']]
+    : [['onb1_t', 'onb1_d'], ['onb2_t', 'onb2_d'], ['onb3_t', 'onb3_d'], ['onb4_t', 'onb4_d'], ['onb5_t', 'onb5_d']];
+  return keys.map(([tk, dk], i) => ({ icon: icons[i], titleKey: tk, descKey: dk }));
+}
+
+function openOnboarding(step = 0) {
+  onboardingStep = Math.max(0, Math.min(4, step));
+  renderOnboardingModal();
+}
+
+function closeOnboarding(markDone = true) {
+  if (markDone) localStorage.setItem('wc_onboarding_done', '1');
+  document.getElementById('onboardingModal')?.remove();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function nextOnboardingStep() {
+  const steps = getOnboardingSteps();
+  if (onboardingStep >= steps.length - 1) {
+    closeOnboarding(true);
+    return;
+  }
+  onboardingStep++;
+  renderOnboardingModal();
+  if (voiceAutoRead) speakOnboardingStep();
+}
+
+function prevOnboardingStep() {
+  if (onboardingStep > 0) {
+    onboardingStep--;
+    renderOnboardingModal();
+    if (voiceAutoRead) speakOnboardingStep();
+  }
+}
+
+function speakOnboardingStep() {
+  const steps = getOnboardingSteps();
+  const s = steps[onboardingStep];
+  if (!s) return;
+  speakText(`${t(s.titleKey)}. ${t(s.descKey)}`, currentLang);
+}
+
+function renderOnboardingModal() {
+  const steps = getOnboardingSteps();
+  const s = steps[onboardingStep] || steps[0];
+  const stepText = t('onb_step_of', 'Step {cur} of {total}')
+    .replace('{cur}', String(onboardingStep + 1))
+    .replace('{total}', String(steps.length));
+  const isLast = onboardingStep === steps.length - 1;
+  const dots = steps.map((_, i) => `<span class="onb-dot ${i === onboardingStep ? 'active' : ''}" aria-hidden="true"></span>`).join('');
+
+  let modal = document.getElementById('onboardingModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'onboardingModal';
+    modal.className = 'modal-overlay onboarding-overlay';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'onboardingStepTitle');
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeOnboarding(true); });
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `
+    <div class="auth-card glass onboarding-card">
+      <button type="button" class="close-btn" aria-label="${escapeHtml(t('onb_skip', 'Skip'))}" onclick="closeOnboarding(true)"><i class="fas fa-times"></i></button>
+      <div class="onb-top-row">
+        <span class="onb-badge"><i class="fas fa-compass"></i> ${escapeHtml(t('onb_title', 'Quick Guide'))}</span>
+        <span class="onb-count">${escapeHtml(stepText)}</span>
+      </div>
+      <div class="onb-icon-circle" aria-hidden="true"><i class="fas ${s.icon}"></i></div>
+      <h2 id="onboardingStepTitle" class="onb-title">${escapeHtml(t(s.titleKey))}</h2>
+      <p class="onb-desc">${escapeHtml(t(s.descKey))}</p>
+      <div class="onb-lang-pills" role="group" aria-label="Language">
+        <button type="button" class="btn-sm ${currentLang === 'en' ? 'primary' : 'ghost'}" onclick="setLanguage('en')">English</button>
+        <button type="button" class="btn-sm ${currentLang === 'te' ? 'primary' : 'ghost'}" onclick="setLanguage('te')">తెలుగు</button>
+        <button type="button" class="btn-sm ${currentLang === 'hi' ? 'primary' : 'ghost'}" onclick="setLanguage('hi')">हिन्दी</button>
+      </div>
+      <div class="onb-dots">${dots}</div>
+      <div class="onb-actions">
+        <button type="button" class="btn-outline" onclick="speakOnboardingStep()"><i class="fas fa-volume-up"></i> ${escapeHtml(t('onb_read', 'Read Aloud'))}</button>
+        <div class="onb-nav-btns">
+          ${onboardingStep > 0 ? `<button type="button" class="btn-outline" onclick="prevOnboardingStep()">${escapeHtml(t('onb_prev', 'Back'))}</button>` : `<button type="button" class="btn-outline" onclick="closeOnboarding(true)">${escapeHtml(t('onb_skip', 'Skip'))}</button>`}
+          <button type="button" class="btn-primary" onclick="nextOnboardingStep()">${escapeHtml(isLast ? t('onb_finish', 'Start Using App') : t('onb_next', 'Next'))}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('onboardingModal')) closeOnboarding(true);
+});
+
+// Auto-launch once on first dashboard visit
+window.addEventListener('DOMContentLoaded', () => {
+  if (document.body.classList.contains('worker-theme') || document.body.classList.contains('manager-theme')) {
+    if (!localStorage.getItem('wc_onboarding_done')) {
+      setTimeout(() => openOnboarding(0), 650);
+    }
+  }
+});

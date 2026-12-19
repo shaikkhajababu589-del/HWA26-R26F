@@ -11,61 +11,75 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="admin-theme">
+  <a href="#section-dashboard" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
   <div class="dashboard">
     <aside class="sidebar">
       <div class="logo"><i class="fas fa-user-shield"></i> WorkConnect Admin</div>
       <ul>
-        <li class="active" data-section="dashboard" onclick="switchSection('dashboard')"><i class="fas fa-shield-alt"></i> Overview</li>
-        <li data-section="reports" onclick="switchSection('reports')"><i class="fas fa-flag"></i> Misuse Reports</li>
-        <li data-section="audit" onclick="switchSection('audit')"><i class="fas fa-clipboard-list"></i> Audit Trail</li>
-        <li data-section="benchmark" onclick="switchSection('benchmark')"><i class="fas fa-chart-line"></i> Ranking Benchmark</li>
-        <li onclick="logout()" style="margin-top:18px;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</li>
+        <li class="active" data-section="dashboard" onclick="switchSection('dashboard')"><i class="fas fa-shield-alt"></i> <span data-i18n="menu_overview">Overview</span></li>
+        <li data-section="reports" onclick="switchSection('reports')"><i class="fas fa-flag"></i> <span data-i18n="menu_reports">Misuse Reports</span></li>
+        <li data-section="audit" onclick="switchSection('audit')"><i class="fas fa-clipboard-list"></i> <span data-i18n="menu_audit">Audit Trail</span></li>
+        <li data-section="benchmark" onclick="switchSection('benchmark')"><i class="fas fa-chart-line"></i> <span data-i18n="menu_benchmark">Ranking Benchmark</span></li>
+        <li onclick="logout()" style="margin-top:18px;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> <span data-i18n="menu_logout">Logout</span></li>
       </ul>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <button type="button" class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-          <h1>Admin Security &amp; Audit, <span id="adminName">Admin</span></h1>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <button type="button" class="menu-toggle" aria-label="Toggle menu" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <h1><span data-i18n="admin_heading">Admin Security &amp; Audit,</span> <span id="adminName">Admin</span></h1>
         </div>
         <div class="user-info">
-          <button type="button" class="btn-outline" onclick="syncAdminDashboard()"><i class="fas fa-rotate"></i> Refresh</button>
+          <button type="button" class="voice-toggle-btn" onclick="toggleVoiceRead()" aria-pressed="true" aria-label="Toggle voice alerts">
+            <i class="fas fa-volume-up"></i> <span data-i18n="voice_on">Voice On</span>
+          </button>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn" onclick="toggleLangMenu(event)" aria-label="Change language" aria-haspopup="true">
+              <i class="fas fa-globe"></i> <span id="currentLangLabel">EN</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i>
+            </button>
+            <div id="langMenu" class="lang-menu">
+              <div onclick="setLanguage('en')">English (EN)</div>
+              <div onclick="setLanguage('te')">తెలుగు (TE)</div>
+              <div onclick="setLanguage('hi')">हिन्दी (HI)</div>
+            </div>
+          </div>
+          <button type="button" class="btn-outline" onclick="syncAdminDashboard()"><i class="fas fa-rotate"></i> <span data-i18n="btn_refresh">Refresh</span></button>
           <div class="avatar" id="adminAvatar">A</div>
         </div>
       </header>
 
       <section id="section-dashboard" class="page-section active">
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Users</span><i class="fas fa-users stat-icon"></i></div><div class="stat-value" id="aStatUsers">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label">Workers</span><i class="fas fa-hard-hat stat-icon"></i></div><div class="stat-value" id="aStatWorkers">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label">Employers</span><i class="fas fa-user-tie stat-icon"></i></div><div class="stat-value" id="aStatEmployers">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label">Open Reports</span><i class="fas fa-flag stat-icon" style="color:var(--danger);"></i></div><div class="stat-value" id="aStatReports">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label">Audit Events</span><i class="fas fa-clipboard-list stat-icon"></i></div><div class="stat-value" id="aStatAudit">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Paid</span><i class="fas fa-indian-rupee-sign stat-icon" style="color:var(--success);"></i></div><div class="stat-value" id="aStatPaid">₹0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_total_users">Total Users</span><i class="fas fa-users stat-icon"></i></div><div class="stat-value" id="aStatUsers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_workers">Workers</span><i class="fas fa-hard-hat stat-icon"></i></div><div class="stat-value" id="aStatWorkers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_employers">Employers</span><i class="fas fa-user-tie stat-icon"></i></div><div class="stat-value" id="aStatEmployers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_open_reports">Open Reports</span><i class="fas fa-flag stat-icon" style="color:var(--danger);"></i></div><div class="stat-value" id="aStatReports">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_audit_events">Audit Events</span><i class="fas fa-clipboard-list stat-icon"></i></div><div class="stat-value" id="aStatAudit">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_total_paid">Total Paid</span><i class="fas fa-indian-rupee-sign stat-icon" style="color:var(--success);"></i></div><div class="stat-value" id="aStatPaid">₹0</div></div>
         </div>
         <div class="card">
-          <h3>Registered Users (Personal phones masked)</h3>
+          <h3 data-i18n="admin_users_title">Registered Users (Personal phones masked)</h3>
           <div id="adminUsersList"></div>
         </div>
       </section>
 
       <section id="section-reports" class="page-section">
-        <h2 class="page-title">Misuse &amp; Safety Reports</h2>
+        <h2 class="page-title" data-i18n="admin_reports_title">Misuse &amp; Safety Reports</h2>
         <div class="card">
           <div id="adminReportsList"></div>
         </div>
       </section>
 
       <section id="section-audit" class="page-section">
-        <h2 class="page-title">Security Audit Trail</h2>
+        <h2 class="page-title" data-i18n="admin_audit_title">Security Audit Trail</h2>
         <div class="card">
           <div id="adminAuditList"></div>
         </div>
       </section>
 
       <section id="section-benchmark" class="page-section">
-        <h2 class="page-title">30-Case Ranking Benchmark</h2>
+        <h2 class="page-title" data-i18n="admin_benchmark_title">30-Case Ranking Benchmark</h2>
         <div class="card">
           <div id="adminBenchmarkView"></div>
         </div>
@@ -73,7 +87,7 @@
     </main>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=5.0"></script>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="manager-theme">
+  <a href="#section-dashboard" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
   <div class="dashboard">
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -33,17 +34,23 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
       <header class="topbar">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <button type="button" class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <button type="button" class="menu-toggle" aria-label="Toggle menu" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
           <h1><span data-i18n="welcome_prefix">Welcome,</span> <span id="managerName">Manager</span></h1>
         </div>
         <div class="user-info">
-          <div class="notif-bell" onclick="toggleNotifPopover(event)">
+          <button type="button" class="btn-outline tour-btn" onclick="openOnboarding(0)" aria-label="Open quick guide">
+            <i class="fas fa-circle-question"></i> <span data-i18n="btn_guide">Guide</span>
+          </button>
+          <button type="button" class="voice-toggle-btn" onclick="toggleVoiceRead()" aria-pressed="true" aria-label="Toggle voice alerts">
+            <i class="fas fa-volume-up"></i> <span data-i18n="voice_on">Voice On</span>
+          </button>
+          <div class="notif-bell" role="button" tabindex="0" aria-label="Notifications" onclick="toggleNotifPopover(event)">
             <i class="fas fa-bell"></i>
             <div id="notifPopover" class="notif-popover"></div>
           </div>
           <div class="lang-switcher">
-            <button type="button" class="lang-btn" onclick="toggleLangMenu(event)">
+            <button type="button" class="lang-btn" onclick="toggleLangMenu(event)" aria-label="Change language" aria-haspopup="true">
               <i class="fas fa-globe"></i> <span id="currentLangLabel">EN</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i>
             </button>
             <div id="langMenu" class="lang-menu">
@@ -124,35 +131,35 @@
           </div>
           <div class="form-row">
             <div class="input-group">
-              <label for="jobWageAmount">Wage Amount (₹) *</label>
+              <label for="jobWageAmount" data-i18n="lbl_wage_amount">Wage Amount (₹) *</label>
               <input type="number" id="jobWageAmount" min="1" step="1" placeholder="e.g., 900" oninput="runLiveMinWageCheck()">
             </div>
             <div class="input-group">
-              <label for="jobWageUnit">Wage Unit *</label>
+              <label for="jobWageUnit" data-i18n="lbl_wage_unit">Wage Unit *</label>
               <select id="jobWageUnit" onchange="runLiveMinWageCheck()">
-                <option value="day">Per Day</option>
-                <option value="hour">Per Hour</option>
-                <option value="job">Per Job (Fixed)</option>
+                <option value="day" data-i18n="unit_day">Per Day</option>
+                <option value="hour" data-i18n="unit_hour">Per Hour</option>
+                <option value="job" data-i18n="unit_job">Per Job (Fixed)</option>
               </select>
             </div>
           </div>
           <div id="minWageWarning" class="wage-warning-banner" style="display:none;"></div>
           <div class="input-group">
-            <label for="jobLocation">Site Location / Address / Landmark *</label>
-            <input type="text" id="jobLocation" placeholder="e.g., Near Bus Stand, Brodipet 4th Lane">
+            <label for="jobLocation" data-i18n="lbl_site_location">Site Location / Address / Landmark *</label>
+            <input type="text" id="jobLocation" data-i18n-placeholder="ph_site_location" placeholder="e.g., Near Bus Stand, Brodipet 4th Lane">
           </div>
           <div class="geo-box">
             <div class="geo-box-header">
-              <span><i class="fas fa-location-dot"></i> Site GPS Coordinates (alerts workers within radius)</span>
-              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('jobLat', 'jobLng', 'jobGeoStatus')"><i class="fas fa-crosshairs"></i> Use My GPS</button>
+              <span><i class="fas fa-location-dot"></i> <span data-i18n="lbl_site_coords">Site GPS Coordinates (alerts workers within radius)</span></span>
+              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('jobLat', 'jobLng', 'jobGeoStatus')"><i class="fas fa-crosshairs"></i> <span data-i18n="btn_use_gps">Use My GPS</span></button>
             </div>
             <div class="form-row">
               <div class="input-group" style="margin-bottom:0;">
-                <label for="jobLat">Latitude</label>
+                <label for="jobLat" data-i18n="lbl_lat">Latitude</label>
                 <input type="number" step="0.000001" id="jobLat" placeholder="Auto-filled from city or GPS">
               </div>
               <div class="input-group" style="margin-bottom:0;">
-                <label for="jobLng">Longitude</label>
+                <label for="jobLng" data-i18n="lbl_lng">Longitude</label>
                 <input type="number" step="0.000001" id="jobLng" placeholder="Auto-filled from city or GPS">
               </div>
             </div>
@@ -206,20 +213,20 @@
           </div>
           <div class="voice-note-box">
             <div class="geo-box-header">
-              <span><i class="fas fa-microphone-lines"></i> Voice Note for Workers (optional, up to 60 seconds)</span>
+              <span><i class="fas fa-microphone-lines"></i> <span data-i18n="voice_note_title">Voice Note for Workers (optional, up to 60 seconds)</span></span>
               <span id="voiceRecTimer" class="distance-badge">0s / 60s</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button type="button" class="btn-sm primary" id="btnVoiceRecStart" onclick="startJobVoiceNote()"><i class="fas fa-circle"></i> Record Voice Note</button>
-              <button type="button" class="btn-sm danger" id="btnVoiceRecStop" disabled onclick="stopJobVoiceNote()"><i class="fas fa-stop"></i> Stop</button>
-              <button type="button" class="btn-sm ghost" id="btnVoiceRecClear" style="display:none;" onclick="clearJobVoiceNote()"><i class="fas fa-trash"></i> Clear</button>
+              <button type="button" class="btn-sm primary" id="btnVoiceRecStart" onclick="startJobVoiceNote()"><i class="fas fa-circle"></i> <span data-i18n="btn_record">Record Voice Note</span></button>
+              <button type="button" class="btn-sm danger" id="btnVoiceRecStop" disabled onclick="stopJobVoiceNote()"><i class="fas fa-stop"></i> <span data-i18n="btn_stop">Stop</span></button>
+              <button type="button" class="btn-sm ghost" id="btnVoiceRecClear" style="display:none;" onclick="clearJobVoiceNote()"><i class="fas fa-trash"></i> <span data-i18n="btn_clear">Clear</span></button>
             </div>
             <audio id="voiceNotePreview" controls style="width:100%;margin-top:10px;display:none;"></audio>
-            <div id="voiceRecStatus" class="geo-status">Explain work details in Telugu, English, or Hindi so workers who prefer listening can play it.</div>
+            <div id="voiceRecStatus" class="geo-status" data-i18n="voice_note_hint">Explain work details in Telugu, English, or Hindi so workers who prefer listening can play it.</div>
           </div>
           <label class="notify-toggle-row" for="notifyNearbyCheck">
             <input type="checkbox" id="notifyNearbyCheck">
-            <span><strong>Notify Workers Within 5 km</strong> <small>(Check to alert nearby workers when posting)</small></span>
+            <span><strong data-i18n="notify_nearby_lbl">Notify Workers Within 5 km</strong> <small data-i18n="notify_nearby_sub">(Check to alert nearby workers when posting)</small></span>
           </label>
           <button type="button" class="btn-primary full" onclick="postJob()"><i class="fas fa-plus-circle"></i> <span data-i18n="post_job">Post Job</span></button>
         </div>
@@ -229,7 +236,7 @@
       <section id="section-job-posts" class="page-section">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
           <h2 class="page-title" style="margin-bottom:0;" data-i18n="menu_my_jobs">My Job Posts</h2>
-          <button type="button" class="btn-outline" onclick="openRankingBenchmarkModal()"><i class="fas fa-chart-line"></i> View 30-Case Ranking Benchmark</button>
+          <button type="button" class="btn-outline" onclick="openRankingBenchmarkModal()"><i class="fas fa-chart-line"></i> <span data-i18n="btn_view_benchmark">View 30-Case Ranking Benchmark</span></button>
         </div>
         <div id="myJobsList2"></div>
       </section>
@@ -244,7 +251,7 @@
 
       <!-- ACCEPTED / CONFIRMED WORKERS SECTION -->
       <section id="section-accepted" class="page-section">
-        <h2 class="page-title" data-i18n="menu_accepted_workers">Confirmed Workers — Call, Attendance &amp; Pay</h2>
+        <h2 class="page-title" data-i18n="accepted_title">Confirmed Workers — Call, Attendance &amp; Pay</h2>
         <div id="acceptedList"></div>
       </section>
 
@@ -271,8 +278,8 @@
               <div class="empty-state"><i class="fas fa-comments"></i><p data-i18n="select_contact_msg">Select a contact to start messaging</p></div>
             </div>
             <div class="msg-input-area">
-              <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
-              <button type="button" class="btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+              <input type="text" id="chatInput" data-i18n-placeholder="ph_chat" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+              <button type="button" class="btn-primary" aria-label="Send message" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
             </div>
           </div>
         </div>
@@ -399,7 +406,7 @@
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="btn-primary" onclick="saveManagerProfile()"><i class="fas fa-save"></i> <span data-i18n="save_profile">Save Profile</span></button>
-            <button type="button" class="btn-outline" onclick="openVerifyOtpModal()"><i class="fas fa-shield-alt"></i> Verify Account (OTP)</button>
+            <button type="button" class="btn-outline" onclick="openVerifyOtpModal()"><i class="fas fa-shield-alt"></i> <span data-i18n="btn_verify_otp">Verify Account (OTP)</span></button>
             <button type="button" class="btn-outline" onclick="changeProfession()"><i class="fas fa-exchange-alt"></i> <span data-i18n="switch_to_worker">Switch to Worker</span></button>
           </div>
         </div>
@@ -407,7 +414,7 @@
     </main>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=5.0"></script>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>

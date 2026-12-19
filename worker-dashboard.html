@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="worker-theme">
+  <a href="#section-dashboard" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
   <div class="dashboard">
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -34,13 +35,19 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
       <header class="topbar">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <button type="button" class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <button type="button" class="menu-toggle" aria-label="Toggle menu" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
           <h1><span data-i18n="welcome_prefix">Welcome,</span> <span id="workerName">Worker</span></h1>
         </div>
         <div class="user-info">
+          <button type="button" class="btn-outline tour-btn" onclick="openOnboarding(0)" aria-label="Open quick guide">
+            <i class="fas fa-circle-question"></i> <span data-i18n="btn_guide">Guide</span>
+          </button>
+          <button type="button" class="voice-toggle-btn" onclick="toggleVoiceRead()" aria-pressed="true" aria-label="Toggle voice alerts">
+            <i class="fas fa-volume-up"></i> <span data-i18n="voice_on">Voice On</span>
+          </button>
           <div class="lang-switcher">
-            <button type="button" class="lang-btn" onclick="toggleLangMenu(event)">
+            <button type="button" class="lang-btn" onclick="toggleLangMenu(event)" aria-label="Change language" aria-haspopup="true">
               <i class="fas fa-globe"></i> <span id="currentLangLabel">EN</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i>
             </button>
             <div id="langMenu" class="lang-menu">
@@ -49,7 +56,7 @@
               <div onclick="setLanguage('hi')">हिन्दी (HI)</div>
             </div>
           </div>
-          <div class="avatar" id="workerAvatar" title="View Profile" onclick="viewMyWorkerProfile()">W</div>
+          <button type="button" class="avatar" id="workerAvatar" title="View Profile" aria-label="View Profile" onclick="viewMyWorkerProfile()">W</button>
         </div>
       </header>
 
@@ -134,11 +141,11 @@
         <div class="filters-bar">
           <div class="search-box">
             <i class="fas fa-search"></i>
-            <input type="text" id="jobSearch" placeholder="Search by role, title, city, or district..." oninput="searchJobs()">
+            <input type="text" id="jobSearch" data-i18n-placeholder="ph_search_jobs" placeholder="Search by role, title, city, or district..." oninput="searchJobs()">
           </div>
           <button type="button" class="btn-primary" onclick="searchJobs()"><i class="fas fa-search"></i> <span data-i18n="btn_search">Search</span></button>
-          <button type="button" class="btn-outline" onclick="startTeluguVoiceSearch()"><i class="fas fa-microphone"></i> తెలుగు వాయిస్ (Voice)</button>
-          <button type="button" class="btn-outline" id="btnNearbyFilter" onclick="toggleNearbyOnly()"><i class="fas fa-location-arrow"></i> Nearby ≤ 5 km</button>
+          <button type="button" class="btn-outline" onclick="startTeluguVoiceSearch()"><i class="fas fa-microphone"></i> <span data-i18n="btn_voice_search">Voice Search</span></button>
+          <button type="button" class="btn-outline" id="btnNearbyFilter" onclick="toggleNearbyOnly()"><i class="fas fa-location-arrow"></i> <span data-i18n="btn_nearby_filter">Nearby ≤ 5 km</span></button>
           <button type="button" class="btn-outline" onclick="loadWorkerJobs('__all__')"><i class="fas fa-globe"></i> <span data-i18n="btn_browse_all">Browse All</span></button>
         </div>
         <div id="voiceSearchStatus" class="geo-status" style="margin-bottom:10px;"></div>
@@ -187,8 +194,8 @@
               <div class="empty-state"><i class="fas fa-comments"></i><p data-i18n="select_contact_msg">Select a contact to start messaging</p></div>
             </div>
             <div class="msg-input-area">
-              <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
-              <button type="button" class="btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+              <input type="text" id="chatInput" data-i18n-placeholder="ph_chat" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+              <button type="button" class="btn-primary" aria-label="Send message" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
             </div>
           </div>
         </div>
@@ -312,16 +319,16 @@
           </div>
           <div class="geo-box">
             <div class="geo-box-header">
-              <span><i class="fas fa-location-crosshairs"></i> Live Location (for 5 km nearby job alerts)</span>
-              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('acc_lat', 'acc_lng', 'accGeoStatus')"><i class="fas fa-crosshairs"></i> Use My GPS</button>
+              <span><i class="fas fa-location-crosshairs"></i> <span data-i18n="lbl_live_location">Live Location (for 5 km nearby job alerts)</span></span>
+              <button type="button" class="btn-sm ghost" onclick="captureGpsInto('acc_lat', 'acc_lng', 'accGeoStatus')"><i class="fas fa-crosshairs"></i> <span data-i18n="btn_use_gps">Use My GPS</span></button>
             </div>
             <div class="form-row">
               <div class="input-group" style="margin-bottom:0;">
-                <label for="acc_lat">Latitude</label>
+                <label for="acc_lat" data-i18n="lbl_lat">Latitude</label>
                 <input type="number" step="0.000001" id="acc_lat" placeholder="e.g., 16.306700">
               </div>
               <div class="input-group" style="margin-bottom:0;">
-                <label for="acc_lng">Longitude</label>
+                <label for="acc_lng" data-i18n="lbl_lng">Longitude</label>
                 <input type="number" step="0.000001" id="acc_lng" placeholder="e.g., 80.436500">
               </div>
             </div>
@@ -329,20 +336,20 @@
           </div>
           <div class="form-row">
             <div class="input-group">
-              <label for="acc_village">Village / Locality</label>
-              <input type="text" id="acc_village" placeholder="e.g., Brodipet">
+              <label for="acc_village" data-i18n="lbl_village">Village / Locality</label>
+              <input type="text" id="acc_village" data-i18n-placeholder="ph_village" placeholder="e.g., Brodipet">
             </div>
             <div class="input-group">
-              <label for="acc_pincode">Pincode (when GPS off)</label>
+              <label for="acc_pincode" data-i18n="lbl_pincode">Pincode (when GPS off)</label>
               <div style="display:flex;gap:6px;">
                 <input type="text" id="acc_pincode" maxlength="6" placeholder="522002">
-                <button type="button" class="btn-sm ghost" onclick="lookupPincodeInto('acc_pincode','acc_village','acc_state','acc_district','accGeoStatus')">Lookup</button>
+                <button type="button" class="btn-sm ghost" onclick="lookupPincodeInto('acc_pincode','acc_village','acc_state','acc_district','accGeoStatus')" data-i18n="btn_lookup">Lookup</button>
               </div>
             </div>
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="btn-primary" onclick="saveWorkerProfile()"><i class="fas fa-save"></i> <span data-i18n="save_profile">Save Profile</span></button>
-            <button type="button" class="btn-outline" onclick="openVerifyOtpModal()"><i class="fas fa-shield-alt"></i> Verify Account (OTP)</button>
+            <button type="button" class="btn-outline" onclick="openVerifyOtpModal()"><i class="fas fa-shield-alt"></i> <span data-i18n="btn_verify_otp">Verify Account (OTP)</span></button>
             <button type="button" class="btn-outline" onclick="changeProfession()"><i class="fas fa-exchange-alt"></i> <span data-i18n="switch_to_manager">Switch to Manager</span></button>
           </div>
         </div>
@@ -350,7 +357,7 @@
     </main>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=5.0"></script>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js?v=5.1"></script>
 </body>
 </html>
