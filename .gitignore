@@ -13,3 +13,6 @@ data/ui_prefs.json
 node_modules/
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
