@@ -55,7 +55,7 @@ function escapeHtml(str) {
 // ---------- i18n (Translations) ----------
 const I18N = {
   en: {
-    nav_features:"Features", nav_how:"How it Works", nav_login:"Login", nav_start:"Get Started",
+    nav_features:"Features", nav_how:"How it Works", nav_login:"Login", nav_admin_login:"Admin Login", nav_start:"Get Started",
     hero_badge:"#1 Worker Platform", hero_h1a:"Connect. Work.", hero_h1b:"Succeed.",
     hero_p:"The modern platform connecting skilled workers with managers. Post jobs, hire talent, and grow your career — all in one place.",
     hero_start:"Get Started", hero_login:"Login", stat_workers:"Workers", stat_managers:"Managers", stat_jobs:"Jobs Posted",
@@ -153,7 +153,7 @@ const I18N = {
     onb_m5_t:"5. Site OTP/QR & Mark Paid", onb_m5_d:"Share the 6-digit OTP or QR code at the site for attendance. Mark payment Paid with amount and date for a digital receipt."
   },
   te: {
-    nav_features:"ఫీచర్లు", nav_how:"ఎలా పనిచేస్తుంది", nav_login:"లాగిన్", nav_start:"ప్రారంభించండి",
+    nav_features:"ఫీచర్లు", nav_how:"ఎలా పనిచేస్తుంది", nav_login:"లాగిన్", nav_admin_login:"అడ్మిన్ లాగిన్", nav_start:"ప్రారంభించండి",
     hero_badge:"#1 వర్కర్ ప్లాట్‌ఫారమ్", hero_h1a:"కనెక్ట్ అవ్వండి. పని చేయండి.", hero_h1b:"విజయవంతం అవ్వండి.",
     hero_p:"నైపుణ్యం ఉన్న కార్మికులను మేనేజర్లతో కలిపే ఆధునిక వేదిక. ఉద్యోగాలు పోస్ట్ చేయండి, ప్రతిభను నియమించుకోండి మరియు మీ కెరీర్‌ను పెంచుకోండి.",
     hero_start:"ప్రారంభించండి", hero_login:"లాగిన్", stat_workers:"కార్మికులు", stat_managers:"మేనేజర్లు", stat_jobs:"ఉద్యోగాలు",
@@ -251,7 +251,7 @@ const I18N = {
     onb_m5_t:"5. OTP/QR హాజరు & చెల్లింపు", onb_m5_d:"హాజరు కోసం 6-అంకెల OTP లేదా QR షేర్ చేయండి. పని తర్వాత మొత్తం & తేదీతో Paid గుర్తించండి."
   },
   hi: {
-    nav_features:"विशेषताएं", nav_how:"यह कैसे काम करता है", nav_login:"लॉगिन", nav_start:"शुरू करें",
+    nav_features:"विशेषताएं", nav_how:"यह कैसे काम करता है", nav_login:"लॉगिन", nav_admin_login:"एडमिन लॉगिन", nav_start:"शुरू करें",
     hero_badge:"#1 वर्कर प्लेटफॉर्म", hero_h1a:"जुड़ें। काम करें।", hero_h1b:"सफल हों।",
     hero_p:"कुशल श्रमिकों को प्रबंधकों से जोड़ने वाला आधुनिक मंच। नौकरियां पोस्ट करें, प्रतिभा को नियुक्त करें और अपना करियर बढ़ाएं।",
     hero_start:"शुरू करें", hero_login:"लॉगिन", stat_workers:"श्रमिक", stat_managers:"प्रबंधक", stat_jobs:"नौकरियां",
@@ -718,9 +718,10 @@ function redirectDashboard(user) {
   else window.location.href = 'worker-dashboard.html';
 }
 function logout() {
+  const isAdminPage = document.body.classList.contains('admin-theme');
   localStorage.removeItem('wc_currentUser');
   localStorage.removeItem('wc_token');
-  window.location.href = 'index.html';
+  window.location.href = isAdminPage ? 'admin-login.html' : 'index.html';
 }
 function getCurrentUser() {
   if (STATE.user) return STATE.user;

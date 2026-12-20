@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — WorkConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-theme" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#334155 100%);">
+  <main style="width:100%;max-width:420px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <a href="index.html" style="color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600;">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+      <span style="color:#94a3b8;font-size:12px;font-weight:600;">
+        <i class="fas fa-lock"></i> Restricted Area
+      </span>
+    </div>
+
+    <div class="auth-card glass" style="position:relative;width:100%;max-width:420px;margin:0;padding:30px 26px;background:#ffffff;border:1px solid #cbd5e1;box-shadow:0 24px 48px rgba(0,0,0,0.35);">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="width:60px;height:60px;margin:0 auto 12px;border-radius:16px;background:linear-gradient(135deg,#1f2937,#374151);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h1 style="font-size:22px;color:#0f172a;margin-bottom:4px;">Admin Security Login</h1>
+        <p style="font-size:13px;color:#64748b;margin:0;">Authorized WorkConnect administrators only</p>
+      </div>
+
+      <div id="adminLoginError" class="wage-warning-banner" style="display:none;background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.35);color:#b91c1c;" role="alert"></div>
+
+      <form id="adminLoginForm" onsubmit="return handleAdminPageLogin(event)">
+        <div class="input-group">
+          <label for="adminLoginEmail">Admin Email</label>
+          <input type="text" id="adminLoginEmail" autocomplete="username" placeholder="admin@workconnect.com" required>
+        </div>
+        <div class="input-group">
+          <label for="adminLoginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="adminLoginPassword" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="toggle-pass" aria-label="Toggle password visibility" onclick="toggleAdminPass()">
+              <i class="fas fa-eye" id="adminPassIcon"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" id="adminLoginBtn" class="btn-primary full" style="background:linear-gradient(135deg,#1f2937,#374151);min-height:46px;">
+          <i class="fas fa-right-to-bracket"></i> Sign In to Admin Portal
+        </button>
+      </form>
+
+      <p style="text-align:center;margin-top:16px;font-size:12px;color:#64748b;">
+        Not an admin? <a href="index.html" style="color:#c2410c;font-weight:700;text-decoration:none;">Go to Worker / Manager Login</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3000/api' : '/api';
+
+    // Already signed in as admin -> go straight to dashboard
+    try {
+      const existing = JSON.parse(localStorage.getItem('wc_currentUser') || 'null');
+      const token = localStorage.getItem('wc_token');
+      if (existing && token && (existing.role || existing.profession) === 'admin') {
+        window.location.href = 'admin-dashboard.html';
+      }
+    } catch { /* ignore */ }
+
+    function toggleAdminPass() {
+      const inp = document.getElementById('adminLoginPassword');
+      const icon = document.getElementById('adminPassIcon');
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (icon) icon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+    }
+
+    async function handleAdminPageLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('adminLoginError');
+      const btn = document.getElementById('adminLoginBtn');
+      const identifier = (document.getElementById('adminLoginEmail')?.value || '').trim();
+      const password = document.getElementById('adminLoginPassword')?.value || '';
+
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'Invalid admin credentials.');
+        }
+        const role = String(data.user?.role || data.user?.profession || '').toLowerCase();
+        if (role !== 'admin') {
+          throw new Error('Access denied: This login is for Admin accounts only. Please use the main Worker/Manager Login.');
+        }
+        if (data.token) localStorage.setItem('wc_token', data.token);
+        localStorage.setItem('wc_currentUser', JSON.stringify(data.user));
+        window.location.href = 'admin-dashboard.html';
+      } catch (err) {
+        errEl.textContent = err.message || 'Could not reach server. Run "npm start" first.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> Sign In to Admin Portal';
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
