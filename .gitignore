@@ -16,3 +16,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+*.ppt
+*.pptx
