@@ -131,6 +131,8 @@ const I18N = {
     admin_heading:"Admin Security & Audit,", admin_users_title:"Registered Users (Personal phones masked)",
     admin_reports_title:"Misuse & Safety Reports", admin_audit_title:"Security Audit Trail",
     admin_benchmark_title:"30-Case Ranking Benchmark",
+    admin_menu_users:"Users & Roles", admin_health_title:"Platform Health & Verification",
+    admin_quick_actions:"Quick Actions", admin_recent_audit:"Recent Security Events",
     accepted_title:"Confirmed Workers — Call, Attendance & Pay",
     voice_on:"Voice On", voice_off:"Voice Off", btn_guide:"Guide", btn_listen:"Listen",
     ph_search_jobs:"Search by role, title, city, or district...", ph_chat:"Type a message...",
@@ -227,6 +229,8 @@ const I18N = {
     admin_heading:"అడ్మిన్ భద్రత & ఆడిట్,", admin_users_title:"నమోదైన వినియోగదారులు (ఫోన్లు మాస్క్ చేయబడ్డాయి)",
     admin_reports_title:"దుర్వినియోగ & భద్రతా నివేదికలు", admin_audit_title:"భద్రతా ఆడిట్ ట్రయల్",
     admin_benchmark_title:"30-కేస్ ర్యాంకింగ్ బెంచ్‌మార్క్",
+    admin_menu_users:"వినియోగదారులు & పాత్రలు", admin_health_title:"ప్లాట్‌ఫారమ్ ఆరోగ్యం & ధృవీకరణ",
+    admin_quick_actions:"త్వరిత చర్యలు", admin_recent_audit:"ఇటీవలి భద్రతా ఘటనలు",
     accepted_title:"నిర్ధారించిన కార్మికులు — కాల్, హాజరు & చెల్లింపు",
     voice_on:"వాయిస్ ఆన్", voice_off:"వాయిస్ ఆఫ్", btn_guide:"గైడ్", btn_listen:"వినండి",
     ph_search_jobs:"పాత్ర, నగరం లేదా జిల్లా ద్వారా వెతకండి...", ph_chat:"సందేశం టైప్ చేయండి...",
@@ -323,6 +327,8 @@ const I18N = {
     admin_heading:"एडमिन सुरक्षा और ऑडिट,", admin_users_title:"पंजीकृत उपयोगकर्ता (फोन मास्क किए गए)",
     admin_reports_title:"दुरुपयोग और सुरक्षा रिपोर्ट", admin_audit_title:"सुरक्षा ऑडिट ट्रेल",
     admin_benchmark_title:"30-केस रैंकिंग बेंचमार्क",
+    admin_menu_users:"उपयोगकर्ता और भूमिकाएं", admin_health_title:"प्लेटफॉर्म स्वास्थ्य और सत्यापन",
+    admin_quick_actions:"त्वरित कार्य", admin_recent_audit:"हाल की सुरक्षा घटनाएं",
     accepted_title:"पुष्ट श्रमिक — कॉल, उपस्थिति और भुगतान",
     voice_on:"आवाज़ चालू", voice_off:"आवाज़ बंद", btn_guide:"गाइड", btn_listen:"सुनें",
     ph_search_jobs:"भूमिका, शहर या जिले से खोजें...", ph_chat:"संदेश लिखें...",
@@ -3092,6 +3098,176 @@ async function submitMisuseReport(reportedEmail, jobId, appId) {
   }
 }
 
+const ADMIN_STATE = {
+  users: [],
+  reports: [],
+  auditLogs: [],
+  stats: {},
+  benchmark: null,
+  userRoleFilter: 'all',
+  reportFilter: 'all',
+  auditFilter: 'all'
+};
+
+function _toggleChipGroup(selector, activeBtn) {
+  document.querySelectorAll(selector).forEach(b => {
+    b.classList.remove('primary');
+    b.classList.add('ghost');
+  });
+  if (activeBtn) {
+    activeBtn.classList.remove('ghost');
+    activeBtn.classList.add('primary');
+  }
+}
+
+function setAdminUserRoleFilter(role, btn) {
+  ADMIN_STATE.userRoleFilter = role;
+  _toggleChipGroup('[data-role-filter]', btn);
+  renderAdminUsers();
+}
+
+function setAdminReportFilter(status, btn) {
+  ADMIN_STATE.reportFilter = status;
+  _toggleChipGroup('[data-rep-filter]', btn);
+  renderAdminReports();
+}
+
+function setAdminAuditFilter(status, btn) {
+  ADMIN_STATE.auditFilter = status;
+  _toggleChipGroup('[data-aud-filter]', btn);
+  renderAdminAudit();
+}
+
+function renderAdminHealthBars() {
+  const el = document.getElementById('adminHealthBars');
+  if (!el) return;
+  const users = ADMIN_STATE.users || [];
+  const totalUsers = users.length || 1;
+  const verifiedCount = users.filter(u => u.otpVerified).length;
+  const verifiedPct = Math.round((verifiedCount / totalUsers) * 100);
+  const workerPct = Math.round(((ADMIN_STATE.stats.workers ?? 0) / totalUsers) * 100);
+  const empPct = Math.round(((ADMIN_STATE.stats.employers ?? 0) / totalUsers) * 100);
+  const reports = ADMIN_STATE.reports || [];
+  const resolvedCount = reports.filter(r => r.status === 'resolved').length;
+  const resolvedPct = reports.length ? Math.round((resolvedCount / reports.length) * 100) : 100;
+  const benchPct = ADMIN_STATE.benchmark?.top3RatePct ?? 0;
+
+  el.innerHTML = `
+    <div class="wd-bar-row admin-bar"><span>OTP Verified</span><div class="wd-bar-track"><div class="wd-bar-fill rel" style="width:${verifiedPct}%"></div></div><b>${verifiedPct}%</b></div>
+    <div class="wd-bar-row admin-bar"><span>Workers Share</span><div class="wd-bar-track"><div class="wd-bar-fill" style="width:${workerPct}%"></div></div><b>${workerPct}%</b></div>
+    <div class="wd-bar-row admin-bar"><span>Employers Share</span><div class="wd-bar-track"><div class="wd-bar-fill dist" style="width:${empPct}%"></div></div><b>${empPct}%</b></div>
+    <div class="wd-bar-row admin-bar"><span>Reports Resolved</span><div class="wd-bar-track"><div class="wd-bar-fill rel" style="width:${resolvedPct}%"></div></div><b>${resolvedPct}%</b></div>
+    <div class="wd-bar-row admin-bar"><span>Ranking Top-3</span><div class="wd-bar-track"><div class="wd-bar-fill rate" style="width:${Math.min(100, benchPct)}%"></div></div><b>${benchPct}%</b></div>
+  `;
+}
+
+function renderAdminUsers() {
+  const ul = document.getElementById('adminUsersList');
+  if (!ul) return;
+  const q = (document.getElementById('adminUserSearch')?.value || '').trim().toLowerCase();
+  const rf = ADMIN_STATE.userRoleFilter;
+  const filtered = (ADMIN_STATE.users || []).filter(u => {
+    const role = String(u.role || '').toLowerCase();
+    if (rf === 'employer' && role !== 'employer' && role !== 'manager') return false;
+    else if (rf !== 'all' && rf !== 'employer' && role !== rf) return false;
+    if (!q) return true;
+    return [u.name, u.email, u.role, u.city, u.district].some(v => String(v || '').toLowerCase().includes(q));
+  });
+  ul.innerHTML = filtered.length === 0
+    ? `<div class="empty-state"><i class="fas fa-users"></i><p>No matching users found.</p></div>`
+    : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Masked Phone</th><th>Verified</th><th>Rating</th></tr></thead><tbody>
+      ${filtered.map(u => `<tr>
+        <td><b>${escapeHtml(u.name)}</b></td>
+        <td><span class="status-badge accepted">${escapeHtml(u.role)}</span></td>
+        <td>${escapeHtml(u.email)}</td>
+        <td>${escapeHtml(u.mobile)}</td>
+        <td><span class="status-badge ${u.otpVerified ? 'accepted' : 'pending'}">${u.otpVerified ? 'OTP Verified' : 'Pending'}</span></td>
+        <td>${u.avgRating ? `${u.avgRating}/5 (${u.ratingCount})` : '-'}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderAdminReports() {
+  const rl = document.getElementById('adminReportsList');
+  if (!rl) return;
+  const q = (document.getElementById('adminReportSearch')?.value || '').trim().toLowerCase();
+  const sf = ADMIN_STATE.reportFilter;
+  const filtered = (ADMIN_STATE.reports || []).filter(r => {
+    if (sf !== 'all' && r.status !== sf) return false;
+    if (!q) return true;
+    return [r.category, r.reporter_email, r.reported_email, r.description, r.status].some(v => String(v || '').toLowerCase().includes(q));
+  });
+  rl.innerHTML = filtered.length === 0
+    ? `<div class="empty-state"><i class="fas fa-shield-check"></i><p>No matching misuse reports.</p></div>`
+    : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Category</th><th>Reporter</th><th>Reported</th><th>Details</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      ${filtered.map(r => `<tr>
+        <td><b>${escapeHtml(r.category)}</b></td>
+        <td>${escapeHtml(r.reporter_email)}</td>
+        <td>${escapeHtml(r.reported_email)}</td>
+        <td>${escapeHtml(r.description)}</td>
+        <td><span class="status-badge ${r.status === 'resolved' ? 'accepted' : 'pending'}">${escapeHtml(r.status)}</span></td>
+        <td>${r.status === 'open'
+          ? `<button type="button" class="btn-sm success" onclick="resolveAdminReport(${r.id}, 'resolved')">Resolve</button>`
+          : `<button type="button" class="btn-sm ghost" onclick="resolveAdminReport(${r.id}, 'open')">Reopen</button>`}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderAdminAudit() {
+  const al = document.getElementById('adminAuditList');
+  const recentEl = document.getElementById('adminRecentAudit');
+  const q = (document.getElementById('adminAuditSearch')?.value || '').trim().toLowerCase();
+  const af = ADMIN_STATE.auditFilter;
+  const allLogs = ADMIN_STATE.auditLogs || [];
+  const filtered = allLogs.filter(l => {
+    if (af === 'ok' && l.status !== 'ok') return false;
+    if (af === 'denied' && l.status === 'ok') return false;
+    if (!q) return true;
+    return [l.action, l.actor_email, l.actor_role, l.status, l.target_type, l.target_id].some(v => String(v || '').toLowerCase().includes(q));
+  });
+  const makeTable = (rows) => rows.length === 0
+    ? `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No matching audit logs.</p></div>`
+    : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Time</th><th>Action</th><th>Actor</th><th>Role</th><th>Status</th><th>Target</th></tr></thead><tbody>
+      ${rows.map(l => `<tr>
+        <td>${formatTimestamp(l.created_at)}</td>
+        <td><code>${escapeHtml(l.action)}</code></td>
+        <td>${escapeHtml(l.actor_email || '-')}</td>
+        <td>${escapeHtml(l.actor_role || '-')}</td>
+        <td><span class="status-badge ${l.status === 'ok' ? 'accepted' : 'rejected'}">${escapeHtml(l.status)}</span></td>
+        <td>${escapeHtml((l.target_type || '') + ' ' + (l.target_id || ''))}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+  if (al) al.innerHTML = makeTable(filtered);
+  if (recentEl) recentEl.innerHTML = makeTable(allLogs.slice(0, 6));
+}
+
+function exportAdminCsv(kind) {
+  const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  let rows = [];
+  let filename = `workconnect_${kind}.csv`;
+  if (kind === 'users') {
+    rows = [['Name', 'Role', 'Email', 'Masked Phone', 'OTP Verified', 'Rating', 'Reviews']];
+    (ADMIN_STATE.users || []).forEach(u => rows.push([u.name, u.role, u.email, u.mobile, u.otpVerified ? 'Yes' : 'No', u.avgRating ?? '', u.ratingCount ?? 0]));
+  } else if (kind === 'reports') {
+    rows = [['ID', 'Category', 'Reporter', 'Reported', 'Details', 'Status']];
+    (ADMIN_STATE.reports || []).forEach(r => rows.push([r.id, r.category, r.reporter_email, r.reported_email, r.description, r.status]));
+  } else if (kind === 'audit') {
+    rows = [['Time', 'Action', 'Actor', 'Role', 'Status', 'Target Type', 'Target ID']];
+    (ADMIN_STATE.auditLogs || []).forEach(l => rows.push([formatTimestamp(l.created_at), l.action, l.actor_email, l.actor_role, l.status, l.target_type, l.target_id]));
+  }
+  const csv = rows.map(r => r.map(csvEsc).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast(`Exported ${filename}`, 'success');
+}
+
 async function initAdminDashboard() {
   const user = getCurrentUser(); if (!user) return;
   if ((user.role || user.profession) !== 'admin') { redirectDashboard(user); return; }
@@ -3105,6 +3281,12 @@ async function syncAdminDashboard() {
   try {
     const data = await apiRequest('GET', `/admin/overview?email=${encodeURIComponent(user.email)}`);
     const s = data.stats || {};
+    ADMIN_STATE.stats = s;
+    ADMIN_STATE.users = data.users || [];
+    ADMIN_STATE.reports = data.reports || [];
+    ADMIN_STATE.auditLogs = data.auditLogs || [];
+    ADMIN_STATE.benchmark = data.benchmark || null;
+
     setText('aStatUsers', s.totalUsers ?? 0);
     setText('aStatWorkers', s.workers ?? 0);
     setText('aStatEmployers', s.employers ?? 0);
@@ -3112,28 +3294,18 @@ async function syncAdminDashboard() {
     setText('aStatAudit', s.auditEvents ?? 0);
     setText('aStatPaid', formatMoney(s.totalPaid ?? 0));
 
-    const ul = document.getElementById('adminUsersList');
-    if (ul) {
-      ul.innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Masked Phone</th><th>Verified</th><th>Rating</th></tr></thead><tbody>
-        ${(data.users || []).map(u => `<tr><td>${escapeHtml(u.name)}</td><td><span class="status-badge accepted">${escapeHtml(u.role)}</span></td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.mobile)}</td><td>${u.otpVerified ? 'OTP Verified' : 'Pending'}</td><td>${u.avgRating ? `${u.avgRating}/5 (${u.ratingCount})` : '-'}</td></tr>`).join('')}
-      </tbody></table></div>`;
+    const badge = document.getElementById('adminReportsNavBadge');
+    if (badge) {
+      const openCount = Number(s.openReports || 0);
+      badge.textContent = String(openCount);
+      badge.style.display = openCount > 0 ? 'inline-flex' : 'none';
     }
-    const rl = document.getElementById('adminReportsList');
-    if (rl) {
-      const reps = data.reports || [];
-      rl.innerHTML = reps.length === 0 ? `<div class="empty-state"><i class="fas fa-shield-check"></i><p>No misuse reports yet.</p></div>`
-        : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Category</th><th>Reporter</th><th>Reported</th><th>Details</th><th>Status</th><th>Action</th></tr></thead><tbody>
-          ${reps.map(r => `<tr><td><b>${escapeHtml(r.category)}</b></td><td>${escapeHtml(r.reporter_email)}</td><td>${escapeHtml(r.reported_email)}</td><td>${escapeHtml(r.description)}</td><td><span class="status-badge ${r.status === 'resolved' ? 'accepted' : 'pending'}">${escapeHtml(r.status)}</span></td><td>${r.status === 'open' ? `<button class="btn-sm success" onclick="resolveAdminReport(${r.id}, 'resolved')">Resolve</button>` : 'Done'}</td></tr>`).join('')}
-        </tbody></table></div>`;
-    }
-    const al = document.getElementById('adminAuditList');
-    if (al) {
-      const logs = data.auditLogs || [];
-      al.innerHTML = logs.length === 0 ? `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No audit logs yet.</p></div>`
-        : `<div class="table-scroll"><table class="data-table"><thead><tr><th>Time</th><th>Action</th><th>Actor</th><th>Role</th><th>Status</th><th>Target</th></tr></thead><tbody>
-          ${logs.map(l => `<tr><td>${formatTimestamp(l.created_at)}</td><td><code>${escapeHtml(l.action)}</code></td><td>${escapeHtml(l.actor_email || '-')}</td><td>${escapeHtml(l.actor_role || '-')}</td><td><span class="status-badge ${l.status === 'ok' ? 'accepted' : 'rejected'}">${escapeHtml(l.status)}</span></td><td>${escapeHtml((l.target_type || '') + ' ' + (l.target_id || ''))}</td></tr>`).join('')}
-        </tbody></table></div>`;
-    }
+    setText('adminLastSync', `Last synced: ${new Date().toLocaleTimeString('en-IN')}`);
+
+    renderAdminHealthBars();
+    renderAdminUsers();
+    renderAdminReports();
+    renderAdminAudit();
     const bv = document.getElementById('adminBenchmarkView');
     if (bv && data.benchmark) bv.innerHTML = renderBenchmarkHtml(data.benchmark);
   } catch (err) {

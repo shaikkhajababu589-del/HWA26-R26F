@@ -13,17 +13,20 @@
 <body class="admin-theme">
   <a href="#section-dashboard" class="skip-link" data-i18n="skip_to_main">Skip to main content</a>
   <div class="dashboard">
+    <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="logo"><i class="fas fa-user-shield"></i> WorkConnect Admin</div>
       <ul>
         <li class="active" data-section="dashboard" onclick="switchSection('dashboard')"><i class="fas fa-shield-alt"></i> <span data-i18n="menu_overview">Overview</span></li>
-        <li data-section="reports" onclick="switchSection('reports')"><i class="fas fa-flag"></i> <span data-i18n="menu_reports">Misuse Reports</span></li>
+        <li data-section="users" onclick="switchSection('users')"><i class="fas fa-users"></i> <span data-i18n="admin_menu_users">Users &amp; Roles</span></li>
+        <li data-section="reports" onclick="switchSection('reports')"><i class="fas fa-flag"></i> <span data-i18n="menu_reports">Misuse Reports</span> <span id="adminReportsNavBadge" class="admin-nav-badge" style="display:none;">0</span></li>
         <li data-section="audit" onclick="switchSection('audit')"><i class="fas fa-clipboard-list"></i> <span data-i18n="menu_audit">Audit Trail</span></li>
         <li data-section="benchmark" onclick="switchSection('benchmark')"><i class="fas fa-chart-line"></i> <span data-i18n="menu_benchmark">Ranking Benchmark</span></li>
         <li onclick="logout()" style="margin-top:18px;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> <span data-i18n="menu_logout">Logout</span></li>
       </ul>
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
       <header class="topbar">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -45,39 +48,119 @@
             </div>
           </div>
           <button type="button" class="btn-outline" onclick="syncAdminDashboard()"><i class="fas fa-rotate"></i> <span data-i18n="btn_refresh">Refresh</span></button>
-          <div class="avatar" id="adminAvatar">A</div>
+          <div class="avatar" id="adminAvatar" aria-hidden="true">A</div>
         </div>
       </header>
 
+      <!-- OVERVIEW SECTION -->
       <section id="section-dashboard" class="page-section active">
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_total_users">Total Users</span><i class="fas fa-users stat-icon"></i></div><div class="stat-value" id="aStatUsers">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_workers">Workers</span><i class="fas fa-hard-hat stat-icon"></i></div><div class="stat-value" id="aStatWorkers">0</div></div>
-          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_employers">Employers</span><i class="fas fa-user-tie stat-icon"></i></div><div class="stat-value" id="aStatEmployers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_workers">Workers</span><i class="fas fa-hard-hat stat-icon" style="color:#c2410c;"></i></div><div class="stat-value" id="aStatWorkers">0</div></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_employers">Employers</span><i class="fas fa-user-tie stat-icon" style="color:#0284c7;"></i></div><div class="stat-value" id="aStatEmployers">0</div></div>
           <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_open_reports">Open Reports</span><i class="fas fa-flag stat-icon" style="color:var(--danger);"></i></div><div class="stat-value" id="aStatReports">0</div></div>
           <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_audit_events">Audit Events</span><i class="fas fa-clipboard-list stat-icon"></i></div><div class="stat-value" id="aStatAudit">0</div></div>
           <div class="stat-card"><div class="stat-top"><span class="stat-label" data-i18n="stat_total_paid">Total Paid</span><i class="fas fa-indian-rupee-sign stat-icon" style="color:var(--success);"></i></div><div class="stat-value" id="aStatPaid">₹0</div></div>
         </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <h3><span><i class="fas fa-heart-pulse" style="color:#059669;"></i> <span data-i18n="admin_health_title">Platform Health &amp; Verification</span></span></h3>
+            <div id="adminHealthBars" class="admin-health-bars">
+              <p style="color:var(--text-muted);font-size:13px;">Loading platform metrics...</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3><span><i class="fas fa-bolt" style="color:#c2410c;"></i> <span data-i18n="admin_quick_actions">Quick Actions</span></span></h3>
+            <div class="admin-quick-grid">
+              <button type="button" class="btn-outline" onclick="switchSection('users')"><i class="fas fa-users"></i> <span data-i18n="admin_menu_users">Users &amp; Roles</span></button>
+              <button type="button" class="btn-outline" onclick="switchSection('reports')"><i class="fas fa-flag"></i> <span data-i18n="menu_reports">Misuse Reports</span></button>
+              <button type="button" class="btn-outline" onclick="switchSection('audit')"><i class="fas fa-clipboard-list"></i> <span data-i18n="menu_audit">Audit Trail</span></button>
+              <button type="button" class="btn-outline" onclick="switchSection('benchmark')"><i class="fas fa-chart-line"></i> <span data-i18n="menu_benchmark">Ranking Benchmark</span></button>
+              <button type="button" class="btn-sm primary" onclick="exportAdminCsv('users')"><i class="fas fa-download"></i> Export Users CSV</button>
+              <button type="button" class="btn-sm ghost" onclick="exportAdminCsv('audit')"><i class="fas fa-download"></i> Export Audit CSV</button>
+            </div>
+            <div id="adminLastSync" style="margin-top:12px;font-size:12px;color:var(--text-muted);"></div>
+          </div>
+        </div>
+
         <div class="card">
-          <h3 data-i18n="admin_users_title">Registered Users (Personal phones masked)</h3>
+          <h3>
+            <span><i class="fas fa-shield-halved"></i> <span data-i18n="admin_recent_audit">Recent Security Events</span></span>
+            <span class="view-all" onclick="switchSection('audit')" data-i18n="view_all">View All</span>
+          </h3>
+          <div id="adminRecentAudit"></div>
+        </div>
+      </section>
+
+      <!-- USERS & ROLES SECTION -->
+      <section id="section-users" class="page-section">
+        <div class="admin-section-head">
+          <h2 class="page-title" style="margin-bottom:0;" data-i18n="admin_users_title">Registered Users (Personal phones masked)</h2>
+          <button type="button" class="btn-outline" onclick="exportAdminCsv('users')"><i class="fas fa-download"></i> CSV</button>
+        </div>
+        <div class="card">
+          <div class="admin-toolbar">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="adminUserSearch" placeholder="Search name, email, role..." oninput="renderAdminUsers()">
+            </div>
+            <div class="admin-filter-chips" role="group" aria-label="Filter users by role">
+              <button type="button" class="btn-sm primary" data-role-filter="all" onclick="setAdminUserRoleFilter('all', this)">All</button>
+              <button type="button" class="btn-sm ghost" data-role-filter="worker" onclick="setAdminUserRoleFilter('worker', this)">Workers</button>
+              <button type="button" class="btn-sm ghost" data-role-filter="employer" onclick="setAdminUserRoleFilter('employer', this)">Employers</button>
+              <button type="button" class="btn-sm ghost" data-role-filter="admin" onclick="setAdminUserRoleFilter('admin', this)">Admins</button>
+            </div>
+          </div>
           <div id="adminUsersList"></div>
         </div>
       </section>
 
+      <!-- MISUSE REPORTS SECTION -->
       <section id="section-reports" class="page-section">
-        <h2 class="page-title" data-i18n="admin_reports_title">Misuse &amp; Safety Reports</h2>
+        <div class="admin-section-head">
+          <h2 class="page-title" style="margin-bottom:0;" data-i18n="admin_reports_title">Misuse &amp; Safety Reports</h2>
+          <button type="button" class="btn-outline" onclick="exportAdminCsv('reports')"><i class="fas fa-download"></i> CSV</button>
+        </div>
         <div class="card">
+          <div class="admin-toolbar">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="adminReportSearch" placeholder="Search category, reporter, details..." oninput="renderAdminReports()">
+            </div>
+            <div class="admin-filter-chips" role="group" aria-label="Filter reports by status">
+              <button type="button" class="btn-sm primary" data-rep-filter="all" onclick="setAdminReportFilter('all', this)">All</button>
+              <button type="button" class="btn-sm ghost" data-rep-filter="open" onclick="setAdminReportFilter('open', this)">Open</button>
+              <button type="button" class="btn-sm ghost" data-rep-filter="resolved" onclick="setAdminReportFilter('resolved', this)">Resolved</button>
+            </div>
+          </div>
           <div id="adminReportsList"></div>
         </div>
       </section>
 
+      <!-- AUDIT TRAIL SECTION -->
       <section id="section-audit" class="page-section">
-        <h2 class="page-title" data-i18n="admin_audit_title">Security Audit Trail</h2>
+        <div class="admin-section-head">
+          <h2 class="page-title" style="margin-bottom:0;" data-i18n="admin_audit_title">Security Audit Trail</h2>
+          <button type="button" class="btn-outline" onclick="exportAdminCsv('audit')"><i class="fas fa-download"></i> CSV</button>
+        </div>
         <div class="card">
+          <div class="admin-toolbar">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="adminAuditSearch" placeholder="Search action, actor, role, target..." oninput="renderAdminAudit()">
+            </div>
+            <div class="admin-filter-chips" role="group" aria-label="Filter audit logs by status">
+              <button type="button" class="btn-sm primary" data-aud-filter="all" onclick="setAdminAuditFilter('all', this)">All</button>
+              <button type="button" class="btn-sm ghost" data-aud-filter="ok" onclick="setAdminAuditFilter('ok', this)">OK</button>
+              <button type="button" class="btn-sm ghost" data-aud-filter="denied" onclick="setAdminAuditFilter('denied', this)">Denied / Error</button>
+            </div>
+          </div>
           <div id="adminAuditList"></div>
         </div>
       </section>
 
+      <!-- RANKING BENCHMARK SECTION -->
       <section id="section-benchmark" class="page-section">
         <h2 class="page-title" data-i18n="admin_benchmark_title">30-Case Ranking Benchmark</h2>
         <div class="card">
@@ -88,6 +171,6 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="app.js?v=5.1"></script>
+  <script src="app.js?v=5.5"></script>
 </body>
 </html>
