@@ -1971,9 +1971,6 @@ def op_create_job(payload: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
     }
 
 
-def op_update_job(job_id: int, payload: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
-
-
 def _notify_workers_within_radius(
     job_row: Dict[str, Any],
     j_lat: float,
@@ -2129,6 +2126,9 @@ def op_notify_job_nearby(job_id: int, payload: Dict[str, Any]) -> Tuple[int, Dic
         "nearbyWorkers": nearby_workers_summary,
         "message": msg,
     }
+
+
+def op_update_job(job_id: int, payload: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
     rows = DB.select("jobs", [("id", f"eq.{job_id}"), ("limit", "1")])
     if not rows:
         return 404, {"error": "Job not found"}
