@@ -1,0 +1,36 @@
+[project]
+name = "workconnect"
+version = "4.0.0"
+description = "WorkConnect — Fast local hiring & daily-wage worker platform"
+requires-python = ">=3.9"
+dependencies = [
+    "flet",
+    "httpx",
+]
+
+[tool.flet]
+org = "com.workconnect"
+product = "WorkConnect"
+company = "WorkConnect"
+copyright = "Copyright (C) 2026 WorkConnect"
+
+[tool.flet.app]
+path = "."
+entry = "flet_app.py"
+exclude = [
+    "node_modules",
+    ".git",
+    ".env",
+    "supabase",
+    "build",
+    "dist",
+    "data",
+]
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.ACCESS_NETWORK_STATE" = true
+"android.permission.ACCESS_FINE_LOCATION" = true
+"android.permission.ACCESS_COARSE_LOCATION" = true
+"android.permission.RECORD_AUDIO" = true
+"android.permission.CAMERA" = true

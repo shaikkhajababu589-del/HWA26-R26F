@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import time
@@ -12,6 +13,22 @@ from typing import Any, Dict, List, Optional
 import httpx
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+MOBILE_CONFIG_PATH = Path(__file__).resolve().parent / "mobile_config.json"
+
+
+def _load_default_api_url() -> str:
+    env_url = os.environ.get("WORKCONNECT_API_URL", "").strip()
+    if env_url:
+        return env_url.rstrip("/")
+    try:
+        if MOBILE_CONFIG_PATH.exists():
+            cfg = json.loads(MOBILE_CONFIG_PATH.read_text(encoding="utf-8"))
+            url = str(cfg.get("apiUrl") or "").strip()
+            if url:
+                return url.rstrip("/")
+    except Exception:
+        pass
+    return "http://localhost:3000/api"
 
 
 class ApiError(Exception):
@@ -20,7 +37,7 @@ class ApiError(Exception):
 
 class WorkConnectApi:
     def __init__(self, base_url: Optional[str] = None) -> None:
-        self.base_url = (base_url or os.environ.get("WORKCONNECT_API_URL") or "http://localhost:3000/api").rstrip("/")
+        self.base_url = (base_url or _load_default_api_url()).rstrip("/")
         self._server_proc: Optional[subprocess.Popen[Any]] = None
 
     def health(self) -> bool:

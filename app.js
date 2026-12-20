@@ -127,6 +127,7 @@ const I18N = {
     wd_select_job:"Select Job to Rank Workers", wd_formula_lbl:"Ranking Formula:",
     wd_min_wage_title:"Minimum Wage Check", wd_check_wage_btn:"Check Minimum Wage",
     wd_ranked_list_title:"Ranked Workers (Top 3 Reasons Shown)",
+    wd_top3_title:"Top 3 Recommended Workers",
     admin_heading:"Admin Security & Audit,", admin_users_title:"Registered Users (Personal phones masked)",
     admin_reports_title:"Misuse & Safety Reports", admin_audit_title:"Security Audit Trail",
     admin_benchmark_title:"30-Case Ranking Benchmark",
@@ -222,6 +223,7 @@ const I18N = {
     wd_select_job:"ర్యాంకింగ్ కోసం ఉద్యోగాన్ని ఎంచుకోండి", wd_formula_lbl:"ర్యాంకింగ్ సూత్రం:",
     wd_min_wage_title:"కనీస వేతన తనిఖీ", wd_check_wage_btn:"కనీస వేతనం తనిఖీ చేయండి",
     wd_ranked_list_title:"ర్యాంక్ చేసిన కార్మికులు (టాప్ 3 కారణాలు)",
+    wd_top3_title:"టాప్ 3 సిఫార్సు చేసిన కార్మికులు",
     admin_heading:"అడ్మిన్ భద్రత & ఆడిట్,", admin_users_title:"నమోదైన వినియోగదారులు (ఫోన్లు మాస్క్ చేయబడ్డాయి)",
     admin_reports_title:"దుర్వినియోగ & భద్రతా నివేదికలు", admin_audit_title:"భద్రతా ఆడిట్ ట్రయల్",
     admin_benchmark_title:"30-కేస్ ర్యాంకింగ్ బెంచ్‌మార్క్",
@@ -317,6 +319,7 @@ const I18N = {
     wd_select_job:"रैंकिंग के लिए नौकरी चुनें", wd_formula_lbl:"रैंकिंग सूत्र:",
     wd_min_wage_title:"न्यूनतम मजदूरी जांच", wd_check_wage_btn:"न्यूनतम मजदूरी जांचें",
     wd_ranked_list_title:"रैंक किए गए श्रमिक (शीर्ष 3 कारण)",
+    wd_top3_title:"शीर्ष 3 अनुशंसित श्रमिक",
     admin_heading:"एडमिन सुरक्षा और ऑडिट,", admin_users_title:"पंजीकृत उपयोगकर्ता (फोन मास्क किए गए)",
     admin_reports_title:"दुरुपयोग और सुरक्षा रिपोर्ट", admin_audit_title:"सुरक्षा ऑडिट ट्रेल",
     admin_benchmark_title:"30-केस रैंकिंग बेंचमार्क",
@@ -2617,95 +2620,120 @@ function renderBenchmarkHtml(data) {
 // ============================================
 // WORKER DETAILS & RANKING PAGE
 // ============================================
+let _wdCurrentJobId = null;
+
 function populateWorkerDetailsSelect() {
-  const sel = document.getElementById('wdJobSelect');
-  if (sel) {
-    const jobs = STATE.jobs || [];
-    const prev = sel.value;
-    if (jobs.length === 0) {
-      sel.innerHTML = `<option value="">-- Post a job first --</option>`;
-    } else {
-      sel.innerHTML = jobs.map(j =>
-        `<option value="${j.id}">#${j.id} · ${escapeHtml(j.role || j.title)} (${escapeHtml(j.location || j.city || '')}) — ${escapeHtml(j.wageDisplay || '')}</option>`
-      ).join('');
-      if (prev && jobs.some(j => String(j.id) === String(prev))) sel.value = prev;
-    }
-  }
-  const roleEl = document.getElementById('wdWageRole');
-  if (roleEl && roleEl.options.length === 0) {
-    fillSelect(roleEl, JOB_ROLES, '-- Select Role --');
-    roleEl.value = 'Electrician';
-  }
-  const cityEl = document.getElementById('wdWageCity');
-  if (cityEl && cityEl.options.length === 0) {
-    const cities = [];
-    Object.values(LOCATIONS).forEach(dists => Object.values(dists).forEach(cs => cs.forEach(c => { if (!cities.includes(c)) cities.push(c); })));
-    fillSelect(cityEl, cities.sort(), '-- Select City --');
-    const user = getCurrentUser();
-    if (user?.city && cities.includes(user.city)) cityEl.value = user.city;
+  // Kept for compatibility; selects latest job automatically if none chosen
+  if (!_wdCurrentJobId && (STATE.jobs || []).length > 0) {
+    _wdCurrentJobId = STATE.jobs[0].id;
   }
 }
 
-async function runWdMinWageCheck() {
-  const role = (document.getElementById('wdWageRole')?.value || 'General').trim();
-  const amount = parseFloat(document.getElementById('wdWageAmount')?.value);
-  const unit = document.getElementById('wdWageUnit')?.value || 'day';
-  const city = (document.getElementById('wdWageCity')?.value || '').trim();
-  const out = document.getElementById('wdWageCheckResult');
-  if (!out) return;
-  if (!amount || amount <= 0) {
-    out.innerHTML = `<div class="wage-warning-banner"><i class="fas fa-triangle-exclamation"></i> Enter a valid wage amount (&gt; 0).</div>`;
-    return;
+async function callRankedWorker(workerEmail, appId) {
+  if (appId) {
+    return initiateMaskedCall(appId);
   }
+  const match = (STATE.applications || []).find(
+    a => (a.workerEmail || '').toLowerCase() === String(workerEmail || '').toLowerCase() && a.status === 'accepted'
+  );
+  if (match) return initiateMaskedCall(match.id);
+  toast('Confirm this worker on a job to unlock masked calling, or send an Offer first.', 'info');
+}
+
+async function offerRankedWorker(workerEmail, workerName, jobId, appId) {
+  const user = getCurrentUser(); if (!user) return;
+  if (appId) {
+    return sendOffer(appId);
+  }
+  const existingApp = (STATE.applications || []).find(
+    a => (a.workerEmail || '').toLowerCase() === String(workerEmail || '').toLowerCase()
+      && (!jobId || String(a.jobId) === String(jobId))
+  );
+  if (existingApp) {
+    return sendOffer(existingApp.id);
+  }
+  const job = (STATE.jobs || []).find(j => String(j.id) === String(jobId)) || (STATE.jobs || [])[0];
+  const text = job
+    ? `Job Offer from ${user.name}: ${job.role || job.title} at ${job.location || job.city || 'our site'} (${job.wageDisplay || 'Competitive wage'}). Reply here to accept!`
+    : `Job Offer from ${user.name}: We would like to hire you. Please reply here to confirm availability.`;
   try {
-    const res = await apiRequest('GET', `/wage-check?role=${encodeURIComponent(role)}&amount=${encodeURIComponent(amount)}&wageUnit=${encodeURIComponent(unit)}&city=${encodeURIComponent(city)}`);
-    out.innerHTML = `<div class="wage-warning-banner ${res.belowMinWage ? '' : 'ok'}">
-      <i class="fas ${res.belowMinWage ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
-      ${escapeHtml(res.message)}
-      ${res.belowMinWage ? ` <b>(Short by ${formatMoney(res.shortageAmount)}/${escapeHtml(res.wageUnit)})</b>` : ''}
-    </div>`;
+    await apiRequest('POST', '/messages', {
+      senderEmail: user.email,
+      receiverEmail: workerEmail,
+      text
+    });
+    toast(`Offer sent to ${workerName || 'worker'}!`, 'success');
+    await syncManagerDashboard();
   } catch (err) {
-    out.innerHTML = `<div class="wage-warning-banner">${escapeHtml(err.message)}</div>`;
+    toast(err.message, 'error');
   }
 }
 
 async function loadWorkerDetailsForJob(jobId) {
   const user = getCurrentUser(); if (!user) return;
   const listEl = document.getElementById('wdRankedWorkersList');
-  const wageEl = document.getElementById('wdJobWageStatus');
+  const top3El = document.getElementById('wdTopThreeWorkers');
   if (!listEl) return;
-  if (!jobId) {
-    listEl.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><p>No active job posts yet. Post a job to see ranked workers.</p></div>`;
-    if (wageEl) wageEl.innerHTML = '';
+  const activeJobId = jobId || _wdCurrentJobId || (STATE.jobs || [])[0]?.id || '';
+  if (!activeJobId) {
+    if (top3El) top3El.innerHTML = `<div class="empty-state"><i class="fas fa-trophy"></i><p>Post a job to see the top 3 workers.</p></div>`;
+    listEl.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><p>No active job posts yet. Workers will appear here once a job is available.</p></div>`;
     return;
   }
+  _wdCurrentJobId = activeJobId;
   listEl.innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading worker details &amp; ranking...</p></div>`;
+  if (top3El) top3El.innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading top 3 workers...</p></div>`;
   try {
-    const res = await apiRequest('GET', `/jobs/${jobId}/ranked-workers?email=${encodeURIComponent(user.email)}`);
-    const job = res.job || {};
-    if (wageEl) {
-      const below = Boolean(job.belowMinWage);
-      wageEl.innerHTML = `
-        <div class="wage-warning-banner ${below ? '' : 'ok'}" style="margin-bottom:0;">
-          <i class="fas ${below ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
-          Job <b>${escapeHtml(job.role || job.title)}</b> offered at <b>${escapeHtml(job.wageDisplay || '-')}</b> —
-          ${below
-            ? `<b>LOW WAGE FLAG:</b> Below minimum floor${job.minWageAmount ? ` (${formatMoney(job.minWageAmount)}/${escapeHtml(job.wageUnit || 'day')})` : ''}.`
-            : `Meets minimum wage floor${job.minWageAmount ? ` (${formatMoney(job.minWageAmount)}/${escapeHtml(job.wageUnit || 'day')})` : ''}.`}
-        </div>`;
-    }
+    const res = await apiRequest('GET', `/jobs/${activeJobId}/ranked-workers?email=${encodeURIComponent(user.email)}`);
     const workers = res.rankedWorkers || [];
     if (workers.length === 0) {
+      if (top3El) top3El.innerHTML = `<div class="empty-state"><i class="fas fa-trophy"></i><p>No workers registered yet.</p></div>`;
       listEl.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><p>No workers registered yet.</p></div>`;
       return;
     }
+    if (top3El) {
+      const top3 = workers.slice(0, 3);
+      top3El.innerHTML = top3.map((w, idx) => {
+        const safeEmail = (w.email || '').replace(/'/g, "\\'");
+        const safeName = (w.name || 'Worker').replace(/'/g, "\\'");
+        const appMatch = (STATE.applications || []).find(
+          a => (a.workerEmail || '').toLowerCase() === String(w.email || '').toLowerCase()
+            && String(a.jobId) === String(activeJobId)
+        );
+        const appIdArg = appMatch ? appMatch.id : 'null';
+        const distTxt = typeof w.distanceKm === 'number' ? `${w.distanceKm.toFixed(1)} km` : 'N/A';
+        const medal = idx === 0 ? 'gold' : idx === 1 ? 'silver' : 'bronze';
+        return `
+          <div class="wd-top3-card ${medal}">
+            <div class="wd-top3-head">
+              <span class="wd-medal ${medal}">#${w.rank}</span>
+              <span class="wd-top3-score">${w.rankScore}<small>/100</small></span>
+            </div>
+            <h4 class="wd-top3-name">${escapeHtml(w.name)} ${w.otpVerified ? '<i class="fas fa-check-circle" style="color:var(--success);font-size:12px;"></i>' : ''}</h4>
+            <p class="wd-top3-meta">${escapeHtml((w.jobRoles || []).join(', ') || 'Worker')} · ${escapeHtml(distTxt)}</p>
+            <div class="wd-top3-reasons">
+              ${(w.topReasons || []).map(r => `<span class="reason-chip"><i class="fas fa-check"></i> ${escapeHtml(r.label)}</span>`).join('')}
+            </div>
+            <div class="wd-top3-actions">
+              <button type="button" class="btn-sm primary" onclick="callRankedWorker('${safeEmail}', ${appIdArg})"><i class="fas fa-phone-volume"></i> Call</button>
+              <button type="button" class="btn-sm success" onclick="offerRankedWorker('${safeEmail}', '${safeName}', ${activeJobId}, ${appIdArg})"><i class="fas fa-gift"></i> Offer</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
     listEl.innerHTML = workers.map(w => {
       const safeEmail = (w.email || '').replace(/'/g, "\\'");
+      const safeName = (w.name || 'Worker').replace(/'/g, "\\'");
       const b = w.breakdown || { skill: 0, distance: 0, rating: 0, reliability: 0 };
       const distTxt = typeof w.distanceKm === 'number' ? `${w.distanceKm.toFixed(1)} km` : 'Not shared';
       const shows = w.showsCount ?? 0;
       const noShows = w.noShowsCount ?? 0;
       const ratingTxt = w.ratingCount ? `${Number(w.avgRating || 0).toFixed(1)}/5 (${w.ratingCount})` : 'New (3.8 prior)';
+      const appMatch = (STATE.applications || []).find(
+        a => (a.workerEmail || '').toLowerCase() === String(w.email || '').toLowerCase()
+          && String(a.jobId) === String(activeJobId)
+      );
+      const appIdArg = appMatch ? appMatch.id : 'null';
       return `
         <div class="booking-card wd-worker-card">
           <div class="booking-header">
@@ -2743,11 +2771,15 @@ async function loadWorkerDetailsForJob(jobId) {
             <div class="wd-bar-row"><span>Reliability (15%)</span><div class="wd-bar-track"><div class="wd-bar-fill rel" style="width:${b.reliability}%"></div></div><b>${b.reliability}%</b></div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;justify-content:space-between;">
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               ${(w.topReasons || []).map(r => `<span class="reason-chip"><i class="fas fa-check"></i> ${escapeHtml(r.label)}</span>`).join('')}
             </div>
-            <button type="button" class="btn-sm ghost" onclick="viewWorker('${safeEmail}')"><i class="fas fa-user"></i> View Full Profile</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn-sm primary" onclick="callRankedWorker('${safeEmail}', ${appIdArg})"><i class="fas fa-phone-volume"></i> Call</button>
+              <button type="button" class="btn-sm success" onclick="offerRankedWorker('${safeEmail}', '${safeName}', ${activeJobId}, ${appIdArg})"><i class="fas fa-gift"></i> Offer</button>
+              <button type="button" class="btn-sm ghost" onclick="viewWorker('${safeEmail}', ${appIdArg})"><i class="fas fa-user"></i> View Profile</button>
+            </div>
           </div>
         </div>`;
     }).join('');
@@ -2757,13 +2789,11 @@ async function loadWorkerDetailsForJob(jobId) {
 }
 
 async function loadWorkerDetailsPage(preferredJobId = null) {
+  if (preferredJobId) _wdCurrentJobId = preferredJobId;
   populateWorkerDetailsSelect();
-  const sel = document.getElementById('wdJobSelect');
-  if (sel && preferredJobId) sel.value = String(preferredJobId);
-  const selectedId = sel ? sel.value : '';
+  const selectedId = _wdCurrentJobId || (STATE.jobs || [])[0]?.id || '';
   await Promise.all([
     loadWorkerDetailsForJob(selectedId),
-    runWdMinWageCheck(),
     (async () => {
       const bv = document.getElementById('wdBenchmarkView');
       if (!bv) return;
