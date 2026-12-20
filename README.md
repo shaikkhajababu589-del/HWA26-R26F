@@ -98,16 +98,42 @@ Then open in your browser:
 
 Hard refresh with **`Ctrl + Shift + R`** after updating frontend files.
 
+### Running the Flutter App (Python Flet — Mobile UI)
+
+The Flutter UI is powered by **Python Flet** (zero Dart) with a mobile-sized layout (`430×860`, minimum `360×640`) and automatically connects to the backend (`api.ensure_server_running()`).
+
+1. **Install Flet (first time only):**
+   ```bash
+   pip install flet
+   ```
+
+2. **Start the backend server (recommended, in Terminal 1):**
+   ```bash
+   npm start
+   ```
+
+3. **Run the Flutter app (in Terminal 2):**
+   - **Desktop / Mobile-frame window:**
+     ```bash
+     npm run flutter
+     ```
+     *(or directly: `python flet_app.py`)*
+   - **Web browser mode (default port `8550`):**
+     ```bash
+     npm run flutter:web
+     ```
+     *(or directly with a custom port: `python flet_app.py --web --port 8550`)*
+
 ### Optional Commands
 
 | Command | Description |
 | :--- | :--- |
 | `npm start` | Start Node.js server + Python backend |
+| `npm run flutter` | Launch the Python Flet (Flutter) mobile-frame app |
+| `npm run flutter:web` | Launch the Python Flet (Flutter) app in browser mode (`:8550`) |
 | `npm run db:serve` | Run the Python Supabase microservice standalone |
 | `npm run db:init` | Initialize database service |
 | `npm run db:xml` | Export XML snapshot |
-| `npm run flutter` | Launch the optional Python Flet desktop/mobile UI |
-| `npm run flutter:web` | Launch the optional Python Flet UI in web mode |
 
 ---
 
