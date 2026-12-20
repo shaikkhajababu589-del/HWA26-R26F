@@ -123,6 +123,10 @@ const I18N = {
     post_new_job:"Post a New Job", post_new_job_short:"Post New Job", lbl_job_title:"Job Title (Optional)",
     lbl_exp_needed:"Experience Needed", post_job:"Post Job",
     btn_view_benchmark:"View 30-Case Ranking Benchmark", btn_refresh:"Refresh",
+    menu_worker_details:"Worker Details", wd_page_title:"Worker Details & Ranking",
+    wd_select_job:"Select Job to Rank Workers", wd_formula_lbl:"Ranking Formula:",
+    wd_min_wage_title:"Minimum Wage Check", wd_check_wage_btn:"Check Minimum Wage",
+    wd_ranked_list_title:"Ranked Workers (Top 3 Reasons Shown)",
     admin_heading:"Admin Security & Audit,", admin_users_title:"Registered Users (Personal phones masked)",
     admin_reports_title:"Misuse & Safety Reports", admin_audit_title:"Security Audit Trail",
     admin_benchmark_title:"30-Case Ranking Benchmark",
@@ -214,6 +218,10 @@ const I18N = {
     post_new_job:"కొత్త ఉద్యోగం పోస్ట్ చేయండి", post_new_job_short:"కొత్త ఉద్యోగం పోస్ట్", lbl_job_title:"ఉద్యోగ శీర్షిక (ఐచ్ఛికం)",
     lbl_exp_needed:"అవసరమైన అనుభవం", post_job:"ఉద్యోగం పోస్ట్ చేయండి",
     btn_view_benchmark:"30-కేస్ ర్యాంకింగ్ బెంచ్‌మార్క్ చూడండి", btn_refresh:"రిఫ్రెష్",
+    menu_worker_details:"కార్మికుల వివరాలు", wd_page_title:"కార్మికుల వివరాలు & ర్యాంకింగ్",
+    wd_select_job:"ర్యాంకింగ్ కోసం ఉద్యోగాన్ని ఎంచుకోండి", wd_formula_lbl:"ర్యాంకింగ్ సూత్రం:",
+    wd_min_wage_title:"కనీస వేతన తనిఖీ", wd_check_wage_btn:"కనీస వేతనం తనిఖీ చేయండి",
+    wd_ranked_list_title:"ర్యాంక్ చేసిన కార్మికులు (టాప్ 3 కారణాలు)",
     admin_heading:"అడ్మిన్ భద్రత & ఆడిట్,", admin_users_title:"నమోదైన వినియోగదారులు (ఫోన్లు మాస్క్ చేయబడ్డాయి)",
     admin_reports_title:"దుర్వినియోగ & భద్రతా నివేదికలు", admin_audit_title:"భద్రతా ఆడిట్ ట్రయల్",
     admin_benchmark_title:"30-కేస్ ర్యాంకింగ్ బెంచ్‌మార్క్",
@@ -305,6 +313,10 @@ const I18N = {
     post_new_job:"नई नौकरी पोस्ट करें", post_new_job_short:"नई नौकरी पोस्ट", lbl_job_title:"नौकरी का शीर्षक (वैकल्पिक)",
     lbl_exp_needed:"आवश्यक अनुभव", post_job:"नौकरी पोस्ट करें",
     btn_view_benchmark:"30-केस रैंकिंग बेंचमार्क देखें", btn_refresh:"रिफ्रेश",
+    menu_worker_details:"श्रमिक विवरण", wd_page_title:"श्रमिक विवरण और रैंकिंग",
+    wd_select_job:"रैंकिंग के लिए नौकरी चुनें", wd_formula_lbl:"रैंकिंग सूत्र:",
+    wd_min_wage_title:"न्यूनतम मजदूरी जांच", wd_check_wage_btn:"न्यूनतम मजदूरी जांचें",
+    wd_ranked_list_title:"रैंक किए गए श्रमिक (शीर्ष 3 कारण)",
     admin_heading:"एडमिन सुरक्षा और ऑडिट,", admin_users_title:"पंजीकृत उपयोगकर्ता (फोन मास्क किए गए)",
     admin_reports_title:"दुरुपयोग और सुरक्षा रिपोर्ट", admin_audit_title:"सुरक्षा ऑडिट ट्रेल",
     admin_benchmark_title:"30-केस रैंकिंग बेंचमार्क",
@@ -1824,6 +1836,7 @@ async function syncManagerDashboard() {
     document.getElementById('managerAvatar').textContent = data.user.name.charAt(0).toUpperCase();
     refreshManagerStats();
     loadManagerJobs();
+    populateWorkerDetailsSelect();
     loadManagerApplications();
     loadAcceptedWorkers();
     renderPaymentsSection('managerPaymentsList', 'managerPaymentSummary', true);
@@ -1937,7 +1950,7 @@ function loadManagerJobs() {
   const jobs = STATE.jobs || [];
   const html = jobs.length === 0
     ? `<div class="empty-state"><i class="fas fa-briefcase"></i><p>No jobs posted yet</p></div>`
-    : jobs.map(j => `<div class="job-card"><div class="job-header"><div><h4>${escapeHtml(j.title)}</h4><p class="company">${escapeHtml(j.role)} · ${escapeHtml(j.location || j.city)} · ${j.workers} needed</p></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${j.wageDisplay ? `<span class="wage-pill">${escapeHtml(j.wageDisplay)}</span>` : ''}${j.belowMinWage ? `<span class="low-wage-pill"><i class="fas fa-triangle-exclamation"></i> Low Wage</span>` : ''}<span class="status-badge ${j.status === 'active' ? 'accepted' : 'rejected'}">${j.status}</span></div></div><div class="job-tags"><span class="job-tag"><i class="fas fa-calendar-check"></i> ${escapeHtml(formatStartTime(j.startTime || j.timing))}</span><span class="job-tag"><i class="fas fa-bell"></i> ${j.notifiedWorkersCount || 0} notified ≤ ${j.notifyRadiusKm || 5} km</span>${j.hasVoiceNote ? `<span class="job-tag"><i class="fas fa-microphone"></i> ${j.voiceNoteDurationSec}s Voice Note</span>` : ''}<span class="job-tag">${escapeHtml(j.workType)}</span></div><div class="job-actions"><button class="btn-sm primary" onclick="openRankedWorkersModal(${j.id})"><i class="fas fa-ranking-star"></i> Rank Workers</button><button class="btn-sm ghost" onclick="editJob(${j.id})"><i class="fas fa-edit"></i> Edit</button><button class="btn-sm danger" onclick="deleteJob(${j.id})"><i class="fas fa-trash"></i> Delete</button></div></div>`).join('');
+    : jobs.map(j => `<div class="job-card"><div class="job-header"><div><h4>${escapeHtml(j.title)}</h4><p class="company">${escapeHtml(j.role)} · ${escapeHtml(j.location || j.city)} · ${j.workers} needed</p></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${j.wageDisplay ? `<span class="wage-pill">${escapeHtml(j.wageDisplay)}</span>` : ''}${j.belowMinWage ? `<span class="low-wage-pill"><i class="fas fa-triangle-exclamation"></i> Low Wage</span>` : ''}<span class="status-badge ${j.status === 'active' ? 'accepted' : 'rejected'}">${j.status}</span></div></div><div class="job-tags"><span class="job-tag"><i class="fas fa-calendar-check"></i> ${escapeHtml(formatStartTime(j.startTime || j.timing))}</span><span class="job-tag"><i class="fas fa-bell"></i> ${j.notifiedWorkersCount || 0} notified ≤ ${j.notifyRadiusKm || 5} km</span>${j.hasVoiceNote ? `<span class="job-tag"><i class="fas fa-microphone"></i> ${j.voiceNoteDurationSec}s Voice Note</span>` : ''}<span class="job-tag">${escapeHtml(j.workType)}</span></div><div class="job-actions"><button class="btn-sm primary" onclick="switchSection('worker-details'); loadWorkerDetailsPage(${j.id});"><i class="fas fa-ranking-star"></i> Worker Details &amp; Rank</button><button class="btn-sm ghost" onclick="editJob(${j.id})"><i class="fas fa-edit"></i> Edit</button><button class="btn-sm danger" onclick="deleteJob(${j.id})"><i class="fas fa-trash"></i> Delete</button></div></div>`).join('');
   renderTo(['myJobsList', 'myJobsList2'], html);
 }
 
@@ -2587,6 +2600,7 @@ function renderBenchmarkHtml(data) {
       <i class="fas ${data.passesTarget ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i>
       30-Case Benchmark: Best worker in <b>Top 3 in ${data.top3Hits}/${data.totalCases} (${data.top3RatePct}%)</b> — Target ≥ ${data.targetPct}% · Top-1: ${data.top1RatePct}% · MRR: ${data.meanReciprocalRank}
     </div>
+    <div class="table-scroll">
     <table class="data-table"><thead><tr><th>Case</th><th>Role</th><th>City</th><th>Predicted Rank</th><th>Top-3 Hit</th><th>Top Reasons</th></tr></thead><tbody>
       ${(data.cases || []).slice(0, 30).map(c => `
         <tr>
@@ -2597,7 +2611,170 @@ function renderBenchmarkHtml(data) {
           <td><span class="status-badge ${c.top3Hit ? 'accepted' : 'rejected'}">${c.top3Hit ? 'PASS' : 'MISS'}</span></td>
           <td style="font-size:11px;color:var(--text-muted);">${escapeHtml((c.topReasons || []).join(' · '))}</td>
         </tr>`).join('')}
-    </tbody></table>`;
+    </tbody></table></div>`;
+}
+
+// ============================================
+// WORKER DETAILS & RANKING PAGE
+// ============================================
+function populateWorkerDetailsSelect() {
+  const sel = document.getElementById('wdJobSelect');
+  if (sel) {
+    const jobs = STATE.jobs || [];
+    const prev = sel.value;
+    if (jobs.length === 0) {
+      sel.innerHTML = `<option value="">-- Post a job first --</option>`;
+    } else {
+      sel.innerHTML = jobs.map(j =>
+        `<option value="${j.id}">#${j.id} · ${escapeHtml(j.role || j.title)} (${escapeHtml(j.location || j.city || '')}) — ${escapeHtml(j.wageDisplay || '')}</option>`
+      ).join('');
+      if (prev && jobs.some(j => String(j.id) === String(prev))) sel.value = prev;
+    }
+  }
+  const roleEl = document.getElementById('wdWageRole');
+  if (roleEl && roleEl.options.length === 0) {
+    fillSelect(roleEl, JOB_ROLES, '-- Select Role --');
+    roleEl.value = 'Electrician';
+  }
+  const cityEl = document.getElementById('wdWageCity');
+  if (cityEl && cityEl.options.length === 0) {
+    const cities = [];
+    Object.values(LOCATIONS).forEach(dists => Object.values(dists).forEach(cs => cs.forEach(c => { if (!cities.includes(c)) cities.push(c); })));
+    fillSelect(cityEl, cities.sort(), '-- Select City --');
+    const user = getCurrentUser();
+    if (user?.city && cities.includes(user.city)) cityEl.value = user.city;
+  }
+}
+
+async function runWdMinWageCheck() {
+  const role = (document.getElementById('wdWageRole')?.value || 'General').trim();
+  const amount = parseFloat(document.getElementById('wdWageAmount')?.value);
+  const unit = document.getElementById('wdWageUnit')?.value || 'day';
+  const city = (document.getElementById('wdWageCity')?.value || '').trim();
+  const out = document.getElementById('wdWageCheckResult');
+  if (!out) return;
+  if (!amount || amount <= 0) {
+    out.innerHTML = `<div class="wage-warning-banner"><i class="fas fa-triangle-exclamation"></i> Enter a valid wage amount (&gt; 0).</div>`;
+    return;
+  }
+  try {
+    const res = await apiRequest('GET', `/wage-check?role=${encodeURIComponent(role)}&amount=${encodeURIComponent(amount)}&wageUnit=${encodeURIComponent(unit)}&city=${encodeURIComponent(city)}`);
+    out.innerHTML = `<div class="wage-warning-banner ${res.belowMinWage ? '' : 'ok'}">
+      <i class="fas ${res.belowMinWage ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
+      ${escapeHtml(res.message)}
+      ${res.belowMinWage ? ` <b>(Short by ${formatMoney(res.shortageAmount)}/${escapeHtml(res.wageUnit)})</b>` : ''}
+    </div>`;
+  } catch (err) {
+    out.innerHTML = `<div class="wage-warning-banner">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function loadWorkerDetailsForJob(jobId) {
+  const user = getCurrentUser(); if (!user) return;
+  const listEl = document.getElementById('wdRankedWorkersList');
+  const wageEl = document.getElementById('wdJobWageStatus');
+  if (!listEl) return;
+  if (!jobId) {
+    listEl.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><p>No active job posts yet. Post a job to see ranked workers.</p></div>`;
+    if (wageEl) wageEl.innerHTML = '';
+    return;
+  }
+  listEl.innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading worker details &amp; ranking...</p></div>`;
+  try {
+    const res = await apiRequest('GET', `/jobs/${jobId}/ranked-workers?email=${encodeURIComponent(user.email)}`);
+    const job = res.job || {};
+    if (wageEl) {
+      const below = Boolean(job.belowMinWage);
+      wageEl.innerHTML = `
+        <div class="wage-warning-banner ${below ? '' : 'ok'}" style="margin-bottom:0;">
+          <i class="fas ${below ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
+          Job <b>${escapeHtml(job.role || job.title)}</b> offered at <b>${escapeHtml(job.wageDisplay || '-')}</b> —
+          ${below
+            ? `<b>LOW WAGE FLAG:</b> Below minimum floor${job.minWageAmount ? ` (${formatMoney(job.minWageAmount)}/${escapeHtml(job.wageUnit || 'day')})` : ''}.`
+            : `Meets minimum wage floor${job.minWageAmount ? ` (${formatMoney(job.minWageAmount)}/${escapeHtml(job.wageUnit || 'day')})` : ''}.`}
+        </div>`;
+    }
+    const workers = res.rankedWorkers || [];
+    if (workers.length === 0) {
+      listEl.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><p>No workers registered yet.</p></div>`;
+      return;
+    }
+    listEl.innerHTML = workers.map(w => {
+      const safeEmail = (w.email || '').replace(/'/g, "\\'");
+      const b = w.breakdown || { skill: 0, distance: 0, rating: 0, reliability: 0 };
+      const distTxt = typeof w.distanceKm === 'number' ? `${w.distanceKm.toFixed(1)} km` : 'Not shared';
+      const shows = w.showsCount ?? 0;
+      const noShows = w.noShowsCount ?? 0;
+      const ratingTxt = w.ratingCount ? `${Number(w.avgRating || 0).toFixed(1)}/5 (${w.ratingCount})` : 'New (3.8 prior)';
+      return `
+        <div class="booking-card wd-worker-card">
+          <div class="booking-header">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="rank-badge">#${w.rank}</span>
+              <div style="min-width:0;">
+                <h4 style="margin:0;font-size:16px;">
+                  ${escapeHtml(w.name)}
+                  ${w.otpVerified ? '<i class="fas fa-check-circle" style="color:var(--success);font-size:13px;" title="OTP Verified"></i>' : ''}
+                </h4>
+                <div class="booking-sub">
+                  <span><i class="fas fa-tools"></i> ${escapeHtml((w.jobRoles || []).join(', ') || 'Worker')}</span>
+                  <span><i class="fas fa-map-marker-alt"></i> ${escapeHtml([w.village, w.city, w.district].filter(Boolean).join(', ') || 'Location N/A')}</span>
+                  <span><i class="fas fa-lock"></i> ${escapeHtml(w.mobile || '••••')}</span>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:24px;font-weight:900;color:#c2410c;">${w.rankScore}<span style="font-size:12px;color:var(--text-muted);">/100</span></div>
+              <small style="color:var(--text-muted);">Overall Rank Score</small>
+            </div>
+          </div>
+
+          <div class="wd-stats-pills">
+            <span class="job-tag"><i class="fas fa-route"></i> Distance: <b>${escapeHtml(distTxt)}</b></span>
+            <span class="job-tag"><i class="fas fa-star" style="color:#d97706;"></i> Rating: <b>${escapeHtml(ratingTxt)}</b></span>
+            <span class="job-tag"><i class="fas fa-calendar-check" style="color:#047857;"></i> Shows: <b>${shows}</b> / No-shows: <b>${noShows}</b></span>
+            <span class="job-tag"><i class="fas fa-briefcase"></i> Exp: <b>${escapeHtml(w.experience || 'Fresher')}</b></span>
+          </div>
+
+          <div class="wd-breakdown-grid">
+            <div class="wd-bar-row"><span>Skill (40%)</span><div class="wd-bar-track"><div class="wd-bar-fill" style="width:${b.skill}%"></div></div><b>${b.skill}%</b></div>
+            <div class="wd-bar-row"><span>Distance (25%)</span><div class="wd-bar-track"><div class="wd-bar-fill dist" style="width:${b.distance}%"></div></div><b>${b.distance}%</b></div>
+            <div class="wd-bar-row"><span>Rating (20%)</span><div class="wd-bar-track"><div class="wd-bar-fill rate" style="width:${b.rating}%"></div></div><b>${b.rating}%</b></div>
+            <div class="wd-bar-row"><span>Reliability (15%)</span><div class="wd-bar-track"><div class="wd-bar-fill rel" style="width:${b.reliability}%"></div></div><b>${b.reliability}%</b></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${(w.topReasons || []).map(r => `<span class="reason-chip"><i class="fas fa-check"></i> ${escapeHtml(r.label)}</span>`).join('')}
+            </div>
+            <button type="button" class="btn-sm ghost" onclick="viewWorker('${safeEmail}')"><i class="fas fa-user"></i> View Full Profile</button>
+          </div>
+        </div>`;
+    }).join('');
+  } catch (err) {
+    listEl.innerHTML = `<div class="wage-warning-banner">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function loadWorkerDetailsPage(preferredJobId = null) {
+  populateWorkerDetailsSelect();
+  const sel = document.getElementById('wdJobSelect');
+  if (sel && preferredJobId) sel.value = String(preferredJobId);
+  const selectedId = sel ? sel.value : '';
+  await Promise.all([
+    loadWorkerDetailsForJob(selectedId),
+    runWdMinWageCheck(),
+    (async () => {
+      const bv = document.getElementById('wdBenchmarkView');
+      if (!bv) return;
+      try {
+        const data = await apiRequest('GET', '/ranking/benchmark');
+        bv.innerHTML = renderBenchmarkHtml(data);
+      } catch (err) {
+        bv.innerHTML = `<div class="wage-warning-banner">${escapeHtml(err.message)}</div>`;
+      }
+    })()
+  ]);
 }
 
 async function openRankingBenchmarkModal() {

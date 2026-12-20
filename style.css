@@ -1538,3 +1538,62 @@ body {
     min-height: 44px;
   }
 }
+
+/* ============================================
+   WORKER DETAILS & RANKING PAGE
+   ============================================ */
+.wd-worker-card {
+  margin-bottom: 14px;
+}
+.wd-stats-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.wd-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin-top: 12px;
+  padding: 12px;
+  background: #fffaf5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.wd-bar-row {
+  display: grid;
+  grid-template-columns: 105px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+}
+.wd-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.wd-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #c2410c;
+}
+.wd-bar-fill.dist {
+  background: #0284c7;
+}
+.wd-bar-fill.rate {
+  background: #d97706;
+}
+.wd-bar-fill.rel {
+  background: #059669;
+}
+@media (max-width: 560px) {
+  .wd-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+  .wd-bar-row {
+    grid-template-columns: 96px 1fr 40px;
+  }
+}
